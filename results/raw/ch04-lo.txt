@@ -1,0 +1,33 @@
+$ sudo ./parsers lo 20   # while: shop-load 127.0.0.1:80 15 4
+hdrparse attached to lo for 20 s
+packets=39649 tcp=39649 syn+mss=4162 GET=1118 POST=1712 mss=65495 
+  dport    80     14983 packets
+  dport  8080      3643 packets
+  dport  9090      1556 packets
+  dport 39546       220 packets
+  dport 39484       217 packets
+  dport 39540       193 packets
+--- shop-load, meanwhile:
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           559     37.3     18.97     51.24     60.39      0
+checkout       198     13.2     48.23     81.06     85.93      0
+products       559     37.3     46.16     81.98    106.37      0
+search         559     37.3     23.80     58.09     67.20      0
+--- 20 x curl http://127.0.0.1/products on CPU 0
+hdrparse attached to lo for 4 s
+packets=300 tcp=300 syn+mss=40 GET=40 POST=0 mss=65495 
+  dport    80       120 packets
+  dport  8080        60 packets
+  dport 39488        22 packets
+  dport 39518        18 packets
+  dport 46556         4 packets
+  dport 46494         4 packets
+--- 20 x curl http://127.0.0.1/products on CPU 1
+hdrparse attached to lo for 4 s
+packets=300 tcp=300 syn+mss=40 GET=40 POST=0 mss=65495 
+  dport    80       120 packets
+  dport  8080        60 packets
+  dport 39488        26 packets
+  dport 39518        14 packets
+  dport 36850         4 packets
+  dport 36840         4 packets

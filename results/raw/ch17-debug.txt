@@ -1,0 +1,51 @@
+== programs held by shopwatch (pid 45258)
+1466: tracepoint exec
+1468: tracepoint switch
+1469: tracepoint bio
+1470: kprobe fsync_enter
+1471: kprobe fsync_exit
+1472: kprobe tcp_send
+1473: kprobe tcp_recv
+1474: kprobe handle_enter
+1475: kprobe handle_exit
+1476: kprobe handler_enter
+1477: cgroup_skb skb_in
+1478: cgroup_skb skb_out
+1479: lsm file_open
+== links
+701: uprobe_multi  prog 1474  
+702: uprobe_multi  prog 1475  
+703: uprobe_multi  prog 1476  
+706: tracing  prog 1479  
+perf_event links: 7
+== one program
+1468: tracepoint  name switch  tag 47d5201073ace00e  gpl
+	loaded_at 2026-11-27T13:03:07+0000  uid 997
+	xlated 560B  jited 308B  memlock 4096B  map_ids 697,699
+	btf_id 1055
+	pids shopwatch(45258)
+== the pinned COST table, one row, both CPUs
+key:
+04 00 00 00
+value (CPU 00):
+1f 00 00 00 00 00 00 00  e7 f1 8d 3d 00 00 00 00
+d6 84 12 03 00 00 00 00  00 40 17 00 00 00 00 00
+18 1f 00 00 00 00 00 00  dc 13 00 00 00 00 00 00
+value (CPU 01):
+18 00 00 00 00 00 00 00  cc e6 35 2f 00 00 00 00
+28 15 77 02 00 00 00 00  00 00 12 00 00 00 00 00
+0a 18 00 00 00 00 00 00  60 0f 00 00 00 00 00 00
+== a scrape, some lines
+shopwatch_requests_total{endpoint="checkout"} 55
+shopwatch_latency_ns_total{endpoint="checkout"} 1824774323
+shopwatch_cpu_ns_total{endpoint="checkout"} 92903934
+shopwatch_disk_bytes_total{endpoint="checkout"} 2703360
+shopwatch_net_tx_bytes_total{endpoint="checkout"} 14114
+shopwatch_net_rx_bytes_total{endpoint="checkout"} 9020
+shopwatch_hook_runs_total{hook="sched_switch",cpu="0"} 10975
+shopwatch_hook_runs_total{hook="sched_switch",cpu="1"} 11695
+shopwatch_fsync_us_bucket{cgroup="shop",le="4095"} 947
+shopwatch_fsync_us_bucket{cgroup="other",le="4095"} 3
+shopwatch_execs_total{comm="cat"} 10
+shopwatch_client_requests_total{addr="127.0.0.1"} 436
+shopwatch_honeytoken_alerts_total 1

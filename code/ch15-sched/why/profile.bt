@@ -1,0 +1,2 @@
+// Where does shop-backend spend its CPU? 499 samples a second per CPU.
+profile:hz:499 /comm == "shop-backend"/ { @samples[kstack(6), ustack(8)] = count(); @total = count(); }

@@ -1,0 +1,4 @@
+$ readelf -S -W /lib/x86_64-linux-gnu/libc.so.6 | grep -E "symtab|dynsym"
+  [ 6] .dynsym           DYNSYM          00000000000095e0 0095e0 0127e0 18   A  7   1  8
+$ nm -D /lib/x86_64-linux-gnu/libc.so.6 | grep -E " (start_thread|__clone3|clone3|__clone)$"
+(no output)

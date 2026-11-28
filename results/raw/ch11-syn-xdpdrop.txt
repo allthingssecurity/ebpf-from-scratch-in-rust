@@ -1,0 +1,37 @@
+# /tmp/xdpdrop.log from the last case of shop-flood.sh (round 3, syn+xdp): hping3 SYN flood dropped by xdpdrop
+
+attached to ens4 in skb mode
+blocking 10.128.0.11/32
+ sec     passed/s    dropped/s
+   1           17            0
+   2           11            0
+   3           26        93147
+   4           16       147510
+   5            4       150221
+   6            6       145392
+   7            2       101952
+   8            3        74054
+   9            7        57980
+  10           11        53141
+  11            9        57585
+  12            7        53227
+  13           11        50360
+  14            3        55083
+  15            5        54964
+  16            2        54837
+  17            2        57457
+  18            2        52435
+  19            4        54695
+  20            4        56304
+  21           15        55138
+  22            9        54654
+  23           15        50958
+  24            1        59490
+  25            6        59380
+  26            3        68790
+  27            5        72895
+  28            2        72737
+busiest sources:
+  10.128.0.11           1864462
+  ssh-client                125
+  169.254.169.254             2

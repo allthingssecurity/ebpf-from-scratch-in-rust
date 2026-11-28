@@ -1,0 +1,4 @@
+hello-ebpf: 101.01 s, 938620 KB
+hello: 96.66 s, 542816 KB
+hello-ebpf: 104.04 s, 938848 KB
+hello: 97.53 s, 536080 KB

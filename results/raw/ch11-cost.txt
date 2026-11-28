@@ -1,0 +1,15 @@
+quiet           offered    0 kpps  rx    0 kpps  CPU left: cpu0 100%  cpu1 100%
+none            offered  200 kpps  rx  201 kpps  CPU left: cpu0  49%  cpu1  52%
+iptables-input  offered  200 kpps  rx  201 kpps  CPU left: cpu0  68%  cpu1  63%
+iptables-raw    offered  200 kpps  rx  200 kpps  CPU left: cpu0  70%  cpu1  76%
+xdp-skb         offered  200 kpps  rx  200 kpps  CPU left: cpu0  68%  cpu1  77%
+quiet           offered    0 kpps  rx    0 kpps  CPU left: cpu0 100%  cpu1 100%
+none            offered  200 kpps  rx  201 kpps  CPU left: cpu0  56%  cpu1  51%
+iptables-input  offered  200 kpps  rx  201 kpps  CPU left: cpu0  71%  cpu1  66%
+iptables-raw    offered  200 kpps  rx  170 kpps  CPU left: cpu0  58%  cpu1  57%
+xdp-skb         offered  200 kpps  rx  158 kpps  CPU left: cpu0  49%  cpu1  42%
+quiet           offered    0 kpps  rx    0 kpps  CPU left: cpu0 100%  cpu1 100%
+none            offered  200 kpps  rx  141 kpps  CPU left: cpu0   5%  cpu1   9%
+iptables-input  offered  200 kpps  rx  139 kpps  CPU left: cpu0  20%  cpu1  25%
+iptables-raw    offered  200 kpps  rx  201 kpps  CPU left: cpu0  40%  cpu1  35%
+xdp-skb         offered  200 kpps  rx  198 kpps  CPU left: cpu0  67%  cpu1  66%

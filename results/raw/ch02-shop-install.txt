@@ -1,0 +1,4 @@
+$ code/shop/install.sh
+ok
+[{"id":1,"name":"red mug 0","price_cents":199},{"id":2,"name":"blue mug 1","price_cents":236},{"id":3,"name":"steel mug 
+

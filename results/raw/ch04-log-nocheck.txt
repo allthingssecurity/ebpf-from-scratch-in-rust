@@ -1,0 +1,11 @@
+0: R1=ctx() R10=fp0
+; #[xdp] @ main.rs:142
+0: (61) r1 = *(u32 *)(r1 +0)          ; R1=pkt(r=0)
+; crate::intrinsics::read_via_copy(src) @ mod.rs:1763
+1: (71) r2 = *(u8 *)(r1 +12)
+invalid access to packet, off=12 size=1, R1(id=0,off=12,r=0)
+R1 offset is outside of the packet
+verification time 22 usec
+stack depth 0 max 0
+insns processed 2
+processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0

@@ -1,0 +1,14 @@
+$ sudo ./toyverify
+program          toy verifier                                 kernel
+port_filter      ok, 37 insns                                 ok, 41 insns
+broken_filter    no: insn 9: R1 !read_ok                      no (EACCES): R1 !read_ok
+past_stack_top   no: insn 6: stack access out of bounds: fp-8, 20 bytes no (EINVAL): invalid write to stack R3 off=-8 size=20
+unwritten_read   no: insn 7: read of unwritten stack, fp-32   ok, 9 insns
+len_unmasked     no: insn 15: R4 might be 0 or too big: [1, 1020] no (EINVAL): invalid write to stack R3 off=-64 size=1020
+len_masked       ok, 22 insns                                 ok, 22 insns
+no_exit          no: insn 30 falls off the end of the program no (EINVAL): last insn is not an exit or jmp
+retry_loop       no: back-edge from insn 7 to 1               no (EINVAL): infinite loop detected at insn 1
+bounded_loop     no: back-edge from insn 10 to 2              ok, 35 insns
+write_r10        no: insn 0: frame pointer is read only       no (EACCES): frame pointer is read only
+r0_unset         no: insn 1: R0 !read_ok                      no (EACCES): R0 !read_ok
+dead_code        no: unreachable insn 2                       no (EINVAL): unreachable insn 2

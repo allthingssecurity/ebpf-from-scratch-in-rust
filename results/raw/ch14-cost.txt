@@ -1,0 +1,20 @@
+$ ./cost.sh
+without warden:
+3701 ns per open+close
+3824 ns per open+close
+3506 ns per open+close
+3550 ns per open+close
+3582 ns per open+close
+with warden (honeytoken + shop policy):
+3875 ns per open+close
+3886 ns per open+close
+4216 ns per open+close
+3978 ns per open+close
+4372 ns per open+close
+without warden again:
+3623 ns per open+close
+3693 ns per open+close
+3592 ns per open+close
+3587 ns per open+close
+3486 ns per open+close
+(an earlier run without taskset, 3 runs each: without 4010 3534 4398, 3599 3476 3560; with 3957 3982 3924, 3850 3887 3856)

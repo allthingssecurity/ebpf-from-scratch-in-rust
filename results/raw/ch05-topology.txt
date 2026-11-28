@@ -1,0 +1,9 @@
+0-1
+0
+0
+Thread(s) per core:                      2
+Core(s) per socket:                      1
+Socket(s):                               1
+L1d cache:                               32 KiB (1 instance)
+L2 cache:                                256 KiB (1 instance)
+L3 cache:                                55 MiB (1 instance)

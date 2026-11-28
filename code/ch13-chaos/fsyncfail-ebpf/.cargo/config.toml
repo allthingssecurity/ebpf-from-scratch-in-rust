@@ -1,0 +1,14 @@
+# The kernel half is built for the eBPF target, which ships without a
+# precompiled core library: nightly cargo builds `core` from source.
+# All kernel crates in the book share ../../target-ebpf, so `core` and
+# aya-ebpf are compiled once.
+[build]
+target = "bpfel-unknown-none"
+target-dir = "../../target-ebpf"
+
+[unstable]
+build-std = ["core"]
+
+[target.bpfel-unknown-none]
+# Ask bpf-linker to emit BTF, so bpftool can show our map's types.
+rustflags = ["-C", "debuginfo=2", "-C", "link-arg=--btf"]

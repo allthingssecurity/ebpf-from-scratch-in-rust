@@ -1,0 +1,33 @@
+$ sudo ./ebpfvm /tmp/shop.pcap 443
+45873 packets in /tmp/shop.pcap, 45873 IPv4
+tcp port 443: kernel kept 877, we kept 877, disagreements: 0
+      16 packets ran 12 instructions
+     403 packets ran 27 instructions
+   45454 packets ran 30 instructions
+round 1: kernel 31 ns per run, our interpreter 2954 ns per run
+round 2: kernel 32 ns per run, our interpreter 2906 ns per run
+round 3: kernel 30 ns per run, our interpreter 2852 ns per run
+$ tcpdump -r /tmp/shop.pcap -nn tcp port 443 | wc -l
+877
+$ sudo ./ebpfvm /tmp/shop.pcap 80
+45873 packets in /tmp/shop.pcap, 45873 IPv4
+tcp port 80: kernel kept 33936, we kept 33936, disagreements: 0
+      16 packets ran 12 instructions
+   16968 packets ran 27 instructions
+   28889 packets ran 30 instructions
+round 1: kernel 29 ns per run, our interpreter 3259 ns per run
+round 2: kernel 29 ns per run, our interpreter 2905 ns per run
+round 3: kernel 29 ns per run, our interpreter 2906 ns per run
+$ tcpdump -r /tmp/shop.pcap -nn tcp port 80 | wc -l
+33936
+$ sudo ./ebpfvm /tmp/shop.pcap 8080
+45873 packets in /tmp/shop.pcap, 45873 IPv4
+tcp port 8080: kernel kept 7448, we kept 7448, disagreements: 0
+      16 packets ran 12 instructions
+    3211 packets ran 27 instructions
+   42646 packets ran 30 instructions
+round 1: kernel 28 ns per run, our interpreter 2877 ns per run
+round 2: kernel 28 ns per run, our interpreter 2937 ns per run
+round 3: kernel 28 ns per run, our interpreter 2871 ns per run
+$ tcpdump -r /tmp/shop.pcap -nn tcp port 8080 | wc -l
+7448

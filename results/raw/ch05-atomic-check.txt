@@ -1,0 +1,9 @@
+== target-cpu=generic
+error: could not compile `atomic-try-ebpf` (bin "atomic-try") due to 1 previous error
+error[E0432]: unresolved import `core::sync::atomic::AtomicU64`
+== target-cpu=v3
+error: could not compile `atomic-try-ebpf` (bin "atomic-try") due to 1 previous error
+error[E0432]: unresolved import `core::sync::atomic::AtomicU64`
+== target-cpu=v4
+error: could not compile `atomic-try-ebpf` (bin "atomic-try") due to 1 previous error
+error[E0599]: no method named `fetch_add` found for reference `&Atomic<u64>` in the current scope

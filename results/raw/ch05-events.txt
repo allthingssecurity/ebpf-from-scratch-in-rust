@@ -1,0 +1,13 @@
+# ./run-events.sh 1000000 on ebpf1 (e2-medium, 2 vCPUs), 2026-11-27
+ring    16 KiB attempted  2000000 received   696775 dropped  1303225 (65.2%) wall  4221 ms  0.17 M events/s read
+perf    16 KiB attempted  2000000 received   757285 dropped  1167424 (58.4%) wall  6483 ms  0.12 M events/s read
+ring    16 KiB attempted  2000000 received  1121746 dropped   878254 (43.9%) wall  4986 ms  0.22 M events/s read
+perf    16 KiB attempted  2000000 received   860202 dropped  1139798 (57.0%) wall  6492 ms  0.13 M events/s read
+ring    16 KiB attempted  2000000 received  1156082 dropped   843918 (42.2%) wall  5232 ms  0.22 M events/s read
+perf    16 KiB attempted  2000000 received   914535 dropped  1064111 (53.2%) wall  6567 ms  0.14 M events/s read
+ring   256 KiB attempted  2000000 received  1315373 dropped   684627 (34.2%) wall  4990 ms  0.26 M events/s read
+perf   256 KiB attempted  2000000 received  1216807 dropped   783193 (39.2%) wall  7371 ms  0.17 M events/s read
+ring   256 KiB attempted  2000000 received  1472852 dropped   527148 (26.4%) wall  6049 ms  0.24 M events/s read
+perf   256 KiB attempted  2000000 received  1146259 dropped   849639 (42.5%) wall  6912 ms  0.17 M events/s read
+ring   256 KiB attempted  2000000 received  1466751 dropped   533249 (26.7%) wall  5145 ms  0.29 M events/s read
+perf   256 KiB attempted  2000000 received  1336830 dropped   663170 (33.2%) wall  7528 ms  0.18 M events/s read

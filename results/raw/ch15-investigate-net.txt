@@ -1,0 +1,43 @@
+error: failed to run custom build command for `shopsched v0.1.0 (/home/user/code/ch15-sched/shopsched)`
+
+Caused by:
+  process didn't exit successfully: `/home/user/code/target/release/build/shopsched/f9ea11dbeabe8a00/out/build_script_build` (exit status: 101)
+  --- stderr
+
+== round n1 probe: matrixprod 1607.95 int64 2031.22
+== round n1 mode quiet: batch got 0 cs of CPU in 20 s, idle 2218 cs, steal 2 cs
+tcp: TcpExtListenDrops=0 TcpExtListenOverflows=0 TcpExtTCPDelivered=31955 TcpExtTCPLossProbes=0 TcpExtTCPSynRetrans=0 TcpExtTCPTimeouts=0 TcpRetransSegs=0 
+slices ms before: shop=2023487 payment=15880 system=177053 user=1160053 
+slices ms after:  shop=2035070 payment=16027 system=177746 user=1160627 
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           857     42.9     15.44     42.74     52.80      0
+checkout       303     15.2     39.88     61.79     68.78      0
+products       857     42.9     44.17     73.14     85.73      0
+search         857     42.9     19.65     50.10     57.13      0
+== round n1 mode cgidle: batch got 2715 cs of CPU in 20 s, idle 52 cs, steal 1 cs
+tcp: TcpExtListenDrops=0 TcpExtListenOverflows=0 TcpExtTCPDelivered=20696 TcpExtTCPLossProbes=0 TcpExtTCPSynRetrans=0 TcpExtTCPTimeouts=0 TcpRetransSegs=0 
+slices ms before: shop=2035070 payment=16027 system=177763 user=1160754 
+slices ms after:  shop=2046371 payment=16112 system=178189 user=1161123 
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           555     27.8     29.00     77.73     87.01      0
+checkout       194      9.7     63.02    113.00    121.11      0
+products       555     27.8     52.02     94.51     99.92      0
+search         555     27.8     36.01     90.45    128.23      0
+== round n1 mode scx: batch got 2543 cs of CPU in 20 s, idle 0 cs, steal 1 cs
+tcp: TcpExtListenDrops=0 TcpExtListenOverflows=0 TcpExtTCPDelivered=24824 TcpExtTCPLossProbes=0 TcpExtTCPSynRetrans=0 TcpExtTCPTimeouts=0 TcpRetransSegs=0 
+slices ms before: shop=2046371 payment=16112 system=178216 user=1161316 
+slices ms after:  shop=2059881 payment=16212 system=178716 user=1161756 
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           664     33.2     22.51     73.89     83.67      0
+checkout       237     11.8     38.88     94.00    103.71      0
+products       664     33.2     44.38     88.28    109.81      0
+search         664     33.2     32.00     81.79    100.79      0
+attached: batch cgroup /sys/fs/cgroup/batch.slice (id 7192), stall false
+preempt true, shop slice 20 ms
+state enabled, ops shopsched
+enqueued: shop 40337, batch 22974; batch rescued 0, preempted 20421
+DEBUG dispatch shop 40337 batch 22973 none 847; batch other 0 (); batch runs 23020 >3ms 868 max 247984 us; shop >20ms 158 max 8135805065 us
+DEBUG move failed with tasks queued: batch 2 shop 3
+DEBUG shop wait log2(us) [3, 4487, 9324, 13613, 3443, 4302, 2635, 1434, 281, 208, 447, 80, 30, 44, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+DEBUG batch wait log2(us) [0, 10, 2309, 2119, 3614, 4656, 1880, 752, 1467, 1378, 1342, 3423, 6, 13, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+after unload: state disabled

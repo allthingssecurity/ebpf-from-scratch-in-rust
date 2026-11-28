@@ -1,0 +1,5 @@
+$ ./explore.sh bt/sqlite-calls.bt 5     # 5 s of shop-load, 4 customers
+@[uprobe:/usr/lib/x86_64-linux-gnu/libsqlite3.so.0:sqlite3_reset]: 339
+@[uprobe:/usr/lib/x86_64-linux-gnu/libsqlite3.so.0:sqlite3_prepare_v3]: 342
+@[uprobe:/usr/lib/x86_64-linux-gnu/libsqlite3.so.0:sqlite3_finalize]: 1017
+@[uprobe:/usr/lib/x86_64-linux-gnu/libsqlite3.so.0:sqlite3_step]: 424692

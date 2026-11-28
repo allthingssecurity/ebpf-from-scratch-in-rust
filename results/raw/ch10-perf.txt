@@ -1,0 +1,15 @@
+    61.99%  swapper          [k] pv_native_safe_halt
+    22.35%  shop-backend     [.] shop_backend::score
+                       0x7c142529cb64
+                       0x7c1425329e8c
+     0.82%  shop-backend     [.] sqlite3VdbeExec
+                          0x7c142529cb64
+                          0x7c1425329e8c
+     0.51%  shop-backend     [.] malloc
+     0.46%  swapper          [k] finish_task_switch.isra.0
+     0.36%  swapper          [k] handle_softirqs
+     0.26%  shop-backend     [k] _raw_spin_unlock_irqrestore
+     0.26%  shop-backend     [.] core::slice::sort::stable::quicksort::quicksort::<(u32, i64, alloc::string::String), <[(u32, i64, alloc::string::String)]>::sort_by<shop_backend::search::{closure#3}>::{closure#0}>
+     0.20%  shop-backend     [.] cfree
+     0.20%  shop-backend     [.] core::str::converts::from_utf8
+     0.20%  shop-backend     [k] do_syscall_64

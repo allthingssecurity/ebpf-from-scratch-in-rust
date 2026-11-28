@@ -1,0 +1,13 @@
+[Unit]
+Description=Shop backend (the book's running example)
+After=network.target shop-payment.service
+
+[Service]
+User=shop
+ExecStart=/usr/local/bin/shop-backend
+# Its own slice gives the shop a cgroup the book's tools can target.
+Slice=shop.slice
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

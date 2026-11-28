@@ -1,0 +1,52 @@
+== round d mode scx: batch got 2497 cs of CPU in 20 s, idle 3 cs, steal 0 cs
+slices ms before: shop=720858 payment=5645 system=114050 user=781677 
+slices ms after:  shop=735022 payment=5727 system=114466 user=782052 
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           556     27.8     32.24    105.04    119.47      0
+checkout       194      9.7     41.85    110.19    113.91      0
+products       556     27.8     44.64    106.57    134.40      0
+search         556     27.8     42.92    113.87    128.45      0
+attached: batch cgroup /sys/fs/cgroup/batch.slice (id 7192), stall false
+preempt true, shop slice 20 ms
+state enabled, ops shopsched
+enqueued: shop 33927, batch 19930; batch rescued 1, preempted 16797
+after unload: state disabled
+== round d mode scx: batch got 2494 cs of CPU in 20 s, idle 0 cs, steal 2 cs
+slices ms before: shop=735022 payment=5727 system=114505 user=782237 
+slices ms after:  shop=749271 payment=5813 system=114939 user=782617 
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           557     27.9     30.39     99.17    117.77      0
+checkout       196      9.8     41.63    108.03    111.55      0
+products       557     27.9     44.59    107.91    148.23      0
+search         557     27.9     45.30    113.00    139.09      0
+attached: batch cgroup /sys/fs/cgroup/batch.slice (id 7192), stall false
+preempt true, shop slice 20 ms
+state enabled, ops shopsched
+enqueued: shop 34211, batch 20197; batch rescued 0, preempted 17021
+after unload: state disabled
+== round d mode scx: batch got 2481 cs of CPU in 20 s, idle 3 cs, steal 0 cs
+slices ms before: shop=749271 payment=5813 system=114974 user=782803 
+slices ms after:  shop=763592 payment=5896 system=115415 user=783179 
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           562     28.1     29.55     94.67    112.93      0
+checkout       199      9.9     39.41    102.81    118.47      0
+products       562     28.1     44.52    103.67    122.05      0
+search         562     28.1     42.90    109.77    139.20      0
+attached: batch cgroup /sys/fs/cgroup/batch.slice (id 7192), stall false
+preempt true, shop slice 20 ms
+state enabled, ops shopsched
+enqueued: shop 34564, batch 20433; batch rescued 0, preempted 17229
+after unload: state disabled
+== round d mode scx: batch got 2490 cs of CPU in 20 s, idle 1 cs, steal 1 cs
+slices ms before: shop=763592 payment=5896 system=115514 user=783982 
+slices ms after:  shop=777734 payment=5979 system=115926 user=784356 
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           554     27.7     31.68     92.19    106.33      0
+checkout       196      9.8     41.08    114.40    118.42      0
+products       554     27.7     44.92     94.75    111.91      0
+search         554     27.7     43.76    106.53    126.06      0
+attached: batch cgroup /sys/fs/cgroup/batch.slice (id 7192), stall false
+preempt true, shop slice 20 ms
+state enabled, ops shopsched
+enqueued: shop 34323, batch 20184; batch rescued 1, preempted 17053
+after unload: state disabled

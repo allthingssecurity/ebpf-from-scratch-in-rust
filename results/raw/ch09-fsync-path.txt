@@ -1,0 +1,13 @@
+$ ./fsync-path.sh     # 5 s of shop-load plus the backup job
+@[kprobe:do_fsync, dd]: 33
+@[kprobe:__x64_sys_fsync, dd]: 33
+@[kprobe:ext4_sync_file, dd]: 33
+@[kprobe:do_fsync, shop-backend]: 416
+@[kprobe:ext4_sync_file, shop-backend]: 416
+@[kprobe:__x64_sys_fdatasync, shop-backend]: 416
+ffffffff95c2629d t ext4_sync_file.cold
+ffffffff96294940 T vfs_fsync_range
+ffffffff96294ce0 T vfs_fsync
+ffffffff96294d70 t do_fsync
+ffffffff96352720 T ext4_sync_file
+# (no lines for vfs_fsync_range or vfs_fsync: 0 calls)

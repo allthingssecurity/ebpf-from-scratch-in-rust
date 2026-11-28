@@ -1,0 +1,4 @@
+// Which kernel functions on the fsync path actually run?
+kprobe:vfs_fsync_range, kprobe:vfs_fsync, kprobe:do_fsync,
+kprobe:__x64_sys_fsync, kprobe:__x64_sys_fdatasync, kprobe:ext4_sync_file
+{ @[probe, comm] = count(); }

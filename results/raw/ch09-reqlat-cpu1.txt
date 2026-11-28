@@ -1,0 +1,14 @@
+== shop-load (the client's view)
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           427     42.7     15.41     42.91     51.15      0
+checkout       143     14.3     39.08     61.34     64.93      0
+products       427     42.7     44.25     70.25     97.42      0
+search         427     42.7     20.24     51.80     72.71      0
+== reqlat (inside shop-backend)
+tracing shop-backend requests for 12 s...
+endpoint      count    p50 ms    p99 ms in fn p50 in fn p99
+products        427      3.68     29.78      0.11      0.42
+search          427     18.85     50.08     11.04     19.67
+add_to_cart     427     14.31     41.19      3.71      4.78
+checkout        143     38.53     60.38     38.45     60.31
+events seen on CPU 0: 0, on CPU 1: 1424

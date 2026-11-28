@@ -1,0 +1,18 @@
+$ code/ch02-lab/fsync-check.sh   (first version, without vfs_fsync and do_fsync)
+
+
+@ext4_sync_file: 20
+@fwawr: 20
+@kprobe_sys: 20
+@raw_fdatasync: 20
+@vfs_fsync_range: 0
+^ 20 fdatasync calls on CPU 0
+
+
+@ext4_sync_file: 20
+@fwawr: 20
+@kprobe_sys: 20
+@raw_fdatasync: 20
+@vfs_fsync_range: 0
+^ 20 fdatasync calls on CPU 1
+

@@ -1,0 +1,60 @@
+--- bpftrace on CPU 0
+--- scribble on CPU 0
+--- bpftrace on CPU 1
+--- scribble on CPU 1
+--- our program is id 518, its link is id 95
+95: tracing  prog 518  
+	prog_type lsm  attach_type lsm_mac  
+	target_obj_id 1  target_btf_id 100826  
+	pids bpfaudit(42595)
+--- root tries to detach the link
+Error: failed link detach: Operation not supported
+--- root kills the loader
+--- bpftrace on CPU 0 again
+(no such program now)
+--- bpfaudit's log
+watching program loads for 30 s
+  TIME     PID   UID CPU COMM            TYPE            NAME            INSNS NOTE
+  0.30   42604     0   0 bpftrace        socket_filter                       2 
+  0.40   42604     0   0 bpftrace        socket_filter   libbpf_nametest     2 
+  0.40   42604     0   0 bpftrace        raw_tracepoint                      2 
+  0.40   42604     0   0 bpftrace        raw_tracepoint  BEGIN              22 
+  0.60   42606     0   0 scribble        socket_filter                       5 
+  0.60   42606     0   0 scribble        socket_filter   aya_name_check      2 
+  0.60   42606     0   0 scribble        kprobe          scribble           19 WRITES USER MEMORY
+  0.60   42606     0   0 scribble        tracepoint                          2 
+  1.76   42608     0   1 bpftrace        socket_filter                       2 
+  1.76   42608     0   1 bpftrace        socket_filter   libbpf_nametest     2 
+  1.76   42608     0   1 bpftrace        raw_tracepoint                      2 
+  1.76   42608     0   1 bpftrace        raw_tracepoint  BEGIN              22 
+  2.01   42610     0   1 scribble        socket_filter                       5 
+  2.01   42610     0   1 scribble        socket_filter   aya_name_check      2 
+  2.01   42610     0   1 scribble        kprobe          scribble           19 WRITES USER MEMORY
+  2.01   42610     0   1 scribble        tracepoint                          2 
+  3.11   42614     0   0 bpftool         socket_filter                       2 
+  3.11   42614     0   0 bpftool         socket_filter                       2 
+  3.11   42614     0   0 bpftool         socket_filter                       2 
+  3.36   42614     0   0 bpftool         socket_filter   libbpf_nametest     2 
+  3.36   42614     0   0 bpftool         kprobe          det_arg_ctx         4 
+  3.36   42614     0   0 bpftool         socket_filter                       5 
+  3.36   42614     0   0 bpftool         tracepoint                          6 
+  3.36   42614     0   0 bpftool         tracing         iter              137 
+  3.36   42614     0   0 bpftool         socket_filter                       2 
+  3.41   42618     0   1 bpftool         socket_filter                       2 
+  3.41   42618     0   1 bpftool         socket_filter                       2 
+  3.41   42618     0   1 bpftool         socket_filter                       2 
+  3.66   42618     0   1 bpftool         socket_filter   libbpf_nametest     2 
+  3.66   42618     0   1 bpftool         kprobe          det_arg_ctx         4 
+  3.66   42618     0   1 bpftool         socket_filter                       5 
+  3.66   42618     0   1 bpftool         tracepoint                          6 
+  3.66   42618     0   1 bpftool         tracing         iter              137 
+  3.66   42618     0   1 bpftool         socket_filter                       2 
+  3.71   42620     0   1 bpftool         socket_filter                       2 
+  3.71   42620     0   1 bpftool         socket_filter                       2 
+  3.71   42620     0   1 bpftool         socket_filter                       2 
+  3.91   42620     0   1 bpftool         socket_filter   libbpf_nametest     2 
+  3.96   42620     0   1 bpftool         kprobe          det_arg_ctx         4 
+  3.96   42620     0   1 bpftool         socket_filter                       5 
+  3.96   42620     0   1 bpftool         tracepoint                          6 
+  3.96   42620     0   1 bpftool         tracing         iter              137 
+  3.96   42620     0   1 bpftool         socket_filter                       2 

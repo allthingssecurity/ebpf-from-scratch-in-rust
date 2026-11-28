@@ -1,0 +1,28 @@
+== round 1 mode quiet: batch got 0 cs of CPU in 20 s, steal 2 cs
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           799     40.0     17.78     51.56     70.04      0
+checkout       275     13.8     40.33     69.13     75.85      0
+products       799     40.0     43.80     71.21     89.15      0
+search         799     40.0     23.10     59.81     73.15      0
+== round 1 mode batch: batch got 3041 cs of CPU in 20 s, steal 1 cs
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           365     18.2     51.06    154.00    169.59      0
+checkout       129      6.5     75.10    163.11    186.01      0
+products       365     18.2     53.32    142.06    189.15      0
+search         365     18.2     70.91    177.99    197.16      0
+== round 1 mode weight: batch got 2661 cs of CPU in 20 s, steal 1 cs
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           476     23.8     35.15    108.47    253.76      0
+checkout       163      8.2     68.01    132.93    135.00      0
+products       476     23.8     53.81    125.00    145.69      0
+search         476     23.8     45.94    110.40    275.97      0
+== round 1 mode scx: batch got 3297 cs of CPU in 20 s, steal 1 cs
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           276     13.8     72.21    174.87    179.38      0
+checkout       102      5.1    142.10    248.85    257.56      0
+products       276     13.8     77.17    204.98    237.88      0
+search         276     13.8     78.84    176.63    216.19      0
+attached: batch cgroup /sys/fs/cgroup/batch.slice (id 7192), stall false
+state enabled, ops shopsched
+enqueued: shop queue 20969, batch queue 8035, batch rescued 0
+after unload: state disabled

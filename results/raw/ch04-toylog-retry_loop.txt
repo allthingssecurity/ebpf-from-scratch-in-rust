@@ -1,0 +1,20 @@
+BPF_PROG_LOAD: Invalid argument (os error 22)
+0: R1=ctx() R10=fp0
+0: (bf) r6 = r1                       ; R1=ctx() R6=ctx()
+1: (bf) r1 = r6                       ; R1=ctx() R6=ctx()
+2: (b7) r2 = 0                        ; R2=0
+3: (bf) r3 = r10                      ; R3=fp0 R10=fp0
+4: (07) r3 += -24                     ; R3=fp-24
+5: (b7) r4 = 20                       ; R4=20
+6: (85) call bpf_skb_load_bytes#26    ; R0=scalar() fp-8=????mmmm fp-16=mmmmmmmm fp-24=mmmmmmmm
+7: (55) if r0 != 0x0 goto pc-7 1: R0=scalar(umin=1) R6=ctx() R10=fp0 fp-8=????mmmm fp-16=mmmmmmmm fp-24=mmmmmmmm
+1: (bf) r1 = r6                       ; R1=ctx() R6=ctx()
+2: (b7) r2 = 0                        ; R2=0
+3: (bf) r3 = r10                      ; R3=fp0 R10=fp0
+4: (07) r3 += -24                     ; R3=fp-24
+5: (b7) r4 = 20                       ; R4=20
+6: (85) call bpf_skb_load_bytes#26    ; R0=scalar() fp-8=????mmmm fp-16=mmmmmmmm fp-24=mmmmmmmm
+7: (55) if r0 != 0x0 goto pc-7 infinite loop detected at insn 1
+cur state: R0=scalar(umin=1) R6=ctx() R10=fp0 fp-8=????mmmm fp-16=mmmmmmmm fp-24=mmmmmmmm
+old state: R0=scalar(umin=1) R6=ctx() R10=fp0 fp-8=????mmmm fp-16=mmmmmmmm fp-24=mmmmmmmm
+processed 20 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0

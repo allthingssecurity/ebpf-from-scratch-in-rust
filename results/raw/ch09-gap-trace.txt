@@ -1,0 +1,42 @@
+$ ./gap-trace.sh
+   135 bytes  +0 ms
+   992 bytes  +0 ms
+curl: 0.001145 s
+   135 bytes  +9 ms
+   992 bytes  +0 ms
+curl: 0.040944 s
+   135 bytes  +49 ms
+   992 bytes  +0 ms
+curl: 0.041497 s
+   135 bytes  +50 ms
+   992 bytes  +0 ms
+curl: 0.041897 s
+   135 bytes  +50 ms
+   992 bytes  +0 ms
+curl: 0.041324 s
+ 00:00:00.000000 IP 127.0.0.1.60152 > 127.0.0.1.8080: Flags [P.], seq 90780900:90780983, ack 1971834925, win 129, option
+ 00:00:00.000281 IP 127.0.0.1.8080 > 127.0.0.1.60152: Flags [P.], seq 1:136, ack 83, win 128, options [nop,nop,TS val 33
+ 00:00:00.000017 IP 127.0.0.1.60152 > 127.0.0.1.8080: Flags [.], ack 136, win 129, options [nop,nop,TS val 416188297 ecr
+ 00:00:00.000015 IP 127.0.0.1.8080 > 127.0.0.1.60152: Flags [P.], seq 136:1128, ack 83, win 128, options [nop,nop,TS val
+ 00:00:00.000004 IP 127.0.0.1.60152 > 127.0.0.1.8080: Flags [.], ack 1128, win 128, options [nop,nop,TS val 416188297 ec
+ 00:00:00.009085 IP 127.0.0.1.60152 > 127.0.0.1.8080: Flags [P.], seq 83:166, ack 1128, win 129, options [nop,nop,TS val
+ 00:00:00.000266 IP 127.0.0.1.8080 > 127.0.0.1.60152: Flags [P.], seq 1128:1263, ack 166, win 128, options [nop,nop,TS v
+ 00:00:00.040130 IP 127.0.0.1.60152 > 127.0.0.1.8080: Flags [.], ack 1263, win 129, options [nop,nop,TS val 416188347 ec
+ 00:00:00.000018 IP 127.0.0.1.8080 > 127.0.0.1.60152: Flags [P.], seq 1263:2255, ack 166, win 128, options [nop,nop,TS v
+ 00:00:00.000016 IP 127.0.0.1.60152 > 127.0.0.1.8080: Flags [.], ack 2255, win 129, options [nop,nop,TS val 416188347 ec
+ 00:00:00.009161 IP 127.0.0.1.60152 > 127.0.0.1.8080: Flags [P.], seq 166:249, ack 2255, win 129, options [nop,nop,TS va
+ 00:00:00.000267 IP 127.0.0.1.8080 > 127.0.0.1.60152: Flags [P.], seq 2255:2390, ack 249, win 128, options [nop,nop,TS v
+ 00:00:00.040595 IP 127.0.0.1.60152 > 127.0.0.1.8080: Flags [.], ack 2390, win 129, options [nop,nop,TS val 416188397 ec
+ 00:00:00.000020 IP 127.0.0.1.8080 > 127.0.0.1.60152: Flags [P.], seq 2390:3382, ack 249, win 128, options [nop,nop,TS v
+ 00:00:00.000018 IP 127.0.0.1.60152 > 127.0.0.1.8080: Flags [.], ack 3382, win 129, options [nop,nop,TS val 416188397 ec
+ 00:00:00.009584 IP 127.0.0.1.60152 > 127.0.0.1.8080: Flags [P.], seq 249:332, ack 3382, win 129, options [nop,nop,TS va
+ 00:00:00.000304 IP 127.0.0.1.8080 > 127.0.0.1.60152: Flags [P.], seq 3382:3517, ack 332, win 128, options [nop,nop,TS v
+ 00:00:00.040978 IP 127.0.0.1.60152 > 127.0.0.1.8080: Flags [.], ack 3517, win 129, options [nop,nop,TS val 416188448 ec
+ 00:00:00.000020 IP 127.0.0.1.8080 > 127.0.0.1.60152: Flags [P.], seq 3517:4509, ack 332, win 128, options [nop,nop,TS v
+ 00:00:00.000020 IP 127.0.0.1.60152 > 127.0.0.1.8080: Flags [.], ack 4509, win 129, options [nop,nop,TS val 416188448 ec
+ 00:00:00.009289 IP 127.0.0.1.60152 > 127.0.0.1.8080: Flags [P.], seq 332:415, ack 4509, win 129, options [nop,nop,TS va
+ 00:00:00.000284 IP 127.0.0.1.8080 > 127.0.0.1.60152: Flags [P.], seq 4509:4644, ack 415, win 128, options [nop,nop,TS v
+ 00:00:00.040436 IP 127.0.0.1.60152 > 127.0.0.1.8080: Flags [.], ack 4644, win 129, options [nop,nop,TS val 416188498 ec
+ 00:00:00.000021 IP 127.0.0.1.8080 > 127.0.0.1.60152: Flags [P.], seq 4644:5636, ack 415, win 128, options [nop,nop,TS v
+ 00:00:00.000020 IP 127.0.0.1.60152 > 127.0.0.1.8080: Flags [.], ack 5636, win 129, options [nop,nop,TS val 416188498 ec
+[exited with code 0]

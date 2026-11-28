@@ -1,0 +1,367 @@
+=== jit
+tgid_70    right  1000  wrong     0
+tgid_68    right     0  wrong  1000
+### tgid_70
+1964: kprobe  name tgid_70  tag 64960d0f82c00cb5  gpl
+	loaded_at 2026-11-27T12:09:21+0000  uid 0
+	xlated 312B  jited 196B  memlock 4096B  map_ids 983
+	btf_id 2058
+	pids corefield(134377)
+--- xlated
+u32 tgid_70(enum c_void * ctx):
+; fun()
+   0: (b7) r0 = -1729851368
+   1: (bf) r0 = &(void __percpu *)(r0)
+   2: (79) r0 = *(u64 *)(r0 +0)
+; let tgid = unsafe { bpf_probe_read_kernel(addr_of!((*task).tgid)) };
+   3: (07) r0 += 2772
+   4: (bf) r1 = r10
+   5: (07) r1 += -8
+; fun(dst, size, unsafe_ptr)
+   6: (b7) r2 = 4
+   7: (bf) r3 = r0
+   8: (85) call bpf_probe_read_kernel#-140256
+; if ret == 0 {
+   9: (61) r6 = *(u32 *)(r10 -8)
+  10: (15) if r0 == 0x0 goto pc+1
+  11: (b7) r6 = -1
+  12: (67) r6 <<= 32
+  13: (77) r6 >>= 32
+; fun()
+  14: (85) call bpf_get_current_pid_tgid#313376
+; let truth = (bpf_get_current_pid_tgid() >> 32) as i32;
+  15: (77) r0 >>= 32
+  16: (b7) r1 = 1
+; let i = if tgid == truth { slot } else { slot + 1 };
+  17: (5d) if r6 != r0 goto pc+1
+  18: (b7) r1 = 0
+; unsafe { self.lookup(index).map(NonNull::as_ptr) }
+  19: (63) *(u32 *)(r10 -4) = r1
+  20: (bf) r2 = r10
+  21: (07) r2 += -4
+; fun(map, key)
+  22: (18) r1 = map[id:983]
+  24: (07) r1 += 312
+  25: (61) r0 = *(u32 *)(r2 +0)
+  26: (35) if r0 >= 0x4 goto pc+5
+  27: (67) r0 <<= 3
+  28: (0f) r0 += r1
+  29: (79) r0 = *(u64 *)(r0 +0)
+  30: (bf) r0 = &(void __percpu *)(r0)
+  31: (05) goto pc+1
+  32: (b7) r0 = 0
+; if !ptr.is_null() {
+  33: (15) if r0 == 0x0 goto pc+3
+; unsafe { *n += 1 }
+  34: (79) r1 = *(u64 *)(r0 +0)
+  35: (07) r1 += 1
+  36: (7b) *(u64 *)(r0 +0) = r1
+; #[kprobe]
+  37: (b7) r0 = 0
+  38: (95) exit
+--- jited
+u32 tgid_70(enum c_void * ctx):
+bpf_prog_64960d0f82c00cb5_tgid_70:
+; fun()
+   0:	nopl	(%rax,%rax)
+   5:	nopl	(%rax)
+   8:	pushq	%rbp
+   9:	movq	%rsp, %rbp
+   c:	subq	$8, %rsp
+  13:	pushq	%rbx
+  14:	movq	$-1729851368, %rax
+  1b:	addq	%gs:-1729851352, %rax
+  24:	movq	(%rax), %rax
+; let tgid = unsafe { bpf_probe_read_kernel(addr_of!((*task).tgid)) };
+  28:	addq	$2772, %rax
+  2e:	movq	%rbp, %rdi
+  31:	addq	$-8, %rdi
+; fun(dst, size, unsafe_ptr)
+  35:	movl	$4, %esi
+  3a:	movq	%rax, %rdx
+  3d:	callq	0xffffffff95fcb690
+; if ret == 0 {
+  42:	movl	-8(%rbp), %ebx
+  45:	testq	%rax, %rax
+  48:	je	0xffffffffc06041a1
+  4a:	movq	$-1, %rbx
+  51:	shlq	$32, %rbx
+  55:	shrq	$32, %rbx
+; fun()
+  59:	callq	0xffffffff9603a290
+; let truth = (bpf_get_current_pid_tgid() >> 32) as i32;
+  5e:	shrq	$32, %rax
+  62:	movl	$1, %edi
+; let i = if tgid == truth { slot } else { slot + 1 };
+  67:	cmpq	%rax, %rbx
+  6a:	jne	0xffffffffc06041be
+  6c:	xorl	%edi, %edi
+; unsafe { self.lookup(index).map(NonNull::as_ptr) }
+  6e:	movl	%edi, -4(%rbp)
+  71:	movq	%rbp, %rsi
+  74:	addq	$-4, %rsi
+; fun(map, key)
+  78:	movabsq	$-125873600900096, %rdi
+  82:	addq	$312, %rdi
+  89:	movl	(%rsi), %eax
+  8c:	cmpq	$4, %rax
+  90:	jae	0xffffffffc06041f8
+  92:	shlq	$3, %rax
+  96:	addq	%rdi, %rax
+  99:	movq	(%rax), %rax
+  9d:	addq	%gs:-1729851352, %rax
+  a6:	jmp	0xffffffffc06041fa
+  a8:	xorl	%eax, %eax
+; if !ptr.is_null() {
+  aa:	testq	%rax, %rax
+  ad:	je	0xffffffffc060420b
+; unsafe { *n += 1 }
+  af:	movq	(%rax), %rdi
+  b3:	addq	$1, %rdi
+  b7:	movq	%rdi, (%rax)
+; #[kprobe]
+  bb:	xorl	%eax, %eax
+  bd:	popq	%rbx
+  be:	leave
+  bf:	jmp	0xffffffff970ef0a0
+
+### tgid_68
+1966: kprobe  name tgid_68  tag 411369c54ac992d3  gpl
+	loaded_at 2026-11-27T12:09:21+0000  uid 0
+	xlated 312B  jited 199B  memlock 4096B  map_ids 983
+	btf_id 2058
+	pids corefield(134377)
+--- xlated
+u32 tgid_68(enum c_void * ctx):
+; fun()
+   0: (b7) r0 = -1729851368
+   1: (bf) r0 = &(void __percpu *)(r0)
+   2: (79) r0 = *(u64 *)(r0 +0)
+; let tgid = unsafe { bpf_probe_read_kernel(addr_of!((*task).tgid)) };
+   3: (07) r0 += 2468
+   4: (bf) r1 = r10
+   5: (07) r1 += -8
+; fun(dst, size, unsafe_ptr)
+   6: (b7) r2 = 4
+   7: (bf) r3 = r0
+   8: (85) call bpf_probe_read_kernel#-140256
+; if ret == 0 {
+   9: (61) r6 = *(u32 *)(r10 -8)
+  10: (15) if r0 == 0x0 goto pc+1
+  11: (b7) r6 = -1
+  12: (67) r6 <<= 32
+  13: (77) r6 >>= 32
+; fun()
+  14: (85) call bpf_get_current_pid_tgid#313376
+; let truth = (bpf_get_current_pid_tgid() >> 32) as i32;
+  15: (77) r0 >>= 32
+; let i = if tgid == truth { slot } else { slot + 1 };
+  16: (b7) r1 = 2
+  17: (1d) if r6 == r0 goto pc+1
+  18: (b7) r1 = 3
+; unsafe { self.lookup(index).map(NonNull::as_ptr) }
+  19: (63) *(u32 *)(r10 -4) = r1
+  20: (bf) r2 = r10
+  21: (07) r2 += -4
+; fun(map, key)
+  22: (18) r1 = map[id:983]
+  24: (07) r1 += 312
+  25: (61) r0 = *(u32 *)(r2 +0)
+  26: (35) if r0 >= 0x4 goto pc+5
+  27: (67) r0 <<= 3
+  28: (0f) r0 += r1
+  29: (79) r0 = *(u64 *)(r0 +0)
+  30: (bf) r0 = &(void __percpu *)(r0)
+  31: (05) goto pc+1
+  32: (b7) r0 = 0
+; if !ptr.is_null() {
+  33: (15) if r0 == 0x0 goto pc+3
+; unsafe { *n += 1 }
+  34: (79) r1 = *(u64 *)(r0 +0)
+  35: (07) r1 += 1
+  36: (7b) *(u64 *)(r0 +0) = r1
+; #[kprobe]
+  37: (b7) r0 = 0
+  38: (95) exit
+--- jited
+u32 tgid_68(enum c_void * ctx):
+bpf_prog_411369c54ac992d3_tgid_68:
+; fun()
+   0:	nopl	(%rax,%rax)
+   5:	nopl	(%rax)
+   8:	pushq	%rbp
+   9:	movq	%rsp, %rbp
+   c:	subq	$8, %rsp
+  13:	pushq	%rbx
+  14:	movq	$-1729851368, %rax
+  1b:	addq	%gs:-1729851352, %rax
+  24:	movq	(%rax), %rax
+; let tgid = unsafe { bpf_probe_read_kernel(addr_of!((*task).tgid)) };
+  28:	addq	$2468, %rax
+  2e:	movq	%rbp, %rdi
+  31:	addq	$-8, %rdi
+; fun(dst, size, unsafe_ptr)
+  35:	movl	$4, %esi
+  3a:	movq	%rax, %rdx
+  3d:	callq	0xffffffff95fcb690
+; if ret == 0 {
+  42:	movl	-8(%rbp), %ebx
+  45:	testq	%rax, %rax
+  48:	je	0xffffffffc0611e3d
+  4a:	movq	$-1, %rbx
+  51:	shlq	$32, %rbx
+  55:	shrq	$32, %rbx
+; fun()
+  59:	callq	0xffffffff9603a290
+; let truth = (bpf_get_current_pid_tgid() >> 32) as i32;
+  5e:	shrq	$32, %rax
+; let i = if tgid == truth { slot } else { slot + 1 };
+  62:	movl	$2, %edi
+  67:	cmpq	%rax, %rbx
+  6a:	je	0xffffffffc0611e5d
+  6c:	movl	$3, %edi
+; unsafe { self.lookup(index).map(NonNull::as_ptr) }
+  71:	movl	%edi, -4(%rbp)
+  74:	movq	%rbp, %rsi
+  77:	addq	$-4, %rsi
+; fun(map, key)
+  7b:	movabsq	$-125873600900096, %rdi
+  85:	addq	$312, %rdi
+  8c:	movl	(%rsi), %eax
+  8f:	cmpq	$4, %rax
+  93:	jae	0xffffffffc0611e97
+  95:	shlq	$3, %rax
+  99:	addq	%rdi, %rax
+  9c:	movq	(%rax), %rax
+  a0:	addq	%gs:-1729851352, %rax
+  a9:	jmp	0xffffffffc0611e99
+  ab:	xorl	%eax, %eax
+; if !ptr.is_null() {
+  ad:	testq	%rax, %rax
+  b0:	je	0xffffffffc0611eaa
+; unsafe { *n += 1 }
+  b2:	movq	(%rax), %rdi
+  b6:	addq	$1, %rdi
+  ba:	movq	%rdi, (%rax)
+; #[kprobe]
+  be:	xorl	%eax, %eax
+  c0:	popq	%rbx
+  c1:	leave
+  c2:	jmp	0xffffffff970ef0a0
+
+tgid_core  right  1000  wrong     0
+### tgid_core
+2013: kprobe  name tgid_core  tag b7f9b0dcb3ea5820  gpl
+	loaded_at 2026-11-27T12:09:27+0000  uid 0
+	xlated 288B  jited 178B  memlock 4096B  map_ids 1004
+	btf_id 2119
+	pids corefield(134459)
+--- xlated
+int tgid_core(void * ctx):
+; struct task_struct *task = (void *)bpf_get_current_task();
+   0: (b7) r0 = -1729851368
+   1: (bf) r0 = &(void __percpu *)(r0)
+   2: (79) r0 = *(u64 *)(r0 +0)
+   3: (b7) r1 = 2772
+   4: (0f) r0 += r1
+   5: (bf) r1 = r10
+   6: (07) r1 += -4
+; int tgid = BPF_CORE_READ(task, tgid);
+   7: (b7) r2 = 4
+   8: (bf) r3 = r0
+   9: (85) call bpf_probe_read_kernel#-140256
+; int tgid = BPF_CORE_READ(task, tgid);
+  10: (61) r6 = *(u32 *)(r10 -4)
+; __u32 i = tgid == (int)(bpf_get_current_pid_tgid() >> 32) ? 0 : 1;
+  11: (85) call bpf_get_current_pid_tgid#313376
+; __u32 i = tgid == (int)(bpf_get_current_pid_tgid() >> 32) ? 0 : 1;
+  12: (77) r0 >>= 32
+  13: (b7) r1 = 1
+; __u32 i = tgid == (int)(bpf_get_current_pid_tgid() >> 32) ? 0 : 1;
+  14: (5d) if r6 != r0 goto pc+1
+  15: (b7) r1 = 0
+; __u32 i = tgid == (int)(bpf_get_current_pid_tgid() >> 32) ? 0 : 1;
+  16: (63) *(u32 *)(r10 -8) = r1
+  17: (bf) r2 = r10
+  18: (07) r2 += -8
+; __u64 *n = bpf_map_lookup_elem(&RESULTS, &i);
+  19: (18) r1 = map[id:1004]
+  21: (07) r1 += 312
+  22: (61) r0 = *(u32 *)(r2 +0)
+  23: (35) if r0 >= 0x2 goto pc+5
+  24: (67) r0 <<= 3
+  25: (0f) r0 += r1
+  26: (79) r0 = *(u64 *)(r0 +0)
+  27: (bf) r0 = &(void __percpu *)(r0)
+  28: (05) goto pc+1
+  29: (b7) r0 = 0
+; if (n)
+  30: (15) if r0 == 0x0 goto pc+3
+; *n += 1;
+  31: (79) r1 = *(u64 *)(r0 +0)
+  32: (07) r1 += 1
+  33: (7b) *(u64 *)(r0 +0) = r1
+; return 0;
+  34: (b7) r0 = 0
+  35: (95) exit
+--- jited
+int tgid_core(void * ctx):
+bpf_prog_b7f9b0dcb3ea5820_tgid_core:
+; struct task_struct *task = (void *)bpf_get_current_task();
+   0:	nopl	(%rax,%rax)
+   5:	nopl	(%rax)
+   8:	pushq	%rbp
+   9:	movq	%rsp, %rbp
+   c:	subq	$8, %rsp
+  13:	pushq	%rbx
+  14:	movq	$-1729851368, %rax
+  1b:	addq	%gs:-1729851352, %rax
+  24:	movq	(%rax), %rax
+  28:	movl	$2772, %edi
+  2d:	addq	%rdi, %rax
+  30:	movq	%rbp, %rdi
+  33:	addq	$-4, %rdi
+; int tgid = BPF_CORE_READ(task, tgid);
+  37:	movl	$4, %esi
+  3c:	movq	%rax, %rdx
+  3f:	callq	0xffffffff95fcb690
+; int tgid = BPF_CORE_READ(task, tgid);
+  44:	movl	-4(%rbp), %ebx
+; __u32 i = tgid == (int)(bpf_get_current_pid_tgid() >> 32) ? 0 : 1;
+  47:	callq	0xffffffff9603a290
+; __u32 i = tgid == (int)(bpf_get_current_pid_tgid() >> 32) ? 0 : 1;
+  4c:	shrq	$32, %rax
+  50:	movl	$1, %edi
+; __u32 i = tgid == (int)(bpf_get_current_pid_tgid() >> 32) ? 0 : 1;
+  55:	cmpq	%rax, %rbx
+  58:	jne	0xffffffffc06041cc
+  5a:	xorl	%edi, %edi
+; __u32 i = tgid == (int)(bpf_get_current_pid_tgid() >> 32) ? 0 : 1;
+  5c:	movl	%edi, -8(%rbp)
+  5f:	movq	%rbp, %rsi
+  62:	addq	$-8, %rsi
+; __u64 *n = bpf_map_lookup_elem(&RESULTS, &i);
+  66:	movabsq	$-125873535312384, %rdi
+  70:	addq	$312, %rdi
+  77:	movl	(%rsi), %eax
+  7a:	cmpq	$2, %rax
+  7e:	jae	0xffffffffc0604206
+  80:	shlq	$3, %rax
+  84:	addq	%rdi, %rax
+  87:	movq	(%rax), %rax
+  8b:	addq	%gs:-1729851352, %rax
+  94:	jmp	0xffffffffc0604208
+  96:	xorl	%eax, %eax
+; if (n)
+  98:	testq	%rax, %rax
+  9b:	je	0xffffffffc0604219
+; *n += 1;
+  9d:	movq	(%rax), %rdi
+  a1:	addq	$1, %rdi
+  a5:	movq	%rdi, (%rax)
+; return 0;
+  a9:	xorl	%eax, %eax
+  ab:	popq	%rbx
+  ac:	leave
+  ad:	jmp	0xffffffff970ef0a0
+

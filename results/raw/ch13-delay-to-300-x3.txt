@@ -1,0 +1,43 @@
+$ for r in 1 2 3; do echo "=== run $r"; ./delay-test.sh to 300 20; done
+=== run 1
+qdisc on lo: qdisc fq 8007: root refcnt 2 limit 10000p flow_limit 100p buckets 1024 orphan_mask 1023 quantum 131100b initial_quantum 655500b low_rate_threshold 550Kbit refill_delay 40ms timer_slack 10us horizon 10s horizon_drop 
+delaying TCP packets to port 9090 on lo by 300 ms for 28 s
+  one payment call: 0.320991 s
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           324     16.2      4.52     26.35     33.02      0
+checkout       118      5.9    535.07    555.92    556.72      0
+products       324     16.2     41.16     59.37     65.58      0
+search         324     16.2     11.97     31.34     40.66      0
+charges approved:              118
+  of them with an order id:    0
+order rows written:            118
+packets delayed 612, handshake packets passed 121
+qdisc on lo after: qdisc noqueue 0: root refcnt 2 
+=== run 2
+qdisc on lo: qdisc fq 8008: root refcnt 2 limit 10000p flow_limit 100p buckets 1024 orphan_mask 1023 quantum 131100b initial_quantum 655500b low_rate_threshold 550Kbit refill_delay 40ms timer_slack 10us horizon 10s horizon_drop 
+delaying TCP packets to port 9090 on lo by 300 ms for 28 s
+  one payment call: 0.321012 s
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           331     16.6      4.42     27.30     35.77      0
+checkout       119      6.0    535.25    561.12    564.25      0
+products       331     16.6     41.10     54.97     63.25      0
+search         331     16.6     11.97     34.12     50.83      0
+charges approved:              119
+  of them with an order id:    0
+order rows written:            119
+packets delayed 614, handshake packets passed 122
+qdisc on lo after: qdisc noqueue 0: root refcnt 2 
+=== run 3
+qdisc on lo: qdisc fq 8009: root refcnt 2 limit 10000p flow_limit 100p buckets 1024 orphan_mask 1023 quantum 131100b initial_quantum 655500b low_rate_threshold 550Kbit refill_delay 40ms timer_slack 10us horizon 10s horizon_drop 
+delaying TCP packets to port 9090 on lo by 300 ms for 28 s
+  one payment call: 0.321011 s
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           322     16.1      4.61     33.87     48.67      0
+checkout       118      5.9    536.10    556.81    582.97      0
+products       322     16.1     41.15     63.65     78.26      0
+search         322     16.1     12.10     50.00     56.70      0
+charges approved:              118
+  of them with an order id:    0
+order rows written:            118
+packets delayed 608, handshake packets passed 121
+qdisc on lo after: qdisc noqueue 0: root refcnt 2

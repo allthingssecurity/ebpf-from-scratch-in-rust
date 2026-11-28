@@ -1,0 +1,38 @@
+$ sudo bpftool prog show name port_filter
+94: socket_filter  name port_filter  tag aa52d63c558d61dd  gpl
+	loaded_at 2026-11-27T09:45:13+0000  uid 0
+	xlated 256B  jited 180B  memlock 4096B
+	pids sockfilter(8052)
+$ sudo bpftool prog dump xlated name port_filter
+   0: (bf) r6 = r1
+   1: (bf) r1 = r6
+   2: (b7) r2 = 0
+   3: (bf) r3 = r10
+   4: (07) r3 += -24
+   5: (b7) r4 = 20
+   6: (85) call bpf_skb_load_bytes#14639024
+   7: (55) if r0 != 0x0 goto pc+20
+   8: (71) r0 = *(u8 *)(r10 -15)
+   9: (55) if r0 != 0x6 goto pc+18
+  10: (69) r0 = *(u16 *)(r10 -18)
+  11: (dc) r0 = be16 r0
+  12: (45) if r0 & 0x1fff goto pc+15
+  13: (71) r2 = *(u8 *)(r10 -24)
+  14: (57) r2 &= 15
+  15: (67) r2 <<= 2
+  16: (bf) r1 = r6
+  17: (bf) r3 = r10
+  18: (07) r3 += -4
+  19: (b7) r4 = 4
+  20: (85) call bpf_skb_load_bytes#14639024
+  21: (55) if r0 != 0x0 goto pc+6
+  22: (69) r0 = *(u16 *)(r10 -4)
+  23: (dc) r0 = be16 r0
+  24: (15) if r0 == 0x1bb goto pc+5
+  25: (69) r0 = *(u16 *)(r10 -2)
+  26: (dc) r0 = be16 r0
+  27: (15) if r0 == 0x1bb goto pc+2
+  28: (b7) r0 = 0
+  29: (95) exit
+  30: (b7) r0 = -1
+  31: (95) exit

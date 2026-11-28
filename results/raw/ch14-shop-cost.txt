@@ -1,0 +1,23 @@
+$ ./shop-cost.sh
+without warden:
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+checkout       209     13.9     39.40     71.68     76.79      0
+products       594     39.6     43.88     73.79     85.70      0
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+checkout       206     13.7     40.95     75.62     78.59      0
+products       589     39.3     44.14     76.45     84.70      0
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+checkout       203     13.5     41.88     79.21     96.22      0
+products       587     39.1     43.96     72.20     91.14      0
+with warden:
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+checkout       211     14.1     39.42     74.42     84.41      0
+products       601     40.1     44.20     71.78     81.34      0
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+checkout       207     13.8     42.10     69.11     72.00      0
+products       596     39.7     44.28     72.48     85.63      0
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+checkout       207     13.8     40.13     72.86     83.06      0
+products       595     39.7     44.66     73.17     79.22      0
+events logged: 0
+

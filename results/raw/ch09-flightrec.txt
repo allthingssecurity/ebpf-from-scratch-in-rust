@@ -1,0 +1,58 @@
+recording; dump when p99 of a second >= 250 ms
+t=  1s  124 requests  p99 in [32, 65) ms
+t=  2s  153 requests  p99 in [32, 65) ms
+t=  3s  131 requests  p99 in [32, 65) ms
+t=  4s  154 requests  p99 in [32, 65) ms
+t=  5s  145 requests  p99 in [32, 65) ms
+t=  6s  150 requests  p99 in [32, 65) ms
+t=  7s  143 requests  p99 in [32, 65) ms
+t=  8s  136 requests  p99 in [65, 131) ms
+t=  9s  132 requests  p99 in [32, 65) ms
+t= 10s  153 requests  p99 in [32, 65) ms
+t= 11s  147 requests  p99 in [32, 65) ms
+t= 12s  140 requests  p99 in [32, 65) ms
+t= 13s  132 requests  p99 in [32, 65) ms
+t= 14s  148 requests  p99 in [32, 65) ms
+t= 15s  137 requests  p99 in [32, 65) ms
+t= 16s   62 requests  p99 in [131, 262) ms
+t= 17s   34 requests  p99 in [262, 524) ms
+dumped 3829 events from the last 10 s to /tmp/flightrec-dump.txt
+  seconds  reqs   max ms fsyncs   max ms  execs
+  -10..-9   136     71.5    267      3.7  9 sa1 sadc sh env run-parts 00-header uname uname uname 10-help-text 50-landscape-sy find cat 50-motd-news cat tr head cut 90-updates-avai cat find grep 91-contract-ua- 91-release-upgr cut id release-upgrade date stat expr cat 92-unattended-u update-motd-una 95-hwe-eol find 97-overlayroot egrep grep sort 98-fsck-at-rebo update-motd-fsc id stat awk date date cat 98-reboot-requi update-motd-reb
+   -9..-8   132     55.4    242      3.1  bash pgrep
+   -8..-7   153     57.2    282      3.0 
+   -7..-6   147     59.2    306      3.2 
+   -6..-5   140     58.3    276      2.8  sshd
+   -5..-4   132     58.9    284      2.9 
+   -4..-3   148     57.9    316      3.5  sh env run-parts 00-header uname uname uname 10-help-text 50-landscape-sy find cat 50-motd-news head tr cut cat 90-updates-avai cat find grep 91-contract-ua- 91-release-upgr cut id release-upgrade date stat expr cat 92-unattended-u update-motd-una 95-hwe-eol find 97-overlayroot sort egrep grep 98-fsck-at-rebo update-motd-fsc id stat awk date date cat 98-reboot-requi update-motd-reb
+   -3..-2   137     51.7    301      3.0  bash mkdir tar gzip
+   -2..-1    62    162.7    113    143.8  backup-job.sh date date dd date dd date dd date dd date dd date dd date dd
+   -1..-0    34    288.5     84    126.8  date dd date dd date dd date dd date dd date dd date dd sshd date dd
+t= 18s   29 requests  p99 in [262, 524) ms
+t= 19s   29 requests  p99 in [262, 524) ms
+t= 20s   35 requests  p99 in [262, 524) ms
+t= 21s   24 requests  p99 in [262, 524) ms
+t= 22s   21 requests  p99 in [262, 524) ms
+t= 23s   25 requests  p99 in [262, 524) ms
+t= 24s   21 requests  p99 in [262, 524) ms
+t= 25s   14 requests  p99 in [524, 1048) ms
+t= 26s   28 requests  p99 in [262, 524) ms
+t= 27s   24 requests  p99 in [524, 1048) ms
+t= 28s   32 requests  p99 in [262, 524) ms
+t= 29s   23 requests  p99 in [131, 262) ms
+t= 30s   17 requests  p99 in [524, 1048) ms
+t= 31s   23 requests  p99 in [262, 524) ms
+t= 32s   22 requests  p99 in [262, 524) ms
+t= 33s   31 requests  p99 in [131, 262) ms
+t= 34s   19 requests  p99 in [262, 524) ms
+t= 35s   61 requests  p99 in [262, 524) ms
+t= 36s   83 requests  p99 in [65, 131) ms
+t= 37s   69 requests  p99 in [131, 262) ms
+t= 38s  120 requests  p99 in [131, 262) ms
+t= 39s  149 requests  p99 in [32, 65) ms
+t= 40s  139 requests  p99 in [32, 65) ms
+t= 41s  137 requests  p99 in [32, 65) ms
+t= 42s  139 requests  p99 in [65, 131) ms
+t= 43s  145 requests  p99 in [32, 65) ms
+t= 44s  146 requests  p99 in [32, 65) ms
+t= 45s   20 requests  p99 in [32, 65) ms

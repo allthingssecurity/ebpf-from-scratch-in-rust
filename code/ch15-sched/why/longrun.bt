@@ -1,0 +1,8 @@
+// Who is on the CPU when a shop-backend thread runs more than 50 ms at a
+// stretch: print the user and kernel stack of such a thread at 499 Hz.
+tracepoint:sched:sched_switch {
+  @on[cpu] = nsecs;
+}
+profile:hz:499 /comm == "shop-backend" && @on[cpu] && nsecs - @on[cpu] > 50000000/ {
+  @long[kstack(6), ustack(10)] = count();
+}

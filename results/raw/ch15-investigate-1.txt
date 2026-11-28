@@ -1,0 +1,128 @@
+== round i1 mode scx: batch got 2537 cs of CPU in 20 s, idle 0 cs, steal 1 cs
+slices ms before: shop=843165 payment=6483 system=120429 user=801608 
+slices ms after:  shop=856672 payment=6585 system=120955 user=802052 
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           665     33.2     22.84     70.83     82.54      0
+checkout       234     11.7     41.14     91.83    105.81      0
+products       665     33.2     44.49     84.81     91.55      0
+search         665     33.2     32.26     83.84     93.52      0
+attached: batch cgroup /sys/fs/cgroup/batch.slice (id 7192), stall false
+preempt true, shop slice 20 ms
+state enabled, ops shopsched
+enqueued: shop 40313, batch 22897; batch rescued 0, preempted 20367
+DEBUG dispatch shop 40313 batch 22896 none 832; batch other 0 (); batch runs 22950 >3ms 829 max 256968 us; shop >20ms 152 max 4564443620 us
+DEBUG shop wait log2(us) [5, 4224, 8939, 14104, 3525, 4318, 2654, 1473, 270, 219, 454, 80, 18, 28, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+DEBUG batch wait log2(us) [0, 12, 2211, 2000, 3485, 4507, 2178, 818, 1475, 1399, 1412, 3382, 4, 13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+after unload: state disabled
+== round i1 mode scx: batch got 2522 cs of CPU in 20 s, idle 3 cs, steal 1 cs
+slices ms before: shop=856672 payment=6585 system=120989 user=802244 
+slices ms after:  shop=870156 payment=6684 system=121521 user=802685 
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           665     33.2     23.21     73.75     83.80      0
+checkout       233     11.7     39.68     90.34    100.88      0
+products       665     33.2     44.11     89.95    107.80      0
+search         665     33.2     31.79     85.19     97.26      0
+attached: batch cgroup /sys/fs/cgroup/batch.slice (id 7192), stall false
+preempt true, shop slice 20 ms
+state enabled, ops shopsched
+enqueued: shop 39953, batch 22771; batch rescued 0, preempted 20170
+DEBUG dispatch shop 39953 batch 22770 none 871; batch other 0 (); batch runs 22819 >3ms 832 max 702444 us; shop >20ms 152 max 4593892514 us
+DEBUG shop wait log2(us) [0, 4062, 8963, 14156, 3512, 4280, 2574, 1371, 254, 185, 457, 67, 19, 42, 11, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+DEBUG batch wait log2(us) [0, 12, 2262, 1982, 3460, 4704, 1941, 748, 1474, 1394, 1353, 3426, 3, 8, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+after unload: state disabled
+== round i1 mode scx: batch got 2526 cs of CPU in 20 s, idle 1 cs, steal 0 cs
+slices ms before: shop=870156 payment=6684 system=121557 user=802879 
+slices ms after:  shop=883756 payment=6784 system=122052 user=803319 
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           672     33.6     22.57     71.21     82.19      0
+checkout       236     11.8     40.77     78.96    105.70      0
+products       672     33.6     44.19     89.84    106.80      0
+search         672     33.6     31.18     80.49     97.57      0
+attached: batch cgroup /sys/fs/cgroup/batch.slice (id 7192), stall false
+preempt true, shop slice 20 ms
+state enabled, ops shopsched
+enqueued: shop 40417, batch 22754; batch rescued 0, preempted 20216
+DEBUG dispatch shop 40417 batch 22753 none 883; batch other 0 (); batch runs 22806 >3ms 945 max 267354 us; shop >20ms 154 max 4623269545 us
+DEBUG shop wait log2(us) [1, 4295, 9337, 13725, 3501, 4499, 2524, 1475, 243, 207, 445, 82, 30, 46, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+DEBUG batch wait log2(us) [0, 9, 2354, 2025, 3477, 4586, 1920, 725, 1469, 1396, 1378, 3387, 6, 16, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+after unload: state disabled
+== round i1 mode scx: batch got 2516 cs of CPU in 20 s, idle 0 cs, steal 0 cs
+slices ms before: shop=883756 payment=6784 system=122087 user=803513 
+slices ms after:  shop=897472 payment=6888 system=122598 user=803966 
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           675     33.8     21.81     69.16     86.02      0
+checkout       240     12.0     44.26     90.51     98.13      0
+products       675     33.8     44.19     88.68     95.77      0
+search         675     33.8     31.61     85.14     96.20      0
+attached: batch cgroup /sys/fs/cgroup/batch.slice (id 7192), stall false
+preempt true, shop slice 20 ms
+state enabled, ops shopsched
+enqueued: shop 40879, batch 23038; batch rescued 0, preempted 20524
+DEBUG dispatch shop 40879 batch 23037 none 806; batch other 0 (); batch runs 23081 >3ms 889 max 383803 us; shop >20ms 157 max 4652782105 us
+DEBUG shop wait log2(us) [0, 4193, 9207, 14262, 3646, 4471, 2662, 1409, 258, 198, 431, 70, 26, 31, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+DEBUG batch wait log2(us) [0, 4, 2307, 1975, 3453, 4709, 2117, 742, 1467, 1395, 1422, 3423, 4, 13, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+after unload: state disabled
+== round i1 mode scx: batch got 2541 cs of CPU in 20 s, idle 2 cs, steal 0 cs
+slices ms before: shop=897472 payment=6888 system=122631 user=804152 
+slices ms after:  shop=910984 payment=6987 system=123118 user=804587 
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           668     33.4     22.80     70.29     77.52      0
+checkout       234     11.7     42.09     86.70     99.82      0
+products       668     33.4     44.16     78.71    118.78      0
+search         668     33.4     32.49     81.25     92.12      0
+attached: batch cgroup /sys/fs/cgroup/batch.slice (id 7192), stall false
+preempt true, shop slice 20 ms
+state enabled, ops shopsched
+enqueued: shop 40190, batch 22623; batch rescued 0, preempted 20089
+DEBUG dispatch shop 40190 batch 22622 none 845; batch other 0 (); batch runs 22671 >3ms 835 max 278958 us; shop >20ms 151 max 4682145242 us
+DEBUG shop wait log2(us) [3, 4373, 9349, 13675, 3358, 4538, 2484, 1377, 235, 215, 444, 74, 24, 36, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+DEBUG batch wait log2(us) [0, 9, 2386, 2026, 3436, 4609, 1799, 732, 1448, 1351, 1402, 3406, 4, 11, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+after unload: state disabled
+== round i1 mode scx: batch got 2535 cs of CPU in 20 s, idle 1 cs, steal 0 cs
+slices ms before: shop=910984 payment=6987 system=123170 user=804781 
+slices ms after:  shop=924485 payment=7085 system=123657 user=805212 
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           667     33.4     22.64     72.17     80.13      0
+checkout       235     11.8     40.38     94.07    107.77      0
+products       667     33.4     44.06     90.16    103.98      0
+search         667     33.4     31.83     83.86     96.02      0
+attached: batch cgroup /sys/fs/cgroup/batch.slice (id 7192), stall false
+preempt true, shop slice 20 ms
+state enabled, ops shopsched
+enqueued: shop 40279, batch 22533; batch rescued 0, preempted 20029
+DEBUG dispatch shop 40279 batch 22532 none 861; batch other 0 (); batch runs 22583 >3ms 873 max 387649 us; shop >20ms 152 max 4711582123 us
+DEBUG shop wait log2(us) [1, 4359, 9231, 13861, 3348, 4626, 2401, 1404, 246, 233, 443, 71, 17, 23, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+DEBUG batch wait log2(us) [0, 6, 2320, 1983, 3512, 4335, 1981, 739, 1497, 1373, 1405, 3365, 2, 9, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+after unload: state disabled
+== round i1 mode scx: batch got 2535 cs of CPU in 20 s, idle 0 cs, steal 1 cs
+slices ms before: shop=924485 payment=7085 system=123690 user=805402 
+slices ms after:  shop=938023 payment=7186 system=124196 user=805846 
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           667     33.4     22.61     70.43     82.77      0
+checkout       236     11.8     42.41     87.82    120.01      0
+products       667     33.4     44.12     83.38    107.13      0
+search         667     33.4     31.93     80.11     92.24      0
+attached: batch cgroup /sys/fs/cgroup/batch.slice (id 7192), stall false
+preempt true, shop slice 20 ms
+state enabled, ops shopsched
+enqueued: shop 40350, batch 22910; batch rescued 0, preempted 20390
+DEBUG dispatch shop 40350 batch 22909 none 851; batch other 0 (); batch runs 22955 >3ms 875 max 382963 us; shop >20ms 152 max 4741010020 us
+DEBUG shop wait log2(us) [2, 4103, 9174, 14122, 3500, 4414, 2656, 1348, 243, 197, 444, 79, 18, 38, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+DEBUG batch wait log2(us) [0, 3, 2272, 2024, 3448, 4721, 2014, 803, 1443, 1376, 1420, 3363, 5, 12, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+after unload: state disabled
+== round i1 mode scx: batch got 2480 cs of CPU in 20 s, idle 0 cs, steal 1 cs
+slices ms before: shop=938023 payment=7186 system=124245 user=806036 
+slices ms after:  shop=952089 payment=7262 system=124628 user=806634 
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           511     25.6     23.01    173.70    187.92      0
+checkout       175      8.8     40.99    204.12    205.43      0
+products       511     25.6     44.44    199.94    203.35      0
+search         511     25.6     34.16    188.53    203.85      0
+attached: batch cgroup /sys/fs/cgroup/batch.slice (id 7192), stall false
+preempt true, shop slice 20 ms
+state enabled, ops shopsched
+enqueued: shop 30885, batch 17262; batch rescued 32, preempted 15413
+DEBUG dispatch shop 30885 batch 17229 none 710; batch other 0 (); batch runs 17315 >3ms 692 max 313544 us; shop >20ms 143 max 4770462936 us
+DEBUG shop wait log2(us) [1, 3096, 7032, 10453, 2680, 3345, 2140, 1188, 237, 172, 389, 90, 18, 31, 7, 0, 5, 1, 0, 0, 0, 0, 0, 0]
+DEBUG batch wait log2(us) [0, 6, 1688, 1571, 2578, 3511, 1514, 524, 1122, 1013, 1089, 2604, 2, 6, 0, 0, 33, 0, 0, 0, 0, 0, 0, 0]
+after unload: state disabled

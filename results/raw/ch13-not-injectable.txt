@@ -1,0 +1,12 @@
+$ sudo ../target/release/fsyncfail /sys/fs/cgroup/shop.slice 10 1 5 vfs_fsync
+Error: attach to vfs_fsync
+
+Caused by:
+    0: `bpf_link_create` failed
+    1: Invalid argument (os error 22)
+$ sudo ../target/release/fsyncfail /sys/fs/cgroup/shop.slice 10 1 5 do_fsync
+Error: attach to do_fsync
+
+Caused by:
+    0: `bpf_link_create` failed
+    1: Invalid argument (os error 22)

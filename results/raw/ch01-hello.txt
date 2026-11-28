@@ -1,0 +1,6 @@
+counting program starts for 5 seconds...
+date             10
+ls               10
+bash             1
+grep             1
+seq              1

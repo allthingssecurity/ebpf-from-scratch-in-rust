@@ -1,0 +1,21 @@
+# ebpf3 (e2-medium, 2 vCPUs, 7.0.0-1018-gcp)
+--- aya
+PID     COMM             FILENAME
+8966    true             /bin/true
+8967    echo             /bin/echo
+--- c
+PID     COMM             FILENAME
+8976    true             /bin/true
+8977    echo             /bin/echo
+--- libbpf-rs
+PID     COMM             FILENAME
+8986    true             /bin/true
+8987    echo             /bin/echo
+--- go
+PID     COMM             FILENAME
+9000    true             /bin/true
+9001    echo             /bin/echo
+--- bcc
+PID     COMM             FILENAME
+9088    true             /bin/true
+9089    echo             /bin/echo

@@ -1,0 +1,10 @@
+# sudo ./btf-read.sh on ebpf3
+-r--r--r-- 1 root root 7293377 Nov 27 12:08 /sys/kernel/btf/vmlinux
+--- c/execsnoop-c
+26729 openat(AT_FDCWD, "/sys/kernel/btf/vmlinux", O_RDONLY|O_CLOEXEC) = 3
+reads from fd 3: 1790, bytes: 7304170
+26729 mmap(NULL, 23640, PROT_READ, MAP_PRIVATE, 3, 0) = 0x7c9d66cef000
+--- ../target/release/execsnoop-rs
+26787 openat(AT_FDCWD, "/sys/kernel/btf/vmlinux", O_RDONLY) = 4
+reads from fd 4: 0, bytes: 
+26787 mmap(NULL, 7293377, PROT_READ, MAP_PRIVATE, 4, 0) = 0x7e4f4170b000

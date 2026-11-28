@@ -1,0 +1,124 @@
+# code/ch01-hello/strace-cost.sh on ebpf1 (e2-medium, 2 vCPUs), 2026-11-27
+=== round 1: nothing attached
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           788     39.4     16.52     56.61     71.24      0
+checkout       278     13.9     40.79     81.58    100.75      0
+products       788     39.4     44.31     81.71     94.94      0
+search         788     39.4     23.16     65.67     87.43      0
+=== round 1: strace -f -c -p 10177
+strace: Process 10177 attached with 18 threads
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           626     31.3     24.27     83.45    106.28      0
+checkout       222     11.1     55.61    147.40    170.56      0
+products       626     31.3     48.97    117.53    163.61      0
+search         626     31.3     27.84    100.83    141.50      0
+strace: Process 18724 detached
+strace: Process 18720 detached
+strace: Process 18715 detached
+strace: Process 18714 detached
+strace: Process 18713 detached
+strace: Process 15959 detached
+strace: Process 10193 detached
+strace: Process 10191 detached
+strace: Process 10190 detached
+strace: Process 10189 detached
+strace: Process 10188 detached
+strace: Process 10187 detached
+strace: Process 10186 detached
+strace: Process 10185 detached
+strace: Process 10181 detached
+strace: Process 18721 detached
+strace: Process 10192 detached
+strace: Process 10177 detached
+strace counted: 100.00   23.972213         341     70239      5600 total
+=== round 1: bpftrace, raw_syscalls:sys_enter for pid 10177
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           777     38.9     18.22     55.16     69.67      0
+checkout       275     13.8     40.43     82.28     96.27      0
+products       777     38.9     44.30     77.22     86.03      0
+search         777     38.9     23.00     58.23     71.68      0
+
+
+@syscalls: 85501
+=== round 2: nothing attached
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           783     39.1     16.88     54.93    100.03      0
+checkout       274     13.7     41.02     95.13    128.92      0
+products       783     39.1     44.33     79.15     95.92      0
+search         783     39.1     22.92     69.60    107.93      0
+=== round 2: strace -f -c -p 10177
+strace: Process 10177 attached with 18 threads
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           656     32.8     24.14     59.01     66.37      0
+checkout       231     11.6     55.55    102.43    111.43      0
+products       656     32.8     50.02     84.86     88.16      0
+search         656     32.8     26.85     62.28     92.81      0
+strace: Process 18721 detached
+strace: Process 18720 detached
+strace: Process 18715 detached
+strace: Process 15959 detached
+strace: Process 18713 detached
+strace: Process 18724 detached
+strace: Process 18714 detached
+strace: Process 10193 detached
+strace: Process 10192 detached
+strace: Process 10191 detached
+strace: Process 10190 detached
+strace: Process 10189 detached
+strace: Process 10188 detached
+strace: Process 10187 detached
+strace: Process 10186 detached
+strace: Process 10185 detached
+strace: Process 10181 detached
+strace: Process 10177 detached
+strace counted: 100.00   23.430712         319     73339      5819 total
+=== round 2: bpftrace, raw_syscalls:sys_enter for pid 10177
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           779     39.0     17.90     51.20     68.73      0
+checkout       274     13.7     42.99     73.20     75.25      0
+products       779     39.0     44.21     78.10     90.77      0
+search         779     39.0     23.48     58.78     70.19      0
+
+
+@syscalls: 85680
+=== round 3: nothing attached
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           767     38.4     17.18     55.29     83.79      0
+checkout       272     13.6     41.68     82.18     90.85      0
+products       767     38.4     44.65     80.17    114.13      0
+search         767     38.4     23.87     65.27    114.61      0
+=== round 3: strace -f -c -p 10177
+strace: Process 10177 attached with 18 threads
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           677     33.9     21.95     61.54     66.62      0
+checkout       239     11.9     54.00     91.43    111.79      0
+products       677     33.9     48.46     87.81    102.68      0
+search         677     33.9     25.97     64.12     77.60      0
+strace counted: 100.00   24.270267         320     75707      5996 total
+=== round 3: bpftrace, raw_syscalls:sys_enter for pid 10177
+strace: Process 18715 detached
+strace: Process 15959 detached
+strace: Process 10192 detached
+strace: Process 10191 detached
+strace: Process 10185 detached
+strace: Process 10181 detached
+strace: Process 10186 detached
+strace: Process 10188 detached
+strace: Process 10190 detached
+strace: Process 18713 detached
+strace: Process 18714 detached
+strace: Process 18720 detached
+strace: Process 18721 detached
+strace: Process 18724 detached
+strace: Process 10193 detached
+strace: Process 10189 detached
+strace: Process 10187 detached
+strace: Process 10177 detached
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           771     38.5     17.27     53.35     70.17      0
+checkout       273     13.7     40.92     72.90     73.95      0
+products       771     38.5     44.46     80.65    108.25      0
+search         771     38.5     23.68     66.62     90.48      0
+
+
+@syscalls: 84811

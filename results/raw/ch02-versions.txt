@@ -1,0 +1,43 @@
+$ uname -r
+7.0.0-1018-gcp
+$ clang --version | head -1
+Ubuntu clang version 18.1.3 (1ubuntu1)
+$ bpftrace --version
+bpftrace v0.20.2
+$ /usr/local/sbin/bpftool version
+bpftool v7.8.1
+using libbpf v1.8
+features: llvm, crypto, skeletons
+$ rustc --version
+rustc 1.100.0 (0ef1bc386 2026-11-09)
+$ rustc +nightly-2026-11-25 --version
+rustc 1.102.0-nightly (739adecd4 2026-11-24)
+$ bpf-linker --version
+bpf-linker 0.13.0
+$ which -a bpftool
+/usr/local/sbin/bpftool
+/usr/sbin/bpftool
+/sbin/bpftool
+$ /usr/sbin/bpftool version   # Ubuntu's wrapper from linux-tools
+WARNING: bpftool not found for kernel 7.0.0-1018
+
+  You may need to install the following packages for this specific kernel:
+    linux-tools-7.0.0-1018-gcp
+    linux-cloud-tools-7.0.0-1018-gcp
+
+  You may also want to install one of the following packages to keep up to date:
+    linux-tools-gcp
+    linux-cloud-tools-gcp
+$ ls /usr/lib/linux-tools/$(uname -r)/
+cpupower
+intel-speed-select
+perf
+turbostat
+usbip
+usbipd
+x86_energy_perf_policy
+$ ls /usr/local/bin/bpftool
+ls: cannot access '/usr/local/bin/bpftool': No such file or directory
+$ swapon --show
+NAME      TYPE SIZE USED PRIO
+/swapfile file   2G  40K   -1

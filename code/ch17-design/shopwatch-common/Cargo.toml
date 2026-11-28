@@ -1,0 +1,12 @@
+[package]
+name = "shopwatch-common"
+version = "0.1.0"
+edition = "2021"
+
+[features]
+# The loader turns this on to read the types out of maps; the kernel half
+# builds without aya.
+user = ["aya"]
+
+[dependencies]
+aya = { version = "=0.16.0", optional = true }

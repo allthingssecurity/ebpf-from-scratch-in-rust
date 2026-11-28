@@ -1,0 +1,16 @@
+# sudo ./startup.sh on ebpf3 (e2-medium, 2 vCPUs, 7.0.0-1018-gcp). verified_insns: bpftool's JSON had no such key (None)
+aya: first event after 13 ms 12 ms 12 ms
+c: first event after 40 ms 42 ms 39 ms
+libbpf-rs: first event after 30 ms 30 ms 30 ms
+go: first event after 49 ms 57 ms 48 ms
+bcc: first event after 855 ms 886 ms 834 ms
+   prog handle_exec: xlated 1288 B, jited 696 B, verified_insns None, memlock 4096 B
+aya: peak RSS 3416 KB, 5.05 s wall, 0.01 s user, 0.01 s sys
+   prog handle_exec: xlated 224 B, jited 132 B, verified_insns None, memlock 4096 B
+c: peak RSS 17220 KB, 4.52 s wall, 0.02 s user, 0.03 s sys
+   prog handle_exec: xlated 224 B, jited 132 B, verified_insns None, memlock 4096 B
+libbpf-rs: peak RSS 3496 KB, 5.06 s wall, 0.04 s user, 0.00 s sys
+   prog handle_exec: xlated 224 B, jited 132 B, verified_insns None, memlock 4096 B
+go: peak RSS 8544 KB, 5.07 s wall, 0.10 s user, 0.04 s sys
+   prog tracepoint__sched__sched_process_exec: xlated 224 B, jited 132 B, verified_insns None, memlock 4096 B
+bcc: peak RSS 142588 KB, 5.85 s wall, 0.68 s user, 0.22 s sys

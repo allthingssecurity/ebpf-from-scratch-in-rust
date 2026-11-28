@@ -1,0 +1,13 @@
+// Per run: CPU time and long runs (> 20 ms on the CPU at once) by command,
+// and sched_yield calls, from scheduler-independent tracepoints.
+tracepoint:sched:sched_switch {
+  $s = @start[cpu];
+  if ($s) {
+    $d = (nsecs - $s) / 1000;
+    @cpu_us[args.prev_comm] = sum($d);
+    if ($d > 20000) { @long_runs[args.prev_comm] = count(); }
+    @max_run_us[args.prev_comm] = max($d);
+  }
+  @start[cpu] = nsecs;
+}
+tracepoint:raw_syscalls:sys_enter /args.id == 24/ { @sched_yield[comm] = count(); }

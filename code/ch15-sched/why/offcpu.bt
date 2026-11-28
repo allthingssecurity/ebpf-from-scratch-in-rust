@@ -1,0 +1,19 @@
+// When a shop-backend thread is off the CPU for more than 50 ms, where
+// did it go to sleep (kernel stack) and how long was it away?
+tracepoint:sched:sched_switch {
+  if (args.prev_comm == "shop-backend") {
+    @off[args.prev_pid] = nsecs;
+    @kst[args.prev_pid] = kstack(8);
+    @ust[args.prev_pid] = ustack(6);
+  }
+  $t = @off[args.next_pid];
+  if ($t) {
+    $ms = (nsecs - $t) / 1000000;
+    if ($ms > 50) {
+      @long[@kst[args.next_pid], @ust[args.next_pid]] = count();
+      @long_ms = hist($ms);
+    }
+    delete(@off[args.next_pid]);
+  }
+}
+END { clear(@off); clear(@kst); clear(@ust); }

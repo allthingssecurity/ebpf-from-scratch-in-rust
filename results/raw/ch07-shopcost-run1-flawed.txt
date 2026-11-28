@@ -1,0 +1,16 @@
+# FIRST shopcost.sh run (flawed: req/s column = real req/s + bpf_stats run_cnt, because the awk summed column 3 of every line; hooks run in order, not interleaved). Kept for the war story.
+none - run 1: 144.5 req/s, checkout p99 64.08 ms, hits 0, 0 ns/run
+none - run 2: 141.8 req/s, checkout p99 73.39 ms, hits 0, 0 ns/run
+none - run 3: 145.8 req/s, checkout p99 66.41 ms, hits 0, 0 ns/run
+fentry tcp_sendmsg run 1: 22592.3 req/s, checkout p99 69.90 ms, hits 22449, 168.3 ns/run
+fentry tcp_sendmsg run 2: 22849.8 req/s, checkout p99 65.64 ms, hits 22705, 168.9 ns/run
+fentry tcp_sendmsg run 3: 22330.4 req/s, checkout p99 64.41 ms, hits 22189, 188.0 ns/run
+kprobe tcp_sendmsg run 1: 20360.1 req/s, checkout p99 129.71 ms, hits 20231, 332.0 ns/run
+kprobe tcp_sendmsg run 2: 17294.4 req/s, checkout p99 143.24 ms, hits 17185, 341.5 ns/run
+kprobe tcp_sendmsg run 3: 17943.9 req/s, checkout p99 137.75 ms, hits 17830, 294.7 ns/run
+raw_tp sys_enter run 1: 183226.7 req/s, checkout p99 180.26 ms, hits 183119, 71.5 ns/run
+raw_tp sys_enter run 2: 187982.3 req/s, checkout p99 172.50 ms, hits 187871, 204.1 ns/run
+raw_tp sys_enter run 3: 134155.9 req/s, checkout p99 253.81 ms, hits 134068, 391.8 ns/run
+uprobe /lib/x86_64-linux-gnu/libc.so.6:malloc run 1: 673531.3 req/s, checkout p99 724.99 ms, hits 673507, 115.0 ns/run
+uprobe /lib/x86_64-linux-gnu/libc.so.6:malloc run 2: 1016193.4 req/s, checkout p99 365.74 ms, hits 1016157, 49.1 ns/run
+uprobe /lib/x86_64-linux-gnu/libc.so.6:malloc run 3: 1025821.6 req/s, checkout p99 279.92 ms, hits 1025785, 50.0 ns/run

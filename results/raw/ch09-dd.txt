@@ -1,0 +1,4 @@
+$ dd if=/dev/zero of=/var/tmp/t.img bs=1M count=256 conv=fsync    # idle machine
+256+0 records in
+256+0 records out
+268435456 bytes (268 MB, 256 MiB) copied, 2.12535 s, 126 MB/s

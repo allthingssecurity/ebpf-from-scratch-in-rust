@@ -1,0 +1,55 @@
+  t      rx    ipin   noect  noport sn_proc sn_drop busy0 busy1
+  1      0k      0k      0k      0k      0k      0k   17%   29%
+  2      0k      0k      0k      0k      0k      0k   34%   16%
+  3    850k   8435k   8394k      0k   6176k      0k   97%   97%
+  4   8409k    824k    866k      0k   3083k      0k   63%   64%
+  5      0k      0k      0k      0k      0k      0k    5%    5%
+  6      0k      0k      0k      0k      0k      0k   14%   22%
+  7      0k      0k      0k      0k      0k      0k    7%    8%
+  8      0k      0k      0k      0k      0k      0k    3%    4%
+  9      0k      0k      0k      0k      0k      0k    5%    5%
+ 10      0k      0k      0k      0k      0k      0k    8%    7%
+ 11      0k      0k      0k      0k      0k      0k    4%    5%
+ 12      0k      0k      0k      0k      0k      0k    5%    7%
+ 13      0k      0k      0k      0k      0k      0k   15%   13%
+ 14      0k      0k      0k      0k      0k      0k    7%    6%
+ 15      0k      0k      0k      0k      0k      0k    4%    4%
+ 16      0k      0k      0k      0k      0k      0k    4%    4%
+ 17      0k      0k      0k      0k      0k      0k    5%    6%
+ 18      0k      0k      0k      0k      0k      0k    4%    3%
+ 19      0k      0k      0k      0k      0k      0k    3%    4%
+ 20      0k      0k      0k      0k      0k      0k    4%    3%
+ 21      0k      0k      0k      0k      0k      0k    3%    4%
+ 22      0k      0k      0k      0k      0k      0k    6%    4%
+ 23      0k      0k      0k      0k      0k      0k    5%    4%
+ 24      0k      0k      0k      0k      0k      0k   11%   11%
+ 9260060 463003000 DROP       0    --  *      *       10.128.0.11          0.0.0.0/0           
+Result: OK: 19947116(c19947116+d0) usec, 40470518 (64byte,0frags)
+ 2028890pps 1038Mb/sec (1038791680bps) errors: 0
+  t      rx    ipin   noect  noport sn_proc sn_drop busy0 busy1
+  1      0k      0k      0k      0k      0k      0k    2%   14%
+  2    289k   6218k   6176k   6220k   4327k      0k   94%   94%
+  3   9765k   3836k   3878k   3834k   5728k      0k   89%   89%
+  4      0k      0k      0k      0k      0k      0k    8%    9%
+  5      0k      0k      0k      0k      0k      0k    6%    6%
+  6      0k      0k      0k      0k      0k      0k    4%    5%
+  7      0k      0k      0k      0k      0k      0k    4%    4%
+  8      0k      0k      0k      0k      0k      0k   11%   11%
+  9      0k      0k      0k      0k      0k      0k    4%    4%
+ 10      0k      0k      0k      0k      0k      0k    5%    5%
+ 11      0k      0k      0k      0k      0k      0k    2%    6%
+ 12      0k      0k      0k      0k      0k      0k    3%    4%
+ 13      0k      0k      0k      0k      0k      0k    5%    6%
+ 14      0k      0k      0k      0k      0k      0k    4%    5%
+ 15      0k      0k      0k      0k      0k      0k   12%   12%
+ 16      0k      0k      0k      0k      0k      0k    4%    5%
+ 17      0k      0k      0k      0k      0k      0k    5%    5%
+ 18      0k      0k      0k      0k      0k      0k    4%    4%
+ 19      0k      0k      0k      0k      0k      0k    5%    3%
+ 20      0k      0k      0k      0k      0k      0k    3%    4%
+ 21      0k      0k      0k      0k      0k      0k    5%    4%
+ 22      0k      0k      0k      0k      0k      0k    3%    4%
+ 23      0k      0k      0k      0k      0k      0k    6%    4%
+ 24      0k      0k      0k      0k      0k      0k    4%    5%
+Result: OK: 19959097(c19959097+d0) usec, 40078205 (64byte,0frags)
+ 2008016pps 1028Mb/sec (1028104192bps) errors: 0

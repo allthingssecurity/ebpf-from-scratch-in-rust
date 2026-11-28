@@ -1,0 +1,23 @@
+// SQLite statements that spend more than 10 ms in sqlite3_step.
+// bpftrace keeps the first 64 bytes of the SQL (BPFTRACE_MAX_STRLEN).
+uprobe:/usr/lib/x86_64-linux-gnu/libsqlite3.so.0:sqlite3_prepare_v3
+{ @sql[tid] = str(arg1, arg2); @pp[tid] = arg4; }
+uretprobe:/usr/lib/x86_64-linux-gnu/libsqlite3.so.0:sqlite3_prepare_v3
+/@pp[tid]/
+{
+  @text[*(uint64 *)uptr(@pp[tid])] = @sql[tid];
+  delete(@sql[tid]); delete(@pp[tid]);
+}
+uprobe:/usr/lib/x86_64-linux-gnu/libsqlite3.so.0:sqlite3_step
+{ @stmt[tid] = arg0; @t0[tid] = nsecs; }
+uretprobe:/usr/lib/x86_64-linux-gnu/libsqlite3.so.0:sqlite3_step
+/@t0[tid]/
+{ @ns[@stmt[tid]] += nsecs - @t0[tid]; delete(@t0[tid]); }
+uprobe:/usr/lib/x86_64-linux-gnu/libsqlite3.so.0:sqlite3_reset,
+uprobe:/usr/lib/x86_64-linux-gnu/libsqlite3.so.0:sqlite3_finalize
+/@ns[arg0] > 10000000/
+{ printf("%4d ms  %s\n", @ns[arg0] / 1000000, @text[arg0]); }
+uprobe:/usr/lib/x86_64-linux-gnu/libsqlite3.so.0:sqlite3_reset,
+uprobe:/usr/lib/x86_64-linux-gnu/libsqlite3.so.0:sqlite3_finalize
+{ delete(@ns[arg0]); }
+END { clear(@sql); clear(@pp); clear(@text); clear(@stmt); clear(@t0); clear(@ns); }

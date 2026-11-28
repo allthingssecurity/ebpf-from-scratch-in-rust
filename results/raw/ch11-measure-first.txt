@@ -1,0 +1,53 @@
+none            sent    1932 kpps  rx     905 kpps  dropped     695 kpps  cpu: user  0.8% sys  6.1% softirq 67.4% steal  0.0% idle 25.5%
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+TypeError: unsupported operand type(s) for +: 'int' and 'list'
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/usr/lib/python3.12/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 2 column 1 (char 1)
+xdp-skb         sent    1946 kpps  rx    1687 kpps  dropped       0 kpps  cpu: user  0.0% sys 98.1% softirq  0.0% steal  0.0% idle  0.5%
+  27            1            0
+  28            5            0
+  29            7            0
+  30            7            0
+busiest sources:
+  10.128.0.11          21187020
+  ssh-client            89
+  169.254.169.254             3
+Result: OK: 19931626(c19931026+d599) usec, 38791607 (64byte,0frags)
+ 1946233pps 996Mb/sec (996471296bps) errors: 0
+
+[exited with code 0]
+--- head of /tmp/xdpdrop.log from the xdp-skb run above (read afterwards)
+attached to ens4 in skb mode
+blocking 10.128.0.11/32
+ sec     passed/s    dropped/s
+   1           27            0
+   2            6            0
+   3           15            0
+   4            0       531432
+   5            0      1096672
+   6            0      1104104
+   7            0      1090723
+   8            1      1081207
+   9            1      1124788
+  10            2      1064814
+  11            0      1154816
+  12            1      1090495
+  13            0      1121432
+  14            2      1089420
+  15            2      1085776
+  16            0      1095560
+  17            0      1076840
+...

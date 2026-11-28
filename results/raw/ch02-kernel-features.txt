@@ -1,0 +1,15 @@
+kernel: 7.0.0-1018-gcp
+active LSMs: lockdown,capability,landlock,yama,apparmor,bpf,ima,evm
+CONFIG_BPF_SYSCALL=y
+CONFIG_BPF_JIT=y
+CONFIG_BPF_LSM=y
+CONFIG_SCHED_CLASS_EXT=y
+CONFIG_UPROBES=y
+CONFIG_NET_CLS_BPF=m
+CONFIG_NET_ACT_BPF=m
+CONFIG_DEBUG_INFO_BTF=y
+CONFIG_FPROBE=y
+CONFIG_BPF_KPROBE_OVERRIDE=y
+CONFIG_FUNCTION_ERROR_INJECTION=y
+kernel.unprivileged_bpf_disabled = 2
+BTF for the kernel: 7293377 bytes

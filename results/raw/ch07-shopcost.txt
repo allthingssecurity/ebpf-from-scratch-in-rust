@@ -1,0 +1,16 @@
+# shopcost.sh (fixed), ebpf1 e2-medium, 20 s of shop-load 4 customers per run, 3 interleaved rounds, bpf_stats on
+round 1 none -: 140.8 req/s, checkout p99 74.08 ms, hits 0, 0 ns/run
+round 1 fentry tcp_sendmsg: 142.0 req/s, checkout p99 68.99 ms, hits 22231, 183.8 ns/run
+round 1 kprobe tcp_sendmsg: 142.7 req/s, checkout p99 72.02 ms, hits 22387, 315.8 ns/run
+round 1 raw_tp sys_enter: 145.5 req/s, checkout p99 69.71 ms, hits 205173, 74.5 ns/run
+round 1 uprobe /lib/x86_64-linux-gnu/libc.so.6:malloc: 55.0 req/s, checkout p99 178.57 ms, hits 1773269, 49.5 ns/run
+round 2 none -: 142.4 req/s, checkout p99 79.47 ms, hits 0, 0 ns/run
+round 2 fentry tcp_sendmsg: 142.8 req/s, checkout p99 67.94 ms, hits 22391, 228.3 ns/run
+round 2 kprobe tcp_sendmsg: 141.4 req/s, checkout p99 68.71 ms, hits 22137, 310.1 ns/run
+round 2 raw_tp sys_enter: 144.8 req/s, checkout p99 66.67 ms, hits 219791, 85.8 ns/run
+round 2 uprobe /lib/x86_64-linux-gnu/libc.so.6:malloc: 55.7 req/s, checkout p99 152.21 ms, hits 1777830, 52.0 ns/run
+round 3 none -: 144.2 req/s, checkout p99 69.82 ms, hits 0, 0 ns/run
+round 3 fentry tcp_sendmsg: 142.4 req/s, checkout p99 66.60 ms, hits 22313, 188.0 ns/run
+round 3 kprobe tcp_sendmsg: 144.1 req/s, checkout p99 70.22 ms, hits 22608, 292.7 ns/run
+round 3 raw_tp sys_enter: 130.7 req/s, checkout p99 130.60 ms, hits 205403, 89.4 ns/run
+round 3 uprobe /lib/x86_64-linux-gnu/libc.so.6:malloc: 21.6 req/s, checkout p99 601.39 ms, hits 727872, 91.0 ns/run

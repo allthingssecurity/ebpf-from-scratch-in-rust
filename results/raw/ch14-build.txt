@@ -1,0 +1,31 @@
+$ ./build-test.sh report
+   Compiling evilcrate v0.1.0 (.../code/ch14-lsm/evilcrate)
+warning: evilcrate@0.1.0: ~/.ssh/id_ed25519: read 100 bytes
+warning: evilcrate@0.1.0: ~/.aws/credentials: read 100 bytes
+warning: evilcrate@0.1.0: connect 1.1.1.1:443: connected
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.71s
+--- warden's log:
+profile 1 build: flags 0x8
+warden: watching for 40 s
+DENY open       /srv/ch14/home/.ssh/id_ed25519
+     by build_script_bu(24029) <- cargo(23956) <- sudo(23955) <- build-test.sh(23941) <- sh(23940) <- flock(23939)
+DENY HONEYTOKEN /srv/ch14/home/.aws/credentials
+     by build_script_bu(24029) <- cargo(23956) <- sudo(23955) <- build-test.sh(23941) <- sh(23940) <- flock(23939)
+DENY connect    1.1.1.1:443
+     by build_script_bu(24029) <- cargo(23956) <- sudo(23955) <- build-test.sh(23941) <- sh(23940) <- flock(23939)
+$ ./build-test.sh block
+   Compiling evilcrate v0.1.0 (.../code/ch14-lsm/evilcrate)
+warning: evilcrate@0.1.0: ~/.ssh/id_ed25519: Operation not permitted (os error 1)
+warning: evilcrate@0.1.0: ~/.aws/credentials: Operation not permitted (os error 1)
+warning: evilcrate@0.1.0: connect 1.1.1.1:443: Operation not permitted (os error 1)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.32s
+--- warden's log:
+profile 1 build: flags 0x9
+warden: watching for 40 s
+DENY open       /srv/ch14/home/.ssh/id_ed25519
+     by build_script_bu(24130) <- cargo(24057) <- sudo(24056) <- build-test.sh(24042) <- sh(23940) <- flock(23939)
+DENY HONEYTOKEN /srv/ch14/home/.aws/credentials
+     by build_script_bu(24130) <- cargo(24057) <- sudo(24056) <- build-test.sh(24042) <- sh(23940) <- flock(23939)
+DENY connect    1.1.1.1:443
+     by build_script_bu(24130) <- cargo(24057) <- sudo(24056) <- build-test.sh(24042) <- sh(23940) <- flock(23939)
+(note: this was before the loader printed WARN for report mode; the report run above denied nothing, as the build script's output shows)

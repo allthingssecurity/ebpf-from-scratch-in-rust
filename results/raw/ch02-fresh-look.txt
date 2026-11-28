@@ -1,0 +1,53 @@
+$ bpftool prog list   # as a normal user
+Error: can't get next program: Operation not permitted
+$ sudo bpftool prog list | grep -c '^[0-9]'
+12
+$ sudo bpftool prog list   (first two)
+646: cgroup_device  name sd_devices  tag 9f0126175d483e7a  gpl
+	loaded_at 2026-11-27T10:22:38+0000  uid 0
+	xlated 504B  jited 314B  memlock 4096B
+	pids systemd(1)
+647: cgroup_device  name sd_devices  tag 9f0126175d483e7a  gpl
+	loaded_at 2026-11-27T10:22:38+0000  uid 0
+	xlated 504B  jited 314B  memlock 4096B
+	pids systemd(1)
+$ sudo bpftool prog list | awk '/^[0-9]/ {print $2, $4}' | sort | uniq -c
+      6 cgroup_device sd_devices
+      3 cgroup_skb sd_fw_egress
+      3 cgroup_skb sd_fw_ingress
+$ sudo bpftool cgroup tree
+CgroupPath
+ID       AttachType      AttachFlags       Name           
+/sys/fs/cgroup/system.slice/systemd-networkd.service
+    646      cgroup_device   multi             sd_devices                     
+/sys/fs/cgroup/system.slice/systemd-udevd.service
+    652      cgroup_inet_ingress multi             sd_fw_ingress                  
+    651      cgroup_inet_egress multi             sd_fw_egress                   
+/sys/fs/cgroup/system.slice/polkit.service
+    650      cgroup_device   multi             sd_devices                     
+/sys/fs/cgroup/system.slice/systemd-journald.service
+    649      cgroup_inet_ingress multi             sd_fw_ingress                  
+    648      cgroup_inet_egress multi             sd_fw_egress                   
+    647      cgroup_device   multi             sd_devices                     
+/sys/fs/cgroup/system.slice/chrony.service
+    657      cgroup_device   multi             sd_devices                     
+/sys/fs/cgroup/system.slice/systemd-resolved.service
+    653      cgroup_device   multi             sd_devices                     
+/sys/fs/cgroup/system.slice/systemd-logind.service
+    656      cgroup_inet_ingress multi             sd_fw_ingress                  
+    655      cgroup_inet_egress multi             sd_fw_egress                   
+    654      cgroup_device   multi             sd_devices                     
+$ sudo bpftool map list | grep -c '^[0-9]'
+3
+$ systemctl show -p IPAddressDeny -p DevicePolicy systemd-logind
+DevicePolicy=auto
+IPAddressDeny=0.0.0.0/0 ::/0
+$ systemctl show -p IPAddressDeny -p DevicePolicy systemd-networkd
+DevicePolicy=auto
+IPAddressDeny=
+$ systemctl show -p IPAddressDeny -p DevicePolicy systemd-udevd
+DevicePolicy=auto
+IPAddressDeny=0.0.0.0/0 ::/0
+$ systemctl show -p IPAddressDeny -p DevicePolicy systemd-journald
+DevicePolicy=auto
+IPAddressDeny=0.0.0.0/0 ::/0

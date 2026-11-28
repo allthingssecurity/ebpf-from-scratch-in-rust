@@ -1,0 +1,16 @@
+$ ./build-test.sh block   # final version of the loader
+   Compiling evilcrate v0.1.0 (.../code/ch14-lsm/evilcrate)
+warning: evilcrate@0.1.0: ~/.ssh/id_ed25519: Operation not permitted (os error 1)
+warning: evilcrate@0.1.0: ~/.aws/credentials: Operation not permitted (os error 1)
+warning: evilcrate@0.1.0: connect 1.1.1.1:443: Operation not permitted (os error 1)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.31s
+--- warden's log:
+profile 1 build: flags 0x9
+warden: watching for 40 s
+DENY open       /srv/ch14/home/.ssh/id_ed25519
+     by build_script_bu(29574) <- cargo(29501) <- sudo(29500) <- build-test.sh(29486) <- sh(29325) <- flock(29324)
+DENY HONEYTOKEN /srv/ch14/home/.aws/credentials
+     by build_script_bu(29574) <- cargo(29501) <- sudo(29500) <- build-test.sh(29486) <- sh(29325) <- flock(29324)
+     in run-r44449e9c7863458581e62461f0d95a80.scope (cgroup 21462 (gone))
+DENY connect    1.1.1.1:443
+     by build_script_bu(29574) <- cargo(29501) <- sudo(29500) <- build-test.sh(29486) <- sh(29325) <- flock(29324)

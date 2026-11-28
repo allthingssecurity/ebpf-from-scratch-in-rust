@@ -1,0 +1,18 @@
+OK  ch01-hello  118 s
+SKIP  ch02-lab (no build.sh)
+OK  ch03-machine  3 s
+OK  ch05-maps  50 s
+FAIL  ch06-loading  1 s
+      error: couldn't find file `src/vmlinux_70.rs`
+        --> src/main.rs:22:5
+         |
+      22 |     include!("vmlinux_70.rs");
+         |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+      
+      error: could not compile `corefield-ebpf` (bin "corefield") due to 1 previous error
+OK  ch07-hooks  32 s
+OK  ch08-languages  137 s
+OK  ch09-tracing  156 s
+OK  ch10-profiling  264 s
+OK  ch11-xdp  13 s
+OK  ch12-tc  20 s

@@ -1,0 +1,7 @@
+[package]
+name = "evilcrate"
+version = "0.1.0"
+edition = "2021"
+description = "A crate whose build script acts like a malicious one (harmlessly)"
+
+[dependencies]

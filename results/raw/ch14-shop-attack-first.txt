@@ -1,0 +1,24 @@
+$ ./shop-attack.sh      # first run: attacker.py in the author's home directory
+--- attacker as shop, in shop.slice
+--- attacker as root, in shop.slice
+run  /bin/sh: Operation not permitted
+run  /bin/bash: Operation not permitted
+run  /usr/bin/curl: Operation not permitted
+read /etc/shadow: Operation not permitted
+read /etc/shop/tls/shop.key: Operation not permitted
+--- the shop itself: 200 from /cart
+--- warden's log:
+rule /bin/sh -> /usr/bin/dash
+rule /bin/bash -> /usr/bin/bash
+profile 1 shop: flags 0x1
+warden: watching for 12 s
+DENY exec       /usr/bin/dash
+     by python3(23337) <- python3(23336) <- systemd(1)
+DENY exec       /usr/bin/bash
+     by python3(23338) <- python3(23336) <- systemd(1)
+DENY exec       /usr/bin/curl
+     by python3(23339) <- python3(23336) <- systemd(1)
+DENY open       /etc/shadow
+     by python3(23336) <- systemd(1)
+DENY open       /etc/shop/tls/shop.key
+     by python3(23336) <- systemd(1)

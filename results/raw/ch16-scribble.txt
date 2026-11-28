@@ -1,0 +1,12 @@
+scribble: attached to show() in pid 28141 for 3 s
+scribble: detached
+scribble-target: pid 28141
+hello, world
+hello, world
+hello, world
+eBPF!, world
+eBPF!, world
+eBPF!, world
+hello, world
+hello, world
+--- dmesg

@@ -1,0 +1,37 @@
+--- 50 runs
+      8 FAIL
+     42 PASS
+--- strace: system calls made by one run (counts)
+access arch_prctl brk clock_nanosleep close connect execve fstat getrandom gettid mmap mprotect munmap openat poll pread64 prlimit64 read rseq rt_sigaction sched_getaffinity set_robust_list set_tid_address sigaltstack socket write 
+clock_gettime in strace: 0
+--- recording until we have one PASS and one FAIL
+pass run: PASS (batch 1, 10 ms of 30 ms budget); ndrec: 11 records, 2 clock reads, 0 clock syscalls
+fail run: FAIL (batch 4, 40 ms of 30 ms budget); ndrec: 14 records, 2 clock reads, 0 clock syscalls
+--- passing run
+openat("/etc/ld.so.cache") = 3
+openat("/lib/x86_64-linux-gnu/libgcc_s.so.1") = 3
+openat("/lib/x86_64-linux-gnu/libc.so.6") = 3
+getrandom(8 bytes) = 8: 3b56a11220c9e255...
+openat("/proc/self/maps") = 3
+openat("/etc/flaky.conf") = -2
+connect(127.0.0.1:9090) = 0
+getrandom(16 bytes) = 16: a49b5df65e4a5a43...
+clock_gettime(MONOTONIC) = start + 0.0 ms
+clock_nanosleep(10.0 ms) = 0
+clock_gettime(MONOTONIC) = start + 10.2 ms
+--- diff passing failing
+4c4
+< getrandom(8 bytes) = 8: 3b56a11220c9e255...
+---
+> getrandom(8 bytes) = 8: 8df1c344e654c76a...
+8c8
+< getrandom(16 bytes) = 16: a49b5df65e4a5a43...
+---
+> getrandom(16 bytes) = 16: 2107344bd08d462b...
+11c11,14
+< clock_gettime(MONOTONIC) = start + 10.2 ms
+---
+> clock_nanosleep(10.0 ms) = 0
+> clock_nanosleep(10.0 ms) = 0
+> clock_nanosleep(10.0 ms) = 0
+> clock_gettime(MONOTONIC) = start + 40.7 ms

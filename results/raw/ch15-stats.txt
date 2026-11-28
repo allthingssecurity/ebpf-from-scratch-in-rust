@@ -1,0 +1,14 @@
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+checkout       231     11.6     39.36     86.29    104.39      0
+products       659     33.0     44.57     88.89     93.73      0
+shop_select_cpu      33310 runs     616 ns/run
+shop_enqueue         62084 runs     641 ns/run
+shop_running         62398 runs     221 ns/run
+shop_dispatch        62654 runs     841 ns/run
+shop_init                1 runs    2253 ns/run
+shop_exit                0 runs       0 ns/run
+attached: batch cgroup /sys/fs/cgroup/batch.slice (id 7192), stall false
+preempt true, shop slice 20 ms
+state enabled, ops shopsched
+enqueued: shop 39690, batch 22508; batch rescued 0, preempted 19810
+after unload: state disabled

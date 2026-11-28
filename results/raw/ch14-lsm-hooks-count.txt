@@ -1,0 +1,6 @@
+$ sudo grep -c " bpf_lsm_" /proc/kallsyms
+293
+$ sudo grep -c -E " [tTwW] bpf_lsm_" /proc/kallsyms        # functions only
+285
+$ sudo /usr/local/sbin/bpftool btf dump file /sys/kernel/btf/vmlinux | grep -c "FUNC .bpf_lsm_"
+285

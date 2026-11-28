@@ -1,0 +1,200 @@
+-rwxrwxr-x 2 user user 1910296 Nov 27 13:00 ../target/release/xdpdrop
+== NIC driver
+driver: virtio_net
+version: 1.0.0
+== kernel 7.0.0-1018-gcp
+== mode native
+(no xdp on ens4)
+xdp:
+
+Error: attach to ens4 in native mode
+
+Caused by:
+    0: netlink error: ["virtio_net: XDP expects header/data in single page, any_header_sg required"]
+    1: Invalid argument (os error 22)
+-- after exit:
+(no xdp on ens4)
+== mode skb
+prog/xdp id 2823
+xdp:
+ens4(2) generic id 2823
+attached to ens4 in skb mode
+ sec     passed/s    dropped/s
+   1            0            0
+   2            1            0
+   3            0            0
+   4            1            0
+busiest sources:
+  169.254.169.254             1
+-- after exit:
+(no xdp on ens4)
+bit  2 CTRL_GUEST_OFFLOADS  1
+bit  7 GUEST_TSO4           1
+bit 15 MRG_RXBUF            1
+bit 27 ANY_LAYOUT           0
+bit 32 VERSION_1            0
+none            offered  1149  delivered   523  dropped   523 kpps  (100% of delivered)
+iptables-input  offered  1146  delivered   850  dropped   850 kpps  (100% of delivered)
+iptables-raw    offered  1147  delivered  1068  dropped  1068 kpps  (100% of delivered)
+xdp-skb         offered  1140  delivered  1024  dropped  1024 kpps  (100% of delivered)
+none            offered  1145  delivered   524  dropped   524 kpps  (100% of delivered)
+iptables-input  offered  1154  delivered   860  dropped   860 kpps  (100% of delivered)
+iptables-raw    offered  1150  delivered  1067  dropped  1067 kpps  (100% of delivered)
+xdp-skb         offered  1139  delivered  1019  dropped  1019 kpps  (100% of delivered)
+none            offered  1121  delivered   500  dropped   500 kpps  (100% of delivered)
+iptables-input  offered  1123  delivered   865  dropped   865 kpps  (100% of delivered)
+iptables-raw    offered  1138  delivered  1071  dropped  1071 kpps  (100% of delivered)
+xdp-skb         offered  1138  delivered   950  dropped   950 kpps  (100% of delivered)
+quiet           offered    0 kpps  rx    0 kpps  CPU left: cpu0 100%  cpu1 100%
+none            offered  200 kpps  rx  201 kpps  CPU left: cpu0  49%  cpu1  58%
+iptables-input  offered  200 kpps  rx  154 kpps  CPU left: cpu0  41%  cpu1  48%
+iptables-raw    offered  200 kpps  rx  145 kpps  CPU left: cpu0  41%  cpu1  47%
+xdp-skb         offered  200 kpps  rx  160 kpps  CPU left: cpu0  49%  cpu1  56%
+quiet           offered    0 kpps  rx    0 kpps  CPU left: cpu0 100%  cpu1 100%
+none            offered  200 kpps  rx  142 kpps  CPU left: cpu0  28%  cpu1  29%
+iptables-input  offered  200 kpps  rx  146 kpps  CPU left: cpu0  43%  cpu1  45%
+iptables-raw    offered  200 kpps  rx  187 kpps  CPU left: cpu0  40%  cpu1  39%
+xdp-skb         offered  200 kpps  rx  199 kpps  CPU left: cpu0  64%  cpu1  65%
+quiet           offered    0 kpps  rx    0 kpps  CPU left: cpu0 100%  cpu1 100%
+none            offered  200 kpps  rx  147 kpps  CPU left: cpu0  26%  cpu1  25%
+iptables-input  offered  200 kpps  rx  139 kpps  CPU left: cpu0  36%  cpu1  35%
+iptables-raw    offered  200 kpps  rx  107 kpps  CPU left: cpu0  50%  cpu1  49%
+xdp-skb         offered  200 kpps  rx  127 kpps  CPU left: cpu0  63%  cpu1  58%
+== quiet
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           782     39.1     17.19     53.00     63.59      0
+checkout       274     13.7     42.70     78.36     79.48      0
+products       782     39.1     45.01     81.13     89.17      0
+search         782     39.1     23.27     59.92     71.51      0
+== udp
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart            10      0.5   3271.78   4192.07   4192.07      0
+checkout         4      0.2   3282.95   3786.94   3786.94      0
+products        10      0.5   1265.90   5261.85   5261.85      0
+search          10      0.5   3972.04   5456.87   5456.87      0
+  flood: Result: OK: 25914950(c25914950+d0) usec, 28710131 (64byte,0frags)
+  flood:  1107859pps 567Mb/sec (567223808bps) errors: 0
+== syn
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart            88      4.4    237.22    961.47    961.47      0
+checkout        29      1.4    252.72    721.75    721.75      0
+products        88      4.4    197.35    742.39    742.39      0
+search          88      4.4    323.84   1015.49   1015.49      0
+  flood: round-trip min/avg/max = 0.0/0.0/0.0 ms
+  flood: HPING 10.128.0.10 (ens4 10.128.0.10): S set, 40 headers + 0 data bytes
+== udp+iptables
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           354     17.7     22.75    183.60    286.10      0
+checkout       126      6.3     42.30    187.21    189.52      0
+products       354     17.7     50.64    453.80    639.71      0
+search         354     17.7     30.79    825.00    964.93      0
+  flood: Result: OK: 25914754(c25914754+d0) usec, 15864781 (64byte,0frags)
+  flood:  612191pps 313Mb/sec (313441792bps) errors: 0
+== udp+xdp
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           219     10.9     21.97   1145.98   1718.70      0
+checkout        80      4.0    198.08   1026.01   1026.01      0
+products       219     10.9    182.10    570.85    898.27      0
+search         219     10.9     31.64   1294.34   2159.98      0
+  flood: Result: OK: 26026468(c26026468+d0) usec, 17815973 (64byte,0frags)
+  flood:  684532pps 350Mb/sec (350480384bps) errors: 0
+== syn+xdp
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           438     21.9     22.10    179.16    190.53      0
+checkout       146      7.3     52.18    216.90    395.21      0
+products       438     21.9     46.78    202.96    217.28      0
+search         438     21.9     36.57    183.15    190.67      0
+  flood: round-trip min/avg/max = 0.0/0.0/0.0 ms
+  flood: HPING 10.128.0.10 (ens4 10.128.0.10): S set, 40 headers + 0 data bytes
+== quiet
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           772     38.6     17.58     53.36     57.58      0
+checkout       273     13.7     42.73     76.93     94.30      0
+products       772     38.6     45.00     81.48     88.25      0
+search         772     38.6     23.60     57.66     65.16      0
+== udp
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart            10      0.5   3059.96   7461.85   7461.85      0
+checkout         4      0.2   4231.02   6278.99   6278.99      0
+products        10      0.5   1779.04   6189.34   6189.34      0
+search          10      0.5   3909.39   7191.94   7191.94      0
+  flood: Result: OK: 25978935(c25978115+d820) usec, 28285800 (64byte,0frags)
+  flood:  1088797pps 557Mb/sec (557464064bps) errors: 0
+== syn
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           118      5.9    182.68    733.64    767.08      0
+checkout        37      1.9    240.52    753.82    753.82      0
+products       118      5.9    147.38    505.17    512.17      0
+search         118      5.9    233.04    785.34    984.34      0
+  flood: round-trip min/avg/max = 0.0/0.0/0.0 ms
+  flood: HPING 10.128.0.10 (ens4 10.128.0.10): S set, 40 headers + 0 data bytes
+== udp+iptables
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           120      6.0    232.13    484.58    494.45      0
+checkout        38      1.9    273.24    506.97    506.97      0
+products       120      6.0    235.37    725.70    729.67      0
+search         120      6.0    234.09    689.25    706.17      0
+  flood: Result: OK: 26037478(c26036826+d651) usec, 15476347 (64byte,0frags)
+  flood:  594387pps 304Mb/sec (304326144bps) errors: 0
+== udp+xdp
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           251     12.6     20.67   1174.81   1921.92      0
+checkout        93      4.7     53.49   1021.06   1021.06      0
+products       251     12.6    128.71    471.98    681.93      0
+search         251     12.6     33.58   1536.87   2352.27      0
+  flood: Result: OK: 25957790(c25957001+d788) usec, 17247236 (64byte,0frags)
+  flood:  664433pps 340Mb/sec (340189696bps) errors: 0
+== syn+xdp
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           327     16.4     35.33    225.30    237.95      0
+checkout       117      5.8     51.06    237.02    275.58      0
+products       327     16.4     49.07    239.97    248.33      0
+search         327     16.4     59.26    261.95    271.55      0
+  flood: round-trip min/avg/max = 0.0/0.0/0.0 ms
+  flood: HPING 10.128.0.10 (ens4 10.128.0.10): S set, 40 headers + 0 data bytes
+== quiet
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           773     38.6     17.96     51.26     61.18      0
+checkout       273     13.7     42.27     75.98     80.22      0
+products       773     38.6     44.59     75.69     86.01      0
+search         773     38.6     23.79     59.47     75.95      0
+== udp
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart            10      0.5   3247.16   3764.96   3764.96      0
+checkout         4      0.2   5266.74   5770.33   5770.33      0
+products        10      0.5   1787.02   3930.84   3930.84      0
+search          10      0.5   3215.01   4527.89   4527.89      0
+  flood: Result: OK: 25949571(c25948633+d938) usec, 27002852 (64byte,0frags)
+  flood:  1040589pps 532Mb/sec (532781568bps) errors: 0
+== syn
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           115      5.8     63.91    740.54    744.48      0
+checkout        36      1.8    237.89    768.51    768.51      0
+products       115      5.8    187.57    527.75    538.89      0
+search         115      5.8    238.06    750.37    764.11      0
+  flood: round-trip min/avg/max = 0.0/0.0/0.0 ms
+  flood: HPING 10.128.0.10 (ens4 10.128.0.10): S set, 40 headers + 0 data bytes
+== udp+iptables
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           113      5.7     39.44    741.70    749.90      0
+checkout        36      1.8    199.82    993.66    993.66      0
+products       113      5.7    174.91    733.72    746.84      0
+search         113      5.7    249.68    774.61    777.22      0
+  flood: Result: OK: 25992464(c25991729+d734) usec, 15741096 (64byte,0frags)
+  flood:  605602pps 310Mb/sec (310068224bps) errors: 0
+== udp+xdp
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart            16      0.8   1542.79   2945.02   2945.02      0
+checkout         7      0.3   1959.92   3748.10   3748.10      0
+products        16      0.8   1332.82   2942.56   2942.56      0
+search          16      0.8   1599.79   3684.94   3684.94      0
+  flood: Result: OK: 25946989(c25946181+d807) usec, 18018392 (64byte,0frags)
+  flood:  694430pps 355Mb/sec (355548160bps) errors: 0
+== syn+xdp
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           361     18.1     28.60    192.96    211.90      0
+checkout       127      6.3     50.25    228.61    242.59      0
+products       361     18.1     51.41    217.36    230.95      0
+search         361     18.1     60.13    194.97    229.06      0
+  flood: round-trip min/avg/max = 0.0/0.0/0.0 ms
+  flood: HPING 10.128.0.10 (ens4 10.128.0.10): S set, 40 headers + 0 data bytes

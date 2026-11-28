@@ -1,0 +1,5 @@
+$ ./strict-restart.sh
+after restart: active, health ok
+rule /lib64/ld-linux-x86-64.so.2 -> /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+profile 1 shop: flags 0x11
+warden: watching for 8 s

@@ -1,0 +1,35 @@
+== round n3 probe: matrixprod 1605.02 int64 2033.98
+== round n3 mode cgidle: batch got 2705 cs of CPU in 20 s, idle 17 cs, steal 0 cs
+tcp: TcpExtListenDrops=0 TcpExtListenOverflows=0 TcpExtTCPDelivered=14777 TcpExtTCPLossProbes=0 TcpExtTCPSynRetrans=0 TcpExtTCPTimeouts=0 TcpRetransSegs=0 
+slices ms before: shop=2085585 payment=16367 system=179887 user=1180655 
+slices ms after:  shop=2097791 payment=16425 system=180317 user=1181055 
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           398     19.9     31.73    192.38    226.01      0
+checkout       135      6.8     69.37    245.00    252.88      0
+products       398     19.9     54.10    210.32    251.00      0
+search         398     19.9     40.84    193.96    205.34      0
+== round n3 mode scx: batch got 2571 cs of CPU in 20 s, idle 1 cs, steal 0 cs
+tcp: TcpExtListenDrops=0 TcpExtListenOverflows=0 TcpExtTCPDelivered=16442 TcpExtTCPLossProbes=0 TcpExtTCPSynRetrans=0 TcpExtTCPTimeouts=0 TcpRetransSegs=0 
+slices ms before: shop=2097791 payment=16425 system=180343 user=1181495 
+slices ms after:  shop=2111092 payment=16490 system=180684 user=1181928 
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           443     22.1     23.99    182.62    197.49      0
+checkout       151      7.5     41.45    196.78    209.51      0
+products       443     22.1     46.90    185.85    217.12      0
+search         443     22.1     35.88    190.94    219.82      0
+attached: batch cgroup /sys/fs/cgroup/batch.slice (id 7192), stall false
+preempt true, shop slice 20 ms
+state enabled, ops shopsched
+enqueued: shop 26812, batch 14838; batch rescued 39, preempted 13308
+DEBUG dispatch shop 26812 batch 14798 none 677; batch other 0 (); batch runs 14869 >3ms 635 max 310952 us; shop >20ms 132 max 8285825371 us
+DEBUG move failed with tasks queued: batch 2 shop 0
+DEBUG at rescue, running: stress-ng-cpu 37
+DEBUG at rescue, running: shop-load 1
+DEBUG at rescue, running: shop-backend 35
+DEBUG at rescue, running: shopsched 1
+DEBUG at rescue, running: kworker/0:1H 1
+DEBUG at rescue, running: kworker/1:1H 1
+DEBUG at rescue, running: round.sh 2
+DEBUG shop wait log2(us) [0, 2804, 5931, 8691, 2426, 2981, 1882, 1200, 273, 145, 299, 112, 15, 33, 5, 0, 12, 3, 0, 0, 0, 0, 0, 0]
+DEBUG batch wait log2(us) [0, 1, 1414, 1420, 2314, 3041, 1166, 463, 927, 865, 896, 2272, 9, 5, 4, 0, 40, 0, 0, 0, 0, 0, 0, 0]
+after unload: state disabled

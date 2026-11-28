@@ -1,0 +1,12 @@
+$ ./honey-test.sh
+--- warden's log:
+warden: watching for 8 s
+ok   HONEYTOKEN /srv/ch14/home/.aws/credentials
+     by cat(29475) <- honey-test.sh(29466) <- sh(29325) <- flock(29324) <- sshd(29321) <- sshd(29275)
+     in session-122.scope (/user.slice/user-1001.slice/session-122.scope)
+ok   HONEYTOKEN /srv/ch14/home/.aws/credentials
+     by grep(29479) <- sh(29478) <- systemd(1)
+     in nightly-deploy.service (cgroup 21418 (gone))
+ok   HONEYTOKEN /srv/ch14/home/.aws/credentials
+     by head(29482) <- systemd(1)
+     in session-122.scope (/user.slice/user-1001.slice/session-122.scope)

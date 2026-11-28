@@ -1,0 +1,43 @@
+shopwatch: 13 programs attached, metrics on 127.0.0.1:9187
+== run 1: shop-load, 4 customers, 30 s
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart          1137     37.9     18.75     53.32     71.13      0
+checkout       393     13.1     45.45     85.06     86.49      0
+products      1137     37.9     44.93     76.20     89.15      0
+search        1137     37.9     23.84     60.74     83.70      0
+endpoint      reqs  load  ms/req   cpu us  disk B   tx B   rx B  $/M req
+products      1137  1137    8.99      217       0   1127      0   0.0010
+search        1137  1137   24.98    14378       0    590      0   0.0669
+add_to_cart   1137  1137   19.52      769   24616    148      0   0.0036
+checkout       393   393   46.38     1693   49777    256    164   0.0079
+outside any request: disk 107859968 B, tx 2951888 B, rx 5108532 B
+CPU charged to requests 18.135 s; shop-backend cgroup 18.455 s (98%)
+per request, all 3804: backend 4851 us, nginx 270 us, payment 54 us; $/M req (all three) 0.0241
+== run 2: shop-load, 4 customers, 30 s
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart          1123     37.4     18.22     55.62     95.83      0
+checkout       388     12.9     44.52     79.97     84.23      0
+products      1123     37.4     45.06     82.20     98.25      0
+search        1123     37.4     23.87     66.40    107.09      0
+endpoint      reqs  load  ms/req   cpu us  disk B   tx B   rx B  $/M req
+products      1123  1123    9.34      220       0   1127      0   0.0010
+search        1123  1123   25.45    14646       0    590      0   0.0682
+add_to_cart   1123  1123   19.84      771   24591    148      0   0.0036
+checkout       388   388   45.30     1707   49226    256    164   0.0079
+outside any request: disk 111886336 B, tx 2920359 B, rx 5053543 B
+CPU charged to requests 18.223 s; shop-backend cgroup 18.540 s (98%)
+per request, all 3757: backend 4935 us, nginx 270 us, payment 53 us; $/M req (all three) 0.0245
+== run 3: shop-load, 4 customers, 30 s
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart          1143     38.1     18.24     50.43     63.27      0
+checkout       394     13.1     44.26     81.44     93.67      0
+products      1143     38.1     45.21     75.38     86.56      0
+search        1143     38.1     23.74     59.61     76.18      0
+endpoint      reqs  load  ms/req   cpu us  disk B   tx B   rx B  $/M req
+products      1143  1143    9.51      219       0   1127      0   0.0010
+search        1143  1143   24.83    14380       0    590      0   0.0669
+add_to_cart   1143  1143   19.29      766   24626    148      0   0.0036
+checkout       394   394   45.52     1678   49214    256    164   0.0078
+outside any request: disk 111042560 B, tx 2968735 B, rx 5136678 B
+CPU charged to requests 18.224 s; shop-backend cgroup 18.545 s (98%)
+per request, all 3823: backend 4851 us, nginx 269 us, payment 53 us; $/M req (all three) 0.0241

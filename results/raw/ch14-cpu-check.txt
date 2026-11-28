@@ -1,0 +1,4 @@
+$ ./cpu-check.sh          # 5 honeytoken reads on CPU 0, 5 on CPU 1
+alerts: 10 for 10 reads
+$ apt-get install -s nodejs npm | grep -c ^Inst
+489

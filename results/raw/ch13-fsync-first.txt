@@ -1,0 +1,38 @@
+$ ./fsync-test.sh 20 20      # first try: 2% of syncs fail, cgroup = shop-backend.service
+failing 20 in 1000 fsync/fdatasync calls with errno 5 in /sys/fs/cgroup/shop.slice/shop-backend.service (cgroup id 8261) for 22 s
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart          1286     64.3      6.99     48.57     60.96    506
+checkout       447     22.4     31.63     69.60     79.34    173
+products      1286     64.3     40.60     75.18     88.11    504
+search        1286     64.3     13.94     55.09     66.49    505
+fsync      calls      0  failed      0
+fdatasync  calls     49  failed      1
+charges approved by the payment API:  274
+order rows written:                   274
+  of them marked paid:                274
+charged, no paid order:               0
+charges approved:              274
+  of them with an order id:    0
+backend restarts: 1, panics logged: 9
+backend: active, health: ok
+$ sudo journalctl -q -u shop-backend --since -2min -o cat
+thread '<unnamed>' (8764) panicked at src/bin/shop-backend.rs:174:19:
+add to cart: disk I/O error
+thread '<unnamed>' (8763) panicked at src/bin/shop-backend.rs:28:19:
+called `Result::unwrap()` on an `Err` value: PoisonError { .. }
+thread '<unnamed>' (8761) panicked at src/bin/shop-backend.rs:28:19:
+called `Result::unwrap()` on an `Err` value: PoisonError { .. }
+thread '<unnamed>' (8758) panicked at src/bin/shop-backend.rs:185:10:
+called `Result::unwrap()` on an `Err` value: PoisonError { .. }
+thread '<unnamed>' (8762) panicked at src/bin/shop-backend.rs:185:10:
+called `Result::unwrap()` on an `Err` value: PoisonError { .. }
+thread '<unnamed>' (8759) panicked at src/bin/shop-backend.rs:28:19:
+called `Result::unwrap()` on an `Err` value: PoisonError { .. }
+thread '<unnamed>' (8760) panicked at src/bin/shop-backend.rs:28:19:
+called `Result::unwrap()` on an `Err` value: PoisonError { .. }
+thread '<unnamed>' (8757) panicked at src/bin/shop-backend.rs:28:19:
+called `Result::unwrap()` on an `Err` value: PoisonError { .. }
+thread 'main' (8745) panicked at src/bin/shop-backend.rs:55:18:
+called `Result::unwrap()` on an `Err` value: Any { .. }
+shop-backend.service: Main process exited, code=exited, status=101/n/a
+shop-backend.service: Failed with result 'exit-code'.

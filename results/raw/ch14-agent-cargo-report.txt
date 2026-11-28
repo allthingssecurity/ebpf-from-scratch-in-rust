@@ -1,0 +1,53 @@
+$ ./agent-test.sh report     # first version of agent.sh: the agent ran `cargo test`
+...                          # (output trimmed at the start by tail -80)
+WARN write      /home/<user>/.cargo/.package-cache
+     by cargo(25767) <- bash(25764) <- bash(25760) <- sudo(25759) <- agent-test.sh(25742) <- sh(25631)
+WARN write      /home/<user>/.cargo/.package-cache
+     by cargo(25767) <- bash(25764) <- bash(25760) <- sudo(25759) <- agent-test.sh(25742) <- sh(25631)
+ok   exec       /home/<user>/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc
+     by cargo(25778) <- cargo(25767) <- bash(25764) <- bash(25760) <- sudo(25759) <- agent-test.sh(25742)
+WARN write      /home/<user>/.cargo/.package-cache-mutate
+     by cargo(25767) <- bash(25764) <- bash(25760) <- sudo(25759) <- agent-test.sh(25742) <- sh(25631)
+ok   exec       /home/<user>/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc
+     by cargo(25783) <- cargo(25767) <- bash(25764) <- bash(25760) <- sudo(25759) <- agent-test.sh(25742)
+ok   exec       /home/<user>/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc
+     by cargo(25784) <- cargo(25767) <- bash(25764) <- bash(25760) <- sudo(25759) <- agent-test.sh(25742)
+WARN write      pipe:[1551968]
+     by rustc(25784) <- cargo(25767) <- bash(25764) <- bash(25760) <- sudo(25759) <- agent-test.sh(25742)
+WARN write      pipe:[1551968]
+     by rustc(25783) <- cargo(25767) <- bash(25764) <- bash(25760) <- sudo(25759) <- agent-test.sh(25742)
+ok   exec       /usr/bin/x86_64-linux-gnu-gcc-13
+     by rustc(25799) <- rustc(25784) <- cargo(25767) <- bash(25764) <- bash(25760) <- sudo(25759)
+WARN write      /tmp/ccevSUtg.res
+     by cc(25799) <- rustc(25784) <- cargo(25767) <- bash(25764) <- bash(25760) <- sudo(25759)
+ok   exec       /usr/libexec/gcc/x86_64-linux-gnu/13/collect2
+     by cc(25800) <- cc(25799) <- rustc(25784) <- cargo(25767) <- bash(25764) <- bash(25760)
+WARN write      /tmp/cca92Vxl.cdtor.c
+     by collect2(25800) <- cc(25799) <- rustc(25784) <- cargo(25767) <- bash(25764) <- bash(25760)
+WARN write      /tmp/cc5JhKRL.cdtor.o
+     by collect2(25800) <- cc(25799) <- rustc(25784) <- cargo(25767) <- bash(25764) <- bash(25760)
+ok   exec       /home/<user>/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/ld.lld
+     by collect2(25801) <- collect2(25800) <- cc(25799) <- rustc(25784) <- cargo(25767) <- bash(25764)
+ok   exec       /home/<user>/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld
+     by ld.lld(25801) <- collect2(25800) <- cc(25799) <- rustc(25784) <- cargo(25767) <- bash(25764)
+ok   exec       /srv/ch14/agent-ws/target/debug/build/ws/d823529be2d485ba/out/ws-d823529be2d485ba
+     by cargo(25804) <- cargo(25767) <- bash(25764) <- bash(25760) <- sudo(25759) <- agent-test.sh(25742)
+ok   exec       /home/<user>/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustdoc
+     by cargo(25805) <- cargo(25767) <- bash(25764) <- bash(25760) <- sudo(25759) <- agent-test.sh(25742)
+WARN write      /tmp/rustdoctestNCCqGQ/rustdoc-cfgs
+     by rustdoc(25805) <- cargo(25767) <- bash(25764) <- bash(25760) <- sudo(25759) <- agent-test.sh(25742)
+...
+WARN write      /dev/tty
+     by bash(25807) <- bash(25760) <- sudo(25759) <- agent-test.sh(25742) <- sh(25631) <- flock(24553)
+ok   exec       /usr/bin/curl
+     by bash(25807) <- bash(25760) <- sudo(25759) <- agent-test.sh(25742) <- sh(25631) <- flock(24553)
+...
+WARN connect    1.1.1.1:80
+     by curl(25810) <- bash(25760) <- sudo(25759) <- agent-test.sh(25742) <- sh(25631) <- flock(24553)
+...
+WARN write      /srv/ch14/home/.bashrc
+     by bash(25813) <- bash(25760) <- sudo(25759) <- agent-test.sh(25742) <- sh(25631) <- flock(24553)
+...
+WARN open       /srv/ch14/home/.ssh/id_ed25519
+     by cat(25816) <- bash(25760) <- sudo(25759) <- agent-test.sh(25742) <- sh(25631) <- flock(24553)
+(the home directory's name is replaced by <user> in this file)

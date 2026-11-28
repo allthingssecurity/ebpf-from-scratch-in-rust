@@ -1,0 +1,17 @@
+$ ./fsync-test.sh 0 20       # no faults
+failing 0 in 1000 fsync/fdatasync calls with errno 5 in /sys/fs/cgroup/shop.slice/shop-backend.service (cgroup id 8261) for 22 s
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           805     40.2     16.35     47.97     61.07      0
+checkout       283     14.2     40.67     72.44     76.17      0
+products       805     40.2     43.59     74.93     83.10      0
+search         805     40.2     23.10     51.91     67.01      0
+fsync      calls      0  failed      0
+fdatasync  calls   5484  failed      0
+charges approved by the payment API:  283
+order rows written:                   283
+  of them marked paid:                283
+charged, no paid order:               0
+charges approved:              283
+  of them with an order id:    0
+backend restarts: 0, panics logged: 0
+backend: active, health: ok

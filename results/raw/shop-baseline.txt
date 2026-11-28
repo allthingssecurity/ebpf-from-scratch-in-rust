@@ -1,0 +1,9 @@
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           841     42.0     14.91     45.40    241.87      0
+checkout       295     14.8     40.56    120.57    312.33      0
+products       841     42.0     44.71     73.47    311.21      0
+search         841     42.0     18.66     49.79    239.40      0
+295
+Unit shop.slice (/shop.slice):
+└─shop-backend.service
+  └─3398 /usr/local/bin/shop-backend

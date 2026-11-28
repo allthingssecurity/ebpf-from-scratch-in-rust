@@ -1,0 +1,66 @@
+== round io probe: matrixprod 1618.55 int64 2027.98
+== round io mode quiet: batch got 0 cs of CPU in 20 s, idle 2233 cs, steal 2 cs
+tcp: TcpExtListenDrops=0 TcpExtListenOverflows=0 TcpExtTCPDelivered=32836 TcpExtTCPLossProbes=0 TcpExtTCPSynRetrans=0 TcpExtTCPTimeouts=0 TcpRetransSegs=0 
+checkout       311     15.6     37.59     67.23     73.79      0
+products       881     44.0     44.06     70.61     79.15      0
+
+
+@disk_ms: 
+[0]                13518 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[1]                  110 |                                                    |
+[2, 4)                 8 |                                                    |
+[4, 8)                24 |                                                    |
+[8, 16)               30 |                                                    |
+[16, 32)               3 |                                                    |
+
+
+@fsync_ms: 
+[0]                 4508 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[1]                  775 |@@@@@@@@                                            |
+[2, 4)               728 |@@@@@@@@                                            |
+[4, 8)                 1 |                                                    |
+
+@rq[8388608, 22041528]: 8511293230483
+@runq_ms[jbd2/sda1-8]: 
+[0]                 4517 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@runq_ms[shop-backend]: 
+[0]                17617 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[1]                  113 |                                                    |
+[2, 4)                 5 |                                                    |
+
+
+== round io probe: matrixprod 1615.73 int64 2029.97
+== round io mode scx: batch got 2529 cs of CPU in 20 s, idle 3 cs, steal 1 cs
+tcp: TcpExtListenDrops=0 TcpExtListenOverflows=0 TcpExtTCPDelivered=24947 TcpExtTCPLossProbes=0 TcpExtTCPSynRetrans=0 TcpExtTCPTimeouts=0 TcpRetransSegs=0 
+checkout       234     11.7     39.11     93.53    106.73      0
+products       669     33.5     43.96     83.86     91.61      0
+enqueued: shop 40627, batch 22827; batch rescued 0, preempted 20370
+
+
+@disk_ms: 
+[0]                10207 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[1]                   49 |                                                    |
+[2, 4)                12 |                                                    |
+[4, 8)                 5 |                                                    |
+[8, 16)               54 |                                                    |
+
+
+@fsync_ms: 
+[0]                 3408 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[1]                  698 |@@@@@@@@@@                                          |
+[2, 4)               440 |@@@@@@                                              |
+[4, 8)                 1 |                                                    |
+[8, 16)                1 |                                                    |
+
+@rq[8388608, 21617648]: 8542584863393
+@rq[8388608, 21655664]: 8550093260242
+@runq_ms[jbd2/sda1-8]: 
+[0]                 3415 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@runq_ms[shop-backend]: 
+[0]                13472 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[1]                    0 |                                                    |
+[2, 4)                 3 |                                                    |
+
+

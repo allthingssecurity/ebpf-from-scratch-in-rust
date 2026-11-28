@@ -1,0 +1,41 @@
+$ ./safe-mode.sh on
+shop-backend listening on 127.0.0.1:8080, safe checkout: true
+=== run 1
+failing 20 in 1000 fsync/fdatasync calls with errno 5 in /sys/fs/cgroup/shop.slice (cgroup id 6093) for 22 s
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           785     39.2     16.89     53.57     69.44     57
+checkout       277     13.8     40.96     95.83    105.82     14
+products       785     39.2     44.46     77.13     85.16      0
+search         785     39.2     23.36     60.45     73.47      0
+fsync      calls      0  failed      0
+fdatasync  calls   5306  failed    127
+charges approved by the payment API:  263
+order rows written:                   263
+  of them marked paid:                263
+charged, no paid order:               0
+charges approved:              263
+  of them with an order id:    263
+order rows for them, paid:    263
+order rows for them, pending: 0
+backend restarts: 0, panics logged: 0
+backend: active, health: ok
+=== run 2
+...
+cart           789     39.5     16.85     51.47     69.83     33
+checkout       276     13.8     40.59     81.82     87.65     22
+fdatasync  calls   5274  failed    101
+charges approved by the payment API:  254
+order rows for them, paid:    254
+order rows for them, pending: 0
+charged, no paid order:               0
+backend restarts: 0, panics logged: 0
+=== run 3
+...
+cart           797     39.9     16.66     52.42     63.17     43
+checkout       277     13.8     41.72     80.66     84.54     19
+fdatasync  calls   5309  failed    109
+charges approved by the payment API:  258
+order rows for them, paid:    258
+order rows for them, pending: 0
+charged, no paid order:               0
+backend restarts: 0, panics logged: 0

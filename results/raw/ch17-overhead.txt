@@ -1,0 +1,22 @@
+round 1 none: 129.9 req/s, checkout p99 74.61 ms
+round 1 shopwatch: 126.8 req/s, checkout p99 78.60 ms
+round 2 none: 127.6 req/s, checkout p99 83.46 ms
+round 2 shopwatch: 128.3 req/s, checkout p99 86.19 ms
+round 3 none: 129.9 req/s, checkout p99 75.92 ms
+round 3 shopwatch: 126.6 req/s, checkout p99 85.37 ms
+with bpf_stats: 127.9 req/s, checkout p99 79.00 ms
+program         type              runs/s  ns/run   ms/s
+switch          tracepoint          4217     606   2.56
+skb_out         cgroup_skb          1267     545   0.69
+skb_in          cgroup_skb          1216     488   0.59
+fsync_exit      kprobe               261    1827   0.48
+tcp_recv        kprobe              1695     260   0.44
+bio             tracepoint          1116     335   0.37
+tcp_send        kprobe              1001     350   0.35
+fsync_enter     kprobe               261    1143   0.30
+file_open       lsm                  141    1943   0.27
+handle_enter    kprobe               128    1776   0.23
+handle_exit     kprobe               128    1402   0.18
+handler_enter   kprobe               128     497   0.06
+exec            tracepoint             0    2653   0.00
+all 13 programs: 6.52 ms of CPU per second

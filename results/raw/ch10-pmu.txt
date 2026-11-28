@@ -1,0 +1,13 @@
+$ ls /sys/bus/event_source/devices/
+breakpoint
+kprobe
+msr
+power
+software
+tracepoint
+uprobe
+$ sudo perf stat -e cycles,instructions,cpu-clock -- sleep 1
+   <not supported>      cycles                                                                
+   <not supported>      instructions                                                          
+              1.14 msec cpu-clock                                                             
+$ sudo dmesg | grep -i -E "performance events|pmu"

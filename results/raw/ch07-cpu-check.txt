@@ -1,0 +1,14 @@
+kprobe     __x64_sys_write          writes on CPU 0 -> hits: 100006 (cpu0 100001, cpu1 5)
+kprobe     __x64_sys_write          writes on CPU 1 -> hits: 100006 (cpu0 0, cpu1 100006)
+fentry     __x64_sys_write          writes on CPU 0 -> hits: 100006 (cpu0 100001, cpu1 5)
+fentry     __x64_sys_write          writes on CPU 1 -> hits: 100006 (cpu0 5, cpu1 100001)
+tracepoint syscalls/sys_enter_write writes on CPU 0 -> hits: 100001 (cpu0 100001, cpu1 0)
+tracepoint syscalls/sys_enter_write writes on CPU 1 -> hits: 5 (cpu0 5, cpu1 0)
+raw_tp     sys_enter                writes on CPU 0 -> hits: 100200 (cpu0 100076, cpu1 124)
+raw_tp     sys_enter                writes on CPU 1 -> hits: 100216 (cpu0 30, cpu1 100186)
+tp_btf     sys_enter                writes on CPU 0 -> hits: 100200 (cpu0 100181, cpu1 19)
+tp_btf     sys_enter                writes on CPU 1 -> hits: 100207 (cpu0 131, cpu1 100076)
+uprobe     /home/user/code/ch07-hooks/../target/release/syscall-bench:bench_write writes on CPU 0 -> hits: 100000 (cpu0 100000, cpu1 0)
+uprobe     /home/user/code/ch07-hooks/../target/release/syscall-bench:bench_write writes on CPU 1 -> hits: 100000 (cpu0 0, cpu1 100000)
+7.0.0-1018-gcp
+

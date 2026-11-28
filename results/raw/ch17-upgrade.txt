@@ -1,0 +1,57 @@
+== agent stopped; still pinned:
+BLOCKLIST
+CLIENTS
+COST
+EXECS
+FSYNC_HIST
+HITS
+HONEY
+572: percpu_array  name COST  flags 0x0
+	key 4B  value 48B  max_entries 6  memlock 936B
+(no program handle_enter)
+== new agent: shopwatch: 13 programs attached, metrics on 127.0.0.1:9187
+stop 412 ms, looking 969 ms, start 220 ms: blind for 1602 ms
+== requests: counted across the upgrade vs served (shop-load)
+endpoint      counted  served  missed
+products         1071    1115      44
+search           1072    1115      43
+add_to_cart      1075    1115      40
+checkout          375     383       8
+== agent stopped; still pinned:
+BLOCKLIST
+CLIENTS
+COST
+EXECS
+FSYNC_HIST
+HITS
+HONEY
+572: percpu_array  name COST  flags 0x0
+	key 4B  value 48B  max_entries 6  memlock 936B
+(no program handle_enter)
+== new agent: shopwatch: 13 programs attached, metrics on 127.0.0.1:9187
+stop 403 ms, looking 911 ms, start 223 ms: blind for 1537 ms
+== requests: counted across the upgrade vs served (shop-load)
+endpoint      counted  served  missed
+products         1055    1090      35
+search           1052    1090      38
+add_to_cart      1052    1090      38
+checkout          368     377       9
+== agent stopped; still pinned:
+BLOCKLIST
+CLIENTS
+COST
+EXECS
+FSYNC_HIST
+HITS
+HONEY
+572: percpu_array  name COST  flags 0x0
+	key 4B  value 48B  max_entries 6  memlock 936B
+(no program handle_enter)
+== new agent: shopwatch: 13 programs attached, metrics on 127.0.0.1:9187
+stop 410 ms, looking 953 ms, start 218 ms: blind for 1582 ms
+== requests: counted across the upgrade vs served (shop-load)
+endpoint      counted  served  missed
+products         1059    1099      40
+search           1060    1099      39
+add_to_cart      1059    1099      40
+checkout          369     378       9

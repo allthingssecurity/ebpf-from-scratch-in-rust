@@ -1,0 +1,42 @@
+== round f3 probe: matrixprod 1610.52 int64 2030.98
+== round f3 mode quiet: batch got 0 cs of CPU in 20 s, idle 2168 cs, steal 3 cs, vm pause 1116 186  us
+tcp: TcpExtListenDrops=0 TcpExtListenOverflows=0 TcpExtTCPDelivered=30624 TcpExtTCPLossProbes=0 TcpExtTCPSynRetrans=0 TcpExtTCPTimeouts=0 TcpRetransSegs=0 
+slices ms before: shop=2799004 payment=22012 system=215400 user=2619576 
+slices ms after:  shop=2810575 payment=22148 system=216115 user=2620714 
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           822     41.1     16.42     47.89     55.77      0
+checkout       289     14.4     39.55     66.33     69.21      0
+products       822     41.1     44.14     69.72     87.27      0
+search         822     41.1     21.10     50.96     63.87      0
+== round f3 mode batch: batch got 3033 cs of CPU in 20 s, idle 1 cs, steal 1 cs, vm pause 270 5410  us
+tcp: TcpExtListenDrops=0 TcpExtListenOverflows=0 TcpExtTCPDelivered=15549 TcpExtTCPLossProbes=0 TcpExtTCPSynRetrans=0 TcpExtTCPTimeouts=0 TcpRetransSegs=0 
+slices ms before: shop=2810577 payment=22148 system=216312 user=2621490 
+slices ms after:  shop=2819261 payment=22217 system=216636 user=2622200 
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           419     20.9     43.29    127.36    149.02      0
+checkout       142      7.1     68.56    152.21    177.85      0
+products       419     20.9     50.98    128.94    154.48      0
+search         419     20.9     58.51    152.88    194.14      0
+== round f3 mode cgidle: batch got 2576 cs of CPU in 20 s, idle 23 cs, steal 1 cs, vm pause 128 391  us
+tcp: TcpExtListenDrops=0 TcpExtListenOverflows=0 TcpExtTCPDelivered=22970 TcpExtTCPLossProbes=0 TcpExtTCPSynRetrans=0 TcpExtTCPTimeouts=0 TcpRetransSegs=0 
+slices ms before: shop=2819263 payment=22217 system=216711 user=2622353 
+slices ms after:  shop=2831869 payment=22313 system=217173 user=2623192 
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           614     30.7     24.00     73.37     89.08      0
+checkout       219     10.9     52.49    101.07    111.83      0
+products       614     30.7     46.97     99.41    110.50      0
+search         614     30.7     33.32     83.52     92.66      0
+== round f3 mode scx: batch got 2486 cs of CPU in 20 s, idle 0 cs, steal 1 cs, vm pause 438 5521  us
+tcp: TcpExtListenDrops=0 TcpExtListenOverflows=0 TcpExtTCPDelivered=24765 TcpExtTCPLossProbes=0 TcpExtTCPSynRetrans=0 TcpExtTCPTimeouts=0 TcpRetransSegs=0 
+slices ms before: shop=2831871 payment=22313 system=217226 user=2623406 
+slices ms after:  shop=2845466 payment=22410 system=217747 user=2624258 
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           664     33.2     23.41     69.40     95.79      0
+checkout       233     11.7     39.41     88.74    116.02      0
+products       664     33.2     44.00     85.97    104.58      0
+search         664     33.2     33.48     83.88    104.01      0
+attached: batch cgroup /sys/fs/cgroup/batch.slice (id 7192), stall false
+preempt true, shop slice 20 ms
+state enabled, ops shopsched
+enqueued: shop 42251, batch 24565; batch rescued 0, preempted 21282
+after unload: state disabled

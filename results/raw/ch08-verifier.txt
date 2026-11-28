@@ -1,0 +1,98 @@
+# sudo ./verifier.sh on ebpf3
+--- aya
+	xlated 1288B  jited 696B  memlock 4096B  map_ids 60
+instructions: 160
+--- c
+	xlated 224B  jited 132B  memlock 4096B  map_ids 69
+instructions: 27
+--- libbpf-rs
+	xlated 224B  jited 132B  memlock 4096B  map_ids 78
+instructions: 27
+--- go
+	xlated 224B  jited 132B  memlock 4096B  map_ids 89
+instructions: 27
+--- bcc
+	xlated 224B  jited 132B  memlock 4096B  map_ids 98
+instructions: 27
+--- aya, first 30 instructions
+u32 handle_exec(enum c_void * ctx):
+; #[tracepoint]
+   0: (bf) r6 = r1
+; fun(ringbuf, size, flags)
+   1: (18) r1 = map[id:107]
+   3: (b7) r2 = 148
+   4: (b7) r3 = 0
+   5: (85) call bpf_ringbuf_reserve#443968
+   6: (bf) r7 = r0
+; let Some(mut slot) = EVENTS.reserve::<Event>(0) else { return 0 };
+   7: (15) if r7 == 0x0 goto pc+143
+   8: (7b) *(u64 *)(r10 -40) = r6
+   9: (bf) r6 = r7
+; fun()
+  10: (85) call bpf_get_current_pid_tgid#313376
+; e.pid = (bpf_get_current_pid_tgid() >> 32) as u32;
+  11: (77) r0 >>= 32
+; e.pid = (bpf_get_current_pid_tgid() >> 32) as u32;
+  12: (63) *(u32 *)(r6 +0) = r0
+  13: (bf) r9 = r10
+  14: (07) r9 += -16
+  15: (b7) r8 = 0
+; let mut comm = [0; TASK_COMM_LEN];
+  16: (bf) r1 = r9
+  17: (b7) r2 = 0
+  18: (b7) r3 = 16
+  19: (85) call pc+133#bpf_prog_4f9302ba65b90ccd_memset
+; fun(buf, size_of_buf)
+  20: (bf) r1 = r9
+  21: (b7) r2 = 16
+--- c, all instructions
+int handle_exec(struct trace_event_raw_sched_process_exec * ctx):
+; int handle_exec(struct trace_event_raw_sched_process_exec *ctx)
+   0: (bf) r6 = r1
+; struct event *e = bpf_ringbuf_reserve(&events, sizeof(*e), 0);
+   1: (18) r1 = map[id:108]
+   3: (b7) r2 = 148
+   4: (b7) r3 = 0
+   5: (85) call bpf_ringbuf_reserve#443968
+   6: (bf) r7 = r0
+; if (!e)
+   7: (15) if r7 == 0x0 goto pc+18
+; e->pid = bpf_get_current_pid_tgid() >> 32;
+   8: (85) call bpf_get_current_pid_tgid#313376
+; e->pid = bpf_get_current_pid_tgid() >> 32;
+   9: (77) r0 >>= 32
+; e->pid = bpf_get_current_pid_tgid() >> 32;
+  10: (63) *(u32 *)(r7 +0) = r0
+; bpf_get_current_comm(e->comm, sizeof(e->comm));
+  11: (bf) r1 = r7
+  12: (07) r1 += 4
+; bpf_get_current_comm(e->comm, sizeof(e->comm));
+  13: (b7) r2 = 16
+  14: (85) call bpf_get_current_comm#314464
+; unsigned int off = ctx->__data_loc_filename & 0xFFFF;
+  15: (61) r1 = *(u32 *)(r6 +8)
+; (void *)ctx + off);
+  16: (57) r1 &= 65535
+  17: (0f) r6 += r1
+; bpf_probe_read_kernel_str(e->filename, sizeof(e->filename),
+  18: (bf) r1 = r7
+  19: (07) r1 += 20
+; bpf_probe_read_kernel_str(e->filename, sizeof(e->filename),
+  20: (b7) r2 = 128
+  21: (bf) r3 = r6
+  22: (85) call bpf_probe_read_kernel_str#-140144
+; bpf_ringbuf_submit(e, 0);
+  23: (bf) r1 = r7
+  24: (b7) r2 = 0
+  25: (85) call bpf_ringbuf_submit#445456
+; }
+  26: (b7) r0 = 0
+  27: (95) exit
+--- libbpf versions
+libbpf1 1:1.3.0-2build2
+libbpf-rs/Cargo.lock-version = "1.7.1+v1.7.0"
+--- shared libraries the C version needs
+/lib/x86_64-linux-gnu/libbpf.so.1 387728
+/lib/x86_64-linux-gnu/libelf.so.1 121560
+/lib/x86_64-linux-gnu/libz.so.1 113000
+/lib/x86_64-linux-gnu/libzstd.so.1 755864

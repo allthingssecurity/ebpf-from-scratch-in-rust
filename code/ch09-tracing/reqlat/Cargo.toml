@@ -1,0 +1,10 @@
+[package]
+name = "reqlat"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+aya = "=0.16.0"
+anyhow = "1"
+# Already a dependency of aya; we use it to find mangled Rust symbols.
+object = { version = "=0.40.0", default-features = false, features = ["read"] }

@@ -1,0 +1,19 @@
+[package]
+name = "egressguard-ebpf"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+aya-ebpf = "=0.3.0"
+egressguard-common = { path = "../egressguard-common" }
+
+[[bin]]
+name = "egressguard"
+path = "src/main.rs"
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
+debug = 2

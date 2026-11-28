@@ -1,0 +1,94 @@
+ok
+[{"id":1,"name":"red mug 0","price_cents":199},{"id":2,"name":"blue mug 1","price_cents":236},{"id":3,"name":"steel mug 
+
+active
+== without egressguard
+$ taskset -c 0 curl -sS -m 5 -o /dev/null -w %{http_code}
+ -d amount=1 http://127.0.0.1:9090/pay
+200
+(exit 0)
+$ taskset -c 0 curl -sS -m 5 -o /dev/null -w %{http_code}
+ http://1.1.1.1/
+301
+(exit 0)
+$ taskset -c 0 curl -sS -m 5 -o /dev/null -w %{http_code}
+ http://example.com/
+200
+(exit 0)
+$ taskset -c 0 ping -c 1 -W 2 1.1.1.1
+PING 1.1.1.1 (1.1.1.1) 56(84) bytes of data.
+64 bytes from 1.1.1.1: icmp_seq=1 ttl=61 time=11.5 ms
+
+--- 1.1.1.1 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 11.501/11.501/11.501/0.000 ms
+(exit 0)
+== with egressguard, CPU 0
+$ taskset -c 0 curl -sS -m 5 -o /dev/null -w %{http_code}
+ -d amount=1 http://127.0.0.1:9090/pay
+200
+(exit 0)
+$ taskset -c 0 curl -sS -m 5 -o /dev/null -w %{http_code}
+ http://1.1.1.1/
+301
+(exit 0)
+$ taskset -c 0 curl -sS -m 5 -o /dev/null -w %{http_code}
+ http://example.com/
+200
+(exit 0)
+$ taskset -c 0 ping -c 1 -W 2 1.1.1.1
+PING 1.1.1.1 (1.1.1.1) 56(84) bytes of data.
+64 bytes from 1.1.1.1: icmp_seq=1 ttl=61 time=11.3 ms
+
+--- 1.1.1.1 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 11.327/11.327/11.327/0.000 ms
+(exit 0)
+== with egressguard, CPU 1
+$ taskset -c 1 curl -sS -m 5 -o /dev/null -w %{http_code}
+ -d amount=1 http://127.0.0.1:9090/pay
+200
+(exit 0)
+$ taskset -c 1 curl -sS -m 5 -o /dev/null -w %{http_code}
+ http://1.1.1.1/
+301
+(exit 0)
+$ taskset -c 1 curl -sS -m 5 -o /dev/null -w %{http_code}
+ http://example.com/
+200
+(exit 0)
+$ taskset -c 1 ping -c 1 -W 2 1.1.1.1
+PING 1.1.1.1 (1.1.1.1) 56(84) bytes of data.
+64 bytes from 1.1.1.1: icmp_seq=1 ttl=61 time=11.0 ms
+
+--- 1.1.1.1 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 11.002/11.002/11.002/0.000 ms
+(exit 0)
+== the shop, with egressguard
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           445     44.5     14.64     42.45     53.37      0
+checkout       151     15.1     40.72     67.38     67.72      0
+products       445     44.5     43.09     76.29     85.40      0
+search         445     44.5     19.17     49.08     60.36      0
+== egressguard's log
+Error: `bpf_link_create` failed
+
+Caused by:
+    Invalid argument (os error 22)
+=====DSCP
+== without dscpmark
+      3 tos 0x0
+== with dscpmark
+      3 tos 0xb8
+attached to lo egress
+port 9090: DSCP 46
+dst port    packets
+   40600          7
+    9090          7
+      80          6
+   45604          4
+    8080          2
+      53          2
+   39416          2
+   39982          1

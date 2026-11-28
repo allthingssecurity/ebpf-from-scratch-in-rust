@@ -1,0 +1,20 @@
+== without dscpmark
+      3 tos 0x0
+== with dscpmark
+      3 tos 0xb8
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           319     31.9     20.57     92.40     97.47      0
+checkout       116     11.6     46.56    121.77    123.62      0
+products       319     31.9     45.10    107.18    143.36      0
+search         319     31.9     28.60     98.82    115.65      0
+attached to lo egress
+port 9090: DSCP 46
+dst port    packets
+      80       8577
+    8080       2100
+    9090        927
+   44342        262
+   44324        239
+   44316        234
+   44302        229
+   34834        223

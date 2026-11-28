@@ -1,0 +1,71 @@
+0: R1=ctx() R10=fp0
+; unsafe { (*self.ctx).data_end as usize } @ xdp.rs:21
+0: (61) r3 = *(u32 *)(r1 +4)          ; R1=ctx() R3=pkt_end()
+; unsafe { (*self.ctx).data as usize } @ xdp.rs:16
+1: (61) r1 = *(u32 *)(r1 +0)          ; R1=pkt(r=0)
+; unsafe { intrinsics::arith_offset(self, count) } @ const_ptr.rs:475
+2: (bf) r2 = r1                       ; R1=pkt(r=0) R2=pkt(r=0)
+3: (07) r2 += 14                      ; R2=pkt(off=14,r=0)
+; if p.wrapping_add(size_of::<T>()) > end { @ main.rs:44
+4: (2d) if r2 > r3 goto pc+61         ; R2=pkt(off=14,r=14) R3=pkt_end()
+; crate::intrinsics::read_via_copy(src) @ mod.rs:1763
+5: (71) r2 = *(u8 *)(r1 +13)          ; R1=pkt(r=14) R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+6: (67) r2 <<= 8                      ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xff00,var_off=(0x0; 0xff00))
+7: (71) r4 = *(u8 *)(r1 +12)          ; R1=pkt(r=14) R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+8: (4f) r2 |= r4                      ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+; match self { @ option.rs:2876
+9: (55) if r2 != 0x8 goto pc+56       ; R2=8
+10: (bf) r2 = r1                      ; R1=pkt(r=14) R2=pkt(r=14)
+11: (07) r2 += 15                     ; R2=pkt(off=15,r=14)
+12: (2d) if r2 > r3 goto pc+53        ; R2=pkt(off=15,r=15) R3=pkt_end()
+; unsafe { intrinsics::arith_offset(self, count) } @ const_ptr.rs:475
+13: (bf) r2 = r1                      ; R1=pkt(r=15) R2=pkt(r=15)
+14: (07) r2 += 24                     ; R2=pkt(off=24,r=15)
+; if p.wrapping_add(size_of::<T>()) > end { @ main.rs:44
+15: (2d) if r2 > r3 goto pc+50        ; R2=pkt(off=24,r=24) R3=pkt_end()
+; crate::intrinsics::read_via_copy(src) @ mod.rs:1763
+16: (71) r2 = *(u8 *)(r1 +23)         ; R1=pkt(r=24) R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+; match self { @ option.rs:2876
+17: (55) if r2 != 0x6 goto pc+48      ; R2=6
+18: (71) r2 = *(u8 *)(r1 +14)         ; R1=pkt(r=24) R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+19: (67) r2 <<= 2                     ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=1020,var_off=(0x0; 0x3fc))
+20: (57) r2 &= 60                     ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=60,var_off=(0x0; 0x3c))
+21: (07) r2 += 14                     ; R2=scalar(smin=umin=smin32=umin32=14,smax=umax=smax32=umax32=74,var_off=(0x2; 0x7c))
+; unsafe { intrinsics::arith_offset(self, count) } @ const_ptr.rs:475
+22: (bf) r4 = r1                      ; R1=pkt(r=24) R4=pkt(r=24)
+23: (0f) r4 += r2                     ; R2=scalar(smin=umin=smin32=umin32=14,smax=umax=smax32=umax32=74,var_off=(0x2; 0x7c)) R4=pkt(id=1,r=0,smin=umin=smin32=umin32=14,smax=umax=smax32=umax32=74,var_off=(0x2; 0x7c))
+24: (bf) r5 = r4                      ; R4=pkt(id=1,r=0,smin=umin=smin32=umin32=14,smax=umax=smax32=umax32=74,var_off=(0x2; 0x7c)) R5=pkt(id=1,r=0,smin=umin=smin32=umin32=14,smax=umax=smax32=umax32=74,var_off=(0x2; 0x7c))
+25: (07) r5 += 13                     ; R5=pkt(id=1,off=13,r=0,smin=umin=smin32=umin32=14,smax=umax=smax32=umax32=74,var_off=(0x2; 0x7c))
+; if p.wrapping_add(size_of::<T>()) > end { @ main.rs:44
+26: (2d) if r5 > r3 goto pc+39        ; R3=pkt_end() R5=pkt(id=1,off=13,r=13,smin=umin=smin32=umin32=14,smax=umax=smax32=umax32=74,var_off=(0x2; 0x7c))
+; unsafe { intrinsics::arith_offset(self, count) } @ const_ptr.rs:475
+27: (bf) r5 = r1                      ; R1=pkt(r=24) R5=pkt(r=24)
+28: (07) r5 += 18                     ; R5=pkt(off=18,r=24)
+; if p.wrapping_add(size_of::<T>()) > end { @ main.rs:44
+29: (2d) if r5 > r3 goto pc+36        ; R3=pkt_end() R5=pkt(off=18,r=24)
+30: (71) r3 = *(u8 *)(r4 +12)         ; R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R4=pkt(id=1,r=13,smin=umin=smin32=umin32=14,smax=umax=smax32=umax32=74,var_off=(0x2; 0x7c))
+31: (77) r3 >>= 2                     ; R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=63,var_off=(0x0; 0x3f))
+32: (57) r3 &= 60                     ; R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=60,var_off=(0x0; 0x3c))
+33: (0f) r2 += r3                     ; R2=scalar(smin=umin=smin32=umin32=14,smax=umax=smax32=umax32=134,var_off=(0x2; 0xfc)) R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=60,var_off=(0x0; 0x3c))
+; crate::intrinsics::read_via_copy(src) @ mod.rs:1763
+34: (71) r3 = *(u8 *)(r1 +16)         ; R1=pkt(r=24) R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+35: (71) r4 = *(u8 *)(r1 +17)         ; R1=pkt(r=24) R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+36: (67) r4 <<= 8                     ; R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xff00,var_off=(0x0; 0xff00))
+37: (4f) r4 |= r3                     ; R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+; intrinsics::bswap(self as $ActualT) as Self @ uint_macros.rs:844
+38: (dc) r4 = be16 r4                 ; R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+; if ETH_LEN + (u16::from_be(tot_len) as usize) < payload + 4 { @ main.rs:270
+39: (07) r4 += 14                     ; R4=scalar(smin=umin=smin32=umin32=14,smax=umax=smax32=umax32=0x1000d,var_off=(0x0; 0x1ffff))
+40: (bf) r3 = r2                      ; R2=scalar(id=2,smin=umin=smin32=umin32=14,smax=umax=smax32=umax32=134,var_off=(0x2; 0xfc)) R3=scalar(id=2,smin=umin=smin32=umin32=14,smax=umax=smax32=umax32=134,var_off=(0x2; 0xfc))
+41: (07) r3 += 4                      ; R3=scalar(id=2+4,smin=umin=smin32=umin32=18,smax=umax=smax32=umax32=138,var_off=(0x2; 0xfc))
+42: (2d) if r3 > r4 goto pc+23        ; R2=scalar(id=2,smin=umin=smin32=umin32=14,smax=umax=smax32=umax32=134,var_off=(0x2; 0xfc)) R3=scalar(id=2+4,smin=umin=smin32=umin32=18,smax=umax=smax32=umax32=138,var_off=(0x2; 0xfc)) R4=scalar(smin=umin=smin32=umin32=18,smax=umax=smax32=umax32=0x1000d,var_off=(0x0; 0x1ffff))
+; let p = (ctx.data() + payload) as *const [u8; 4]; @ main.rs:273
+43: (0f) r2 += r1                     ; R1=pkt(r=24) R2=pkt(id=3,r=0,smin=umin=smin32=umin32=14,smax=umax=smax32=umax32=134,var_off=(0x2; 0xfc))
+; crate::intrinsics::read_via_copy(src) @ mod.rs:1763
+44: (71) r1 = *(u8 *)(r2 +1)
+invalid access to packet, off=1 size=1, R2(id=3,off=1,r=0)
+R2 offset is outside of the packet
+verification time 246 usec
+stack depth 0 max 0
+insns processed 45
+processed 45 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0

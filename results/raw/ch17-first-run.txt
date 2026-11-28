@@ -1,0 +1,20 @@
+# code/ch17-design/first-run.sh, first version of the cost accounting (CPU charged to the
+# thread's current row as it went; row 0 "other" until a handler ran). Excerpt:
+shopwatch: 13 programs attached, metrics on 127.0.0.1:9187
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           128     25.6      7.55     27.36     32.08      0
+checkout        55     11.0     32.38     50.25     50.25      0
+products       128     25.6     41.57     55.49     62.99      0
+search         128     25.6     14.51     37.40     39.17      0
+shopwatch_requests_total{endpoint="other"} 0
+shopwatch_latency_ns_total{endpoint="other"} 0
+shopwatch_cpu_ns_total{endpoint="other"} 7278720
+...
+shopwatch_disk_bytes_total{endpoint="none"} 25645056
+...
+# Second version (a bill per request, paid at handle() return), right after a rebuild:
+shopwatch_cpu_ns_total{endpoint="other"} 0
+...
+shopwatch_disk_bytes_total{endpoint="none"} 251969536
+...
+ALERT honeytoken /srv/shopwatch/.aws/credentials opened by pid 27435 (cat) uid 1001 cgroup 9443

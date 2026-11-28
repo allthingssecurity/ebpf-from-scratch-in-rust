@@ -1,0 +1,25 @@
+attached: batch cgroup /sys/fs/cgroup/batch.slice (id 7192), stall true
+preempt true, shop slice 20 ms
+state enabled, ops shopsched
+enqueued: shop 143, batch 2; batch rescued 0, preempted 3
+ejected: runnable task stall: stress-ng-cpu[45757] failed to run for 5.033s
+after unload: state disabled
+shopsched ran for 5.482040841 s
+state: disabled
+--- dmesg
+[ 3873.622590] sched_ext: BPF scheduler "shopsched" enabled
+[ 3896.910195] sched_ext: BPF scheduler "shopsched" disabled (unregistered from user space)
+[ 3931.501356] sched_ext: BPF scheduler "shopsched" enabled
+[ 3954.997056] sched_ext: BPF scheduler "shopsched" disabled (unregistered from user space)
+[ 3978.721018] sched_ext: BPF scheduler "shopsched" enabled
+[ 3982.535093] sched_ext: BPF scheduler "shopsched" disabled (unregistered from user space)
+[ 3990.556572] sched_ext: BPF scheduler "shopsched" enabled
+[ 3995.600186] sched_ext: BPF scheduler "shopsched" disabled (runnable task stall)
+[ 3995.600192] sched_ext: shopsched: stress-ng-cpu[45757] failed to run for 5.033s
+[ 3995.600195]    scx_exit+0x50/0x80
+[ 3995.600204]    scx_watchdog_workfn+0x13a/0x1d0
+[ 3995.600209]    process_one_work+0x19c/0x3d0
+[ 3995.600213]    worker_thread+0x1bf/0x350
+[ 3995.600216]    kthread+0xfb/0x140
+[ 3995.600221]    ret_from_fork+0x1f8/0x2b0
+[ 3995.600226]    ret_from_fork_asm+0x1a/0x30

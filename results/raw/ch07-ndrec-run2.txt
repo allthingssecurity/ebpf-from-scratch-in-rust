@@ -1,0 +1,65 @@
+# second run of ndrec.sh, vdso-check.sh, cpu-check.sh
+built
+--- 50 runs
+      5 FAIL
+     45 PASS
+--- strace: system calls made by one run (counts)
+access arch_prctl brk clock_nanosleep close connect execve fstat getrandom gettid mmap mprotect munmap openat poll pread64 prlimit64 read rseq rt_sigaction sched_getaffinity set_robust_list set_tid_address sigaltstack socket write 
+clock_gettime in strace: 0
+--- recording until we have one PASS and one FAIL
+pass run: PASS (batch 1, 10 ms of 30 ms budget); ndrec: 11 records, 2 clock reads, 0 clock syscalls
+fail run: FAIL (batch 4, 40 ms of 30 ms budget); ndrec: 14 records, 2 clock reads, 0 clock syscalls
+--- passing run
+openat("/etc/ld.so.cache") = 3
+openat("/lib/x86_64-linux-gnu/libgcc_s.so.1") = 3
+openat("/lib/x86_64-linux-gnu/libc.so.6") = 3
+getrandom(8 bytes) = 8: 7b08fea5fbbb0041...
+openat("/proc/self/maps") = 3
+openat("/etc/flaky.conf") = -2
+connect(127.0.0.1:9090) = 0
+getrandom(16 bytes) = 16: ae076595de33cb4d...
+clock_gettime(MONOTONIC) = start + 0.0 ms
+clock_nanosleep(10.0 ms) = 0
+clock_gettime(MONOTONIC) = start + 10.2 ms
+--- diff passing failing
+4c4
+< getrandom(8 bytes) = 8: 7b08fea5fbbb0041...
+---
+> getrandom(8 bytes) = 8: 6fbb525689425d96...
+8c8
+< getrandom(16 bytes) = 16: ae076595de33cb4d...
+---
+> getrandom(16 bytes) = 16: b00f833875ea3c5d...
+11c11,14
+< clock_gettime(MONOTONIC) = start + 10.2 ms
+---
+> clock_nanosleep(10.0 ms) = 0
+> clock_nanosleep(10.0 ms) = 0
+> clock_nanosleep(10.0 ms) = 0
+> clock_gettime(MONOTONIC) = start + 40.7 ms
+=====VDSO
+--- the vDSO in a process's memory map
+75d023b88000-75d023b8a000 r-xp 00000000 00:00 0                          [vdso]
+--- symbols the vDSO exports
+0000000000001160 T __vdso_clock_gettime@@LINUX_2.6
+0000000000001160 W clock_gettime@@LINUX_2.6
+after 5 runs of flaky:
+
+
+@clock_gettime_syscall: 0
+@libc_clock_gettime: 10
+@vdso_file: 0
+=====CPU
+kprobe     __x64_sys_write          writes on CPU 0 -> hits: 100011 (cpu0 100008, cpu1 3)
+kprobe     __x64_sys_write          writes on CPU 1 -> hits: 100081 (cpu0 64, cpu1 100017)
+fentry     __x64_sys_write          writes on CPU 0 -> hits: 100007 (cpu0 100007, cpu1 0)
+fentry     __x64_sys_write          writes on CPU 1 -> hits: 100006 (cpu0 5, cpu1 100001)
+tracepoint syscalls/sys_enter_write writes on CPU 0 -> hits: 100006 (cpu0 100006, cpu1 0)
+tracepoint syscalls/sys_enter_write writes on CPU 1 -> hits: 3 (cpu0 3, cpu1 0)
+raw_tp     sys_enter                writes on CPU 0 -> hits: 100205 (cpu0 100076, cpu1 129)
+raw_tp     sys_enter                writes on CPU 1 -> hits: 100205 (cpu0 129, cpu1 100076)
+tp_btf     sys_enter                writes on CPU 0 -> hits: 100200 (cpu0 100181, cpu1 19)
+tp_btf     sys_enter                writes on CPU 1 -> hits: 100200 (cpu0 124, cpu1 100076)
+uprobe     /home/user/code/ch07-hooks/../target/release/syscall-bench:bench_write writes on CPU 0 -> hits: 100000 (cpu0 100000, cpu1 0)
+uprobe     /home/user/code/ch07-hooks/../target/release/syscall-bench:bench_write writes on CPU 1 -> hits: 100000 (cpu0 0, cpu1 100000)
+7.0.0-1018-gcp

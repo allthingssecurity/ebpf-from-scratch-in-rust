@@ -1,0 +1,27 @@
+# ./run-counters.sh 500000 10 on ebpf1 (e2-medium, 2 vCPUs), 2026-11-27
+2
+model name	: Intel(R) Xeon(R) CPU @ 2.20GHz
+-- run 1
+10 rounds of 500000 calls on each of 2 CPUs
+mode      call min   call med   prog min   prog med      lost
+none          1179       2389        0.0        0.0         0
+plain         2442       2899       63.7       66.1    148668
+atomic        2606       2855       69.1       73.4         0
+percpu        2612       2856       65.3       74.4         0
+(ns per getppid call; ns per program run; lost of 10000000)
+-- run 2
+10 rounds of 500000 calls on each of 2 CPUs
+mode      call min   call med   prog min   prog med      lost
+none          2376       2649        0.0        0.0         0
+plain         2639       2904       59.2      185.4    141251
+atomic        2602       2865       68.3      193.4         0
+percpu        2590       2865       67.8       72.3         0
+(ns per getppid call; ns per program run; lost of 10000000)
+-- run 3
+10 rounds of 500000 calls on each of 2 CPUs
+mode      call min   call med   prog min   prog med      lost
+none          2169       2388        0.0        0.0         0
+plain         2640       2878       59.0       64.1    132849
+atomic        2590       2845       67.1       70.8         0
+percpu        2634       2855       65.8       71.6         0
+(ns per getppid call; ns per program run; lost of 10000000)

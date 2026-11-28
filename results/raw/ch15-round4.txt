@@ -1,0 +1,41 @@
+== round 4 mode quiet: batch got 0 cs of CPU in 20 s, idle 2166 cs, steal 1 cs
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           794     39.7     16.73     51.63     59.70      0
+checkout       279     13.9     40.89    113.62    123.28      0
+products       794     39.7     43.90     75.88     87.74      0
+search         794     39.7     23.42     57.40     70.51      0
+== round 4 mode batch: batch got 2466 cs of CPU in 20 s, idle 1 cs, steal 2 cs
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           301     15.1     53.64    216.19    258.23      0
+checkout       110      5.5     76.18    216.22    224.24      0
+products       301     15.1     57.97    252.72    307.49      0
+search         301     15.1     85.76    260.85    291.53      0
+== round 4 mode weight: batch got 2708 cs of CPU in 20 s, idle 8 cs, steal 0 cs
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           478     23.9     36.97     98.08    118.97      0
+checkout       164      8.2     73.73    132.28    133.71      0
+products       478     23.9     53.72    107.50    126.16      0
+search         478     23.9     44.86    111.99    128.95      0
+== round 4 mode cgidle: batch got 2639 cs of CPU in 20 s, idle 30 cs, steal 1 cs
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           497     24.9     36.01     93.09    123.27      0
+checkout       171      8.6     62.69    123.91    156.76      0
+products       497     24.9     51.00    118.65    167.00      0
+search         497     24.9     43.48    112.10    127.12      0
+== round 4 mode idle: batch got 2965 cs of CPU in 20 s, idle 3 cs, steal 1 cs
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           387     19.4     48.92    140.19    161.00      0
+checkout       133      6.7     81.28    159.94    191.01      0
+products       387     19.4     58.15    143.30    175.88      0
+search         387     19.4     59.06    153.99    155.02      0
+== round 4 mode scx: batch got 2468 cs of CPU in 20 s, idle 3 cs, steal 1 cs
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           569     28.4     29.15     98.15    107.61      0
+checkout       198      9.9     39.23    117.03    117.75      0
+products       569     28.4     44.72     96.11    107.02      0
+search         569     28.4     42.75    116.18    138.20      0
+attached: batch cgroup /sys/fs/cgroup/batch.slice (id 7192), stall false
+preempt true, shop slice 20 ms
+state enabled, ops shopsched
+enqueued: shop 34663, batch 20383; batch rescued 0, preempted 17168
+after unload: state disabled

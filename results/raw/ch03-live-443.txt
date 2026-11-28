@@ -1,0 +1,23 @@
+loaded 32 instructions, fd 3; verifier: processed 41 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+counting TCP port 443 on lo for 25 s
+  127.0.0.1:33842 -> 127.0.0.1:443  60 bytes
+  127.0.0.1:443 -> 127.0.0.1:33842  60 bytes
+  127.0.0.1:33842 -> 127.0.0.1:443  52 bytes
+  127.0.0.1:33842 -> 127.0.0.1:443  569 bytes
+socket             packets  dropped
+with filter            877        0
+without filter       45843        0
+--- tcpdump -i lo 'tcp port 443', same period:
+877 packets captured
+1754 packets received by filter
+0 packets dropped by kernel
+--- tcpdump -i lo (everything, -s 128 -w /tmp/shop.pcap):
+45873 packets captured
+91754 packets received by filter
+0 packets dropped by kernel
+--- shop-load 127.0.0.1:80 15 4, meanwhile:
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           635     42.3     14.82     49.06     61.73      0
+checkout       226     15.1     40.71     66.80     76.34      0
+products       635     42.3     44.26     73.02     80.07      0
+search         635     42.3     19.98     58.34     72.66      0

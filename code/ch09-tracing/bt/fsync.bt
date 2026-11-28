@@ -1,0 +1,8 @@
+// fsync and fdatasync latency in microseconds, per command name.
+kprobe:do_fsync { @start[tid] = nsecs; }
+kretprobe:do_fsync /@start[tid]/
+{
+  @us[comm] = hist((nsecs - @start[tid]) / 1000);
+  delete(@start[tid]);
+}
+END { clear(@start); }

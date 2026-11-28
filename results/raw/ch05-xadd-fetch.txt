@@ -1,0 +1,12 @@
+=== objdump
+== xadd-try (old value used), default CPU
+error: linking with `bpf-linker` failed: exit status: 1
+ |
+ = note:  "bpf-linker" "--export-symbols" "/home/user/code/ch05-maps/xadd-try-ebpf/../../target-ebpf/bpfel-unknown-none/release/build/xadd-try-ebpf/621a0e742f2b486c/out/rustcM6aptK/symbols" "<2 object files omitted>" "/home/user/code/target-ebpf/bpfel-unknown-none/release/build/aya-ebpf/45860cd500dc8bd9/out/libaya_ebpf-45860cd500dc8bd9.rlib" "/home/user/code/ch05-maps/xadd-try-ebpf/../../target-ebpf/bpfel-unknown-none/release/build/aya-ebpf-bindings/087de94afffaa5ba/out/libaya_ebpf_bindings-087de94afffaa5ba.rlib" "/home/user/code/ch05-maps/xadd-try-ebpf/../../target-ebpf/bpfel-unknown-none/release/build/aya-ebpf-cty/ed0b9bf5cd2c329b/out/libaya_ebpf_cty-ed0b9bf5cd2c329b.rlib" "/home/user/code/target-ebpf/bpfel-unknown-none/release/build/core/bffaa487997bbcef/out/libcore-bffaa487997bbcef.rlib" "/home/user/code/ch05-maps/xadd-try-ebpf/../../target-ebpf/bpfel-unknown-none/release/build/compiler_builtins/050f373f67200bf4/out/libcompiler_builtins-050f373f67200bf4.rlib" "-L" "/home/user/code/ch05-maps/xadd-try-ebpf/../../target-ebpf/bpfel-unknown-none/release/build/xadd-try-ebpf/621a0e742f2b486c/out/rustcM6aptK/raw-dylibs" "--cpu" "generic" "-o" "/home/user/code/ch05-maps/xadd-try-ebpf/../../target-ebpf/bpfel-unknown-none/release/build/xadd-try-ebpf/621a0e742f2b486c/out/xadd_try" "-O3" "--debug" "--btf"
+ = note: some arguments are omitted. use `--verbose` to show all linker arguments
+ = note: ERROR llvm: src/main.rs:17:26: in function count_fetch i32 (ptr): Invalid usage of the XADD return value
+         
+         Error: LLVM issued diagnostic with error severity
+         
+
+error: could not compile `xadd-try-ebpf` (bin "xadd-try") due to 1 previous error

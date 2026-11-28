@@ -1,0 +1,9 @@
+== round n4 probe: matrixprod 1606.09 int64 2033.24
+== round n4 mode cgidle: batch got 2760 cs of CPU in 20 s, idle 15 cs, steal 1 cs
+tcp: TcpExtListenDrops=0 TcpExtListenOverflows=0 TcpExtTCPDelivered=14923 TcpExtTCPLossProbes=0 TcpExtTCPSynRetrans=0 TcpExtTCPTimeouts=0 TcpRetransSegs=0 
+slices ms before: shop=2111092 payment=16490 system=180769 user=1190696 
+slices ms after:  shop=2122574 payment=16548 system=181203 user=1191095 
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           403     20.1     30.12    189.10    201.06      0
+checkout       135      6.8     66.90    242.69    264.01      0
+products       403     20.1     55.17    210.00    389.83      0

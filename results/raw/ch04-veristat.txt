@@ -1,0 +1,24 @@
+$ veristat --version
+veristat v0.5.1
+$ sudo veristat -d parsers
+libbpf: loading object from ../target-ebpf/bpfel-unknown-none/release/parsers
+libbpf: elf: section(2) .text, size 608, link 0, flags 6, type=1
+libbpf: elf: section(3) xdp, size 7448, link 0, flags 6, type=1
+libbpf: elf: section(4) .relxdp, size 400, link 23, flags 40, type=9
+libbpf: elf: section(5) .text.unlikely., size 24, link 0, flags 6, type=1
+libbpf: sec '.text.unlikely.': program '_RNvNtCshZBBBFwlxtB_4core6option13unwrap_failed' is static and not supported
+Failed to open '../target-ebpf/bpfel-unknown-none/release/parsers': -95
+Processing 'parsers'...
+File  Program  Verdict  Duration (us)  Insns  States  Program size  Jited size
+----  -------  -------  -------------  -----  ------  ------------  ----------
+$ sudo veristat -d parsers   # built without nullunwrap
+libbpf: loading object from /home/user/target-ebpf-veristat/bpfel-unknown-none/release/parsers
+libbpf: elf: section(2) .text, size 608, link 0, flags 6, type=1
+libbpf: elf: section(3) xdp, size 7112, link 0, flags 6, type=1
+libbpf: elf: section(4) .relxdp, size 368, link 22, flags 40, type=9
+libbpf: elf: section(5) maps, size 56, link 0, flags 3, type=1
+libbpf: elf: legacy map definitions in 'maps' section are not supported by libbpf v1.0+
+Failed to open '/home/user/target-ebpf-veristat/bpfel-unknown-none/release/parsers': -95
+Processing 'parsers'...
+File  Program  Verdict  Duration (us)  Insns  States  Program size  Jited size
+----  -------  -------  -------------  -----  ------  ------------  ----------

@@ -1,0 +1,32 @@
+# First install of shopwatch.service (perf-event uprobes), journal:
+Error: `perf_event_open` failed
+Caused by:
+    Permission denied (os error 13)
+shopwatch.service: Main process exited, code=exited, status=1/FAILURE
+
+# caps-test.sh, after adding which attach failed to the loader's errors
+--- with +bpf,+perfmon,+net_admin,+dac_read_search
+Error: attach handle_enter
+
+Caused by:
+    0: `perf_event_open` failed
+    1: Permission denied (os error 13)
+--- with +bpf,+perfmon,+net_admin,+dac_read_search,+sys_admin
+shopwatch: 13 programs attached, metrics on 127.0.0.1:9188
+--- with +bpf,+perfmon,+net_admin,+dac_read_search,+sys_ptrace
+Error: attach handle_enter
+...
+    1: Permission denied (os error 13)
+--- with +bpf,+perfmon,+net_admin,+dac_read_search,+dac_override
+Error: attach handle_enter
+...
+    1: Permission denied (os error 13)
+# kernel.perf_event_paranoid=2 instead of Ubuntu's 4, same four capabilities:
+--- with +bpf,+perfmon,+net_admin,+dac_read_search
+Error: attach handle_enter
+...
+    1: Permission denied (os error 13)
+
+# After switching the three uprobe programs to #[uprobe(multi)] / #[uretprobe(multi)]:
+--- with +bpf,+perfmon,+net_admin,+dac_read_search
+shopwatch: 13 programs attached, metrics on 127.0.0.1:9188

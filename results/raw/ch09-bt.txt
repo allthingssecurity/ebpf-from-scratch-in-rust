@@ -1,0 +1,320 @@
+######## bpftrace bt/reqlat.bt
+
+
+@ep[36827]: products
+@ep[36828]: cart
+@ep[36832]: search
+@ms[checkout]: 
+[128, 256)             2 |@@@                                                 |
+[256, 512)            28 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@ms[cart]: 
+[32, 64)               2 |@                                                   |
+[64, 128)             30 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@                        |
+[128, 256)            54 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[256, 512)            17 |@@@@@@@@@@@@@@@@                                    |
+
+@ms[search]: 
+[4, 8)                 3 |@@@@@                                               |
+[8, 16)                2 |@@@                                                 |
+[16, 32)              12 |@@@@@@@@@@@@@@@@@@@@                                |
+[32, 64)               8 |@@@@@@@@@@@@@                                       |
+[64, 128)             30 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128, 256)            30 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[256, 512)            18 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@                     |
+
+@ms[products]: 
+[0]                    7 |@@@@@@@@                                            |
+[1]                    0 |                                                    |
+[2, 4)                 2 |@@                                                  |
+[4, 8)                 5 |@@@@@@                                              |
+[8, 16)               14 |@@@@@@@@@@@@@@@@@                                   |
+[16, 32)              19 |@@@@@@@@@@@@@@@@@@@@@@@                             |
+[32, 64)              10 |@@@@@@@@@@@@                                        |
+[64, 128)              1 |@                                                   |
+[128, 256)            42 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[256, 512)             4 |@@@@                                                |
+
+@start[36828]: 8004573484386
+######## bpftrace bt/fsync.bt
+
+
+
+@us[dd]: 
+[64K, 128K)           25 |@@@@@@@@@@@@@@@@@@@                                 |
+[128K, 256K)          68 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@us[shop-backend]: 
+[2, 4)                65 |@@@@@@@@@@@@@@@                                     |
+[4, 8)                 3 |                                                    |
+[8, 16)                0 |                                                    |
+[16, 32)               0 |                                                    |
+[32, 64)               0 |                                                    |
+[64, 128)              0 |                                                    |
+[128, 256)             0 |                                                    |
+[256, 512)            53 |@@@@@@@@@@@@                                        |
+[512, 1K)            222 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[1K, 2K)              86 |@@@@@@@@@@@@@@@@@@@@                                |
+[2K, 4K)              76 |@@@@@@@@@@@@@@@@@                                   |
+[4K, 8K)              56 |@@@@@@@@@@@@@                                       |
+[8K, 16K)             13 |@@@                                                 |
+[16K, 32K)             2 |                                                    |
+[32K, 64K)             5 |@                                                   |
+[64K, 128K)           76 |@@@@@@@@@@@@@@@@@                                   |
+[128K, 256K)          26 |@@@@@@                                              |
+
+######## bpftrace bt/slowsql.bt
+  43 ms  SELECT id, name FROM products
+  80 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+ 126 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  54 ms  DELETE FROM cart WHERE user = ?1
+  38 ms  SELECT id, name FROM products
+  41 ms  SELECT id, name FROM products
+  38 ms  SELECT id, name FROM products
+  37 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  38 ms  SELECT id, name FROM products
+  76 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  40 ms  SELECT id, name FROM products
+  71 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  41 ms  SELECT id, name FROM products
+  75 ms  INSERT INTO orders(total_cents, paid) VALUES (?1, 1)
+ 130 ms  INSERT INTO orders(total_cents, paid) VALUES (?1, 1)
+  39 ms  SELECT id, name FROM products
+  68 ms  INSERT INTO orders(total_cents, paid) VALUES (?1, 1)
+  39 ms  SELECT id, name FROM products
+  38 ms  SELECT id, name FROM products
+  23 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  54 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  38 ms  SELECT id, name FROM products
+  42 ms  SELECT id, name FROM products
+  84 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  38 ms  SELECT id, name FROM products
+  78 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  38 ms  SELECT id, name FROM products
+  39 ms  SELECT id, name FROM products
+  15 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  39 ms  SELECT id, name FROM products
+  38 ms  SELECT id, name FROM products
+  21 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  40 ms  SELECT id, name FROM products
+  38 ms  SELECT id, name FROM products
+  18 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+ 104 ms  INSERT INTO orders(total_cents, paid) VALUES (?1, 1)
+  43 ms  SELECT id, name FROM products
+  38 ms  SELECT id, name FROM products
+  41 ms  SELECT id, name FROM products
+  71 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  55 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  41 ms  SELECT id, name FROM products
+  10 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  41 ms  SELECT id, name FROM products
+  67 ms  INSERT INTO orders(total_cents, paid) VALUES (?1, 1)
+  39 ms  SELECT id, name FROM products
+  66 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  40 ms  SELECT id, name FROM products
+  74 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  40 ms  SELECT id, name FROM products
+  38 ms  SELECT id, name FROM products
+  41 ms  SELECT id, name FROM products
+  76 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  41 ms  SELECT id, name FROM products
+  79 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+ 106 ms  INSERT INTO orders(total_cents, paid) VALUES (?1, 1)
+  87 ms  INSERT INTO orders(total_cents, paid) VALUES (?1, 1)
+  51 ms  DELETE FROM cart WHERE user = ?1
+  41 ms  SELECT id, name FROM products
+  38 ms  SELECT id, name FROM products
+  21 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  38 ms  SELECT id, name FROM products
+  38 ms  SELECT id, name FROM products
+  14 ms  INSERT INTO orders(total_cents, paid) VALUES (?1, 1)
+ 156 ms  INSERT INTO orders(total_cents, paid) VALUES (?1, 1)
+ 143 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  52 ms  SELECT id, name FROM products
+  45 ms  SELECT id, name FROM products
+  38 ms  SELECT id, name FROM products
+  41 ms  SELECT id, name FROM products
+ 125 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+ 157 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  38 ms  SELECT id, name FROM products
+  39 ms  SELECT id, name FROM products
+  24 ms  INSERT INTO orders(total_cents, paid) VALUES (?1, 1)
+  45 ms  SELECT id, name FROM products
+  88 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  67 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  38 ms  SELECT id, name FROM products
+  21 ms  INSERT INTO orders(total_cents, paid) VALUES (?1, 1)
+ 152 ms  INSERT INTO orders(total_cents, paid) VALUES (?1, 1)
+ 139 ms  INSERT INTO orders(total_cents, paid) VALUES (?1, 1)
+  39 ms  SELECT id, name FROM products
+  38 ms  SELECT id, name FROM products
+  42 ms  SELECT id, name FROM products
+  38 ms  SELECT id, name FROM products
+  53 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  10 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+ 136 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  40 ms  SELECT id, name FROM products
+  38 ms  SELECT id, name FROM products
+  23 ms  INSERT INTO orders(total_cents, paid) VALUES (?1, 1)
+  39 ms  SELECT id, name FROM products
+  99 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+ 146 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  42 ms  SELECT id, name FROM products
+  39 ms  SELECT id, name FROM products
+  42 ms  SELECT id, name FROM products
+  96 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  40 ms  SELECT id, name FROM products
+  96 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  49 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  38 ms  SELECT id, name FROM products
+  43 ms  INSERT INTO orders(total_cents, paid) VALUES (?1, 1)
+ 144 ms  INSERT INTO orders(total_cents, paid) VALUES (?1, 1)
+  10 ms  DELETE FROM cart WHERE user = ?1
+  39 ms  SELECT id, name FROM products
+  88 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  18 ms  DELETE FROM cart WHERE user = ?1
+  38 ms  SELECT id, name FROM products
+  38 ms  SELECT id, name FROM products
+  26 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  39 ms  SELECT id, name FROM products
+  87 ms  INSERT INTO orders(total_cents, paid) VALUES (?1, 1)
+ 151 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+ 155 ms  DELETE FROM cart WHERE user = ?1
+  40 ms  SELECT id, name FROM products
+  38 ms  SELECT id, name FROM products
+  50 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  40 ms  SELECT id, name FROM products
+  85 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  41 ms  SELECT id, name FROM products
+  91 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  40 ms  SELECT id, name FROM products
+  87 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  41 ms  SELECT id, name FROM products
+  91 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  40 ms  SELECT id, name FROM products
+  86 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+ 148 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  43 ms  SELECT id, name FROM products
+  39 ms  SELECT id, name FROM products
+  42 ms  SELECT id, name FROM products
+ 112 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  41 ms  SELECT id, name FROM products
+  94 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+ 144 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  44 ms  SELECT id, name FROM products
+  86 ms  INSERT INTO orders(total_cents, paid) VALUES (?1, 1)
+  39 ms  SELECT id, name FROM products
+  93 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  40 ms  SELECT id, name FROM products
+  80 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  39 ms  SELECT id, name FROM products
+  38 ms  SELECT id, name FROM products
+  32 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  41 ms  SELECT id, name FROM products
+  38 ms  SELECT id, name FROM products
+  27 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  38 ms  SELECT id, name FROM products
+  38 ms  SELECT id, name FROM products
+  17 ms  INSERT INTO orders(total_cents, paid) VALUES (?1, 1)
+ 151 ms  INSERT INTO orders(total_cents, paid) VALUES (?1, 1)
+  10 ms  DELETE FROM cart WHERE user = ?1
+ 142 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  39 ms  SELECT id, name FROM products
+  38 ms  SELECT id, name FROM products
+  41 ms  SELECT id, name FROM products
+  38 ms  SELECT id, name FROM products
+  55 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+ 137 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  41 ms  SELECT id, name FROM products
+  38 ms  SELECT id, name FROM products
+  42 ms  SELECT id, name FROM products
+  37 ms  SELECT id, name FROM products
+  61 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+ 139 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+ 129 ms  INSERT INTO orders(total_cents, paid) VALUES (?1, 1)
+  38 ms  SELECT id, name FROM products
+  38 ms  SELECT id, name FROM products
+  42 ms  SELECT id, name FROM products
+ 319 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+ 146 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  40 ms  SELECT id, name FROM products
+  78 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  10 ms  INSERT INTO orders(total_cents, paid) VALUES (?1, 1)
+ 154 ms  DELETE FROM cart WHERE user = ?1
+ 154 ms  DELETE FROM cart WHERE user = ?1
+  41 ms  SELECT id, name FROM products
+  92 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  42 ms  SELECT id, name FROM products
+  38 ms  SELECT id, name FROM products
+  32 ms  INSERT INTO orders(total_cents, paid) VALUES (?1, 1)
+ 151 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  38 ms  SELECT id, name FROM products
+  38 ms  SELECT id, name FROM products
+  25 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  72 ms  DELETE FROM cart WHERE user = ?1
+  38 ms  SELECT id, name FROM products
+  24 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  40 ms  SELECT id, name FROM products
+  39 ms  SELECT id, name FROM products
+ 145 ms  DELETE FROM cart WHERE user = ?1
+ 153 ms  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+
+
+
+
+
+
+
+
+######## bpftrace bt/biolatency.bt
+
+
+
+@usecs: 
+[16, 32)               2 |                                                    |
+[32, 64)             143 |@@@@                                                |
+[64, 128)             73 |@@                                                  |
+[128, 256)             0 |                                                    |
+[256, 512)           462 |@@@@@@@@@@@@@                                       |
+[512, 1K)            348 |@@@@@@@@@@                                          |
+[1K, 2K)             141 |@@@@                                                |
+[2K, 4K)             264 |@@@@@@@                                             |
+[4K, 8K)             175 |@@@@@                                               |
+[8K, 16K)            235 |@@@@@@                                              |
+[16K, 32K)           475 |@@@@@@@@@@@@@                                       |
+[32K, 64K)          1017 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@                       |
+[64K, 128K)         1809 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          67 |@                                                   |
+
+######## bpftrace bt/runqlat.bt
+
+
+
+@usecs: 
+[0]                   12 |                                                    |
+[1]                  488 |@@@@@@                                              |
+[2, 4)              3263 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@           |
+[4, 8)              4116 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[8, 16)             3933 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@   |
+[16, 32)            2558 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@                    |
+[32, 64)            2124 |@@@@@@@@@@@@@@@@@@@@@@@@@@                          |
+[64, 128)           1396 |@@@@@@@@@@@@@@@@@                                   |
+[128, 256)           975 |@@@@@@@@@@@@                                        |
+[256, 512)           621 |@@@@@@@                                             |
+[512, 1K)            511 |@@@@@@                                              |
+[1K, 2K)             240 |@@@                                                 |
+[2K, 4K)              36 |                                                    |
+[4K, 8K)              16 |                                                    |
+[8K, 16K)             29 |                                                    |
+[16K, 32K)             1 |                                                    |
+
+######## BCC 0.29 (Ubuntu's bpfcc-tools) on this kernel
+include/linux/fs.h:2434:15: error: static assertion failed due to requirement 'sizeof(struct filename) % 64 == 0': sizeof(struct filename) % 64 == 0
+    raise Exception("Failed to compile BPF module %s" % (src_file or "<text>"))
+Exception: Failed to compile BPF module <text>
+include/linux/fs.h:2434:15: error: static assertion failed due to requirement 'sizeof(struct filename) % 64 == 0': sizeof(struct filename) % 64 == 0
+include/linux/ns_common.h:25:23: error: no member named 'ns_id' in 'struct ns_common'
+include/linux/ns_common.h:26:13: error: no member named 'ns_id' in 'struct ns_common'
+include/linux/ns_common.h:62:26: error: no member named '__ns_ref_active' in 'struct ns_common'
+    raise Exception("Failed to compile BPF module %s" % (src_file or "<text>"))
+Exception: Failed to compile BPF module <text>

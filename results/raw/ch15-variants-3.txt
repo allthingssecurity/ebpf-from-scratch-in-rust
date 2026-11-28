@@ -1,0 +1,17 @@
+== round t3 mode cgidle: batch got 2939 cs of CPU in 20 s, idle 0 cs, steal 1 cs
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           367     18.4     50.77    147.12    158.14      0
+checkout       129      6.5     77.76    201.02    205.02      0
+products       367     18.4     55.47    140.21    185.09      0
+search         367     18.4     70.12    148.99    194.43      0
+== round t3 mode scx: batch got 2484 cs of CPU in 20 s, idle 0 cs, steal 1 cs
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           565     28.2     29.85     91.11    107.17      0
+checkout       196      9.8     39.77    109.73    114.32      0
+products       565     28.2     44.51    104.75    120.05      0
+search         565     28.2     43.86    112.73    122.68      0
+attached: batch cgroup /sys/fs/cgroup/batch.slice (id 7192), stall false
+preempt true, shop slice 20 ms
+state enabled, ops shopsched
+enqueued: shop 34340, batch 20265; batch rescued 0, preempted 17124
+after unload: state disabled

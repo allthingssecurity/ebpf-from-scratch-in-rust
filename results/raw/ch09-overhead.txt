@@ -1,0 +1,15 @@
+none       run 1   143.2 req/s  search p50  19.48 ms
+none       run 2   141.9 req/s  search p50  19.65 ms
+none       run 3   143.6 req/s  search p50  19.54 ms
+reqlat     run 1   142.2 req/s  search p50  19.81 ms
+reqlat     run 2   140.6 req/s  search p50  20.35 ms
+reqlat     run 3   142.3 req/s  search p50  19.76 ms
+fsynclat   run 1   143.7 req/s  search p50  19.78 ms
+fsynclat   run 2   140.5 req/s  search p50  19.85 ms
+fsynclat   run 3   139.5 req/s  search p50  19.50 ms
+sqlslow    run 1    50.3 req/s  search p50 104.40 ms
+sqlslow    run 2    50.2 req/s  search p50 106.59 ms
+sqlslow    run 3    50.2 req/s  search p50 106.62 ms
+flightrec  run 1   143.2 req/s  search p50  19.62 ms
+flightrec  run 2   142.8 req/s  search p50  19.47 ms
+flightrec  run 3   140.2 req/s  search p50  20.29 ms

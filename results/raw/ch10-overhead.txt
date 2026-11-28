@@ -1,0 +1,27 @@
+none  run 1   156.7 req/s
+49    run 1   153.9 req/s
+sample() ran 2156 times, 5401 ns each, 11.6 ms in all
+795 samples, 288 distinct stacks, written to /tmp/overhead.folded
+     16   2.0%  <core::ops::range::Range<usize> as core::iter::range::RangeItera
+999   run 1   158.8 req/s
+sample() ran 43672 times, 2711 ns each, 118.4 ms in all
+16267 samples, 3107 distinct stacks, written to /tmp/overhead.folded
+    257   1.6%  <core::ops::range::Range<usize> as core::iter::range::RangeItera
+none  run 2   162.5 req/s
+49    run 2   168.9 req/s
+sample() ran 2156 times, 4672 ns each, 10.1 ms in all
+788 samples, 240 distinct stacks, written to /tmp/overhead.folded
+     18   2.3%  <core::ops::range::RangeInclusive<usize>>::is_empty
+     12   1.5%  <core::ops::range::Range<usize> as core::iter::range::RangeItera
+999   run 2   164.5 req/s
+sample() ran 43769 times, 2378 ns each, 104.1 ms in all
+16505 samples, 3043 distinct stacks, written to /tmp/overhead.folded
+none  run 3   167.4 req/s
+49    run 3   160.3 req/s
+sample() ran 2156 times, 4828 ns each, 10.4 ms in all
+768 samples, 257 distinct stacks, written to /tmp/overhead.folded
+     15   2.0%  <core::ops::range::RangeInclusive<usize>>::is_empty
+     12   1.6%  <core::ops::range::Range<usize> as core::iter::range::RangeItera
+999   run 3   169.3 req/s
+sample() ran 43935 times, 2315 ns each, 101.7 ms in all
+16696 samples, 2913 distinct stacks, written to /tmp/overhead.folded

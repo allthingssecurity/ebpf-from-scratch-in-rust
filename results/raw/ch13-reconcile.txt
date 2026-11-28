@@ -1,0 +1,4 @@
+$ ./reconcile.sh          # after the 20% fsync run (17 pending) and the 2500 ms run (37 pending)
+pending before: 54
+marked paid:    54
+pending after:  0

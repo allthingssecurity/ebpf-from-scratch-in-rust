@@ -1,0 +1,25 @@
+== round hc mode scx: batch got 2450 cs of CPU in 20 s, idle 0 cs, steal 0 cs
+products       332     16.6     47.85    200.25    213.01      0
+enqueued: shop 21979, batch 12668; batch rescued 71, preempted 11078
+# Min Latencies: 00007 00009
+# Avg Latencies: 00394 00398
+# Max Latencies: 125512 125224
+# Histogram Overflows: 00088 00089
+wake-ups later than 20 ms, per vCPU (us bucket: count):
+# Histogram Overflow at cycle number:
+== round hc mode quiet: batch got 0 cs of CPU in 20 s, idle 2115 cs, steal 1 cs
+products       705     35.2     44.87    139.41    159.79      0
+# Min Latencies: 00008 00008
+# Avg Latencies: 00153 00157
+# Max Latencies: 125109 124931
+# Histogram Overflows: 00061 00061
+wake-ups later than 20 ms, per vCPU (us bucket: count):
+# Histogram Overflow at cycle number:
+== round hc mode cgidle: batch got 2649 cs of CPU in 20 s, idle 42 cs, steal 0 cs
+products       307     15.3     58.99    205.83    236.21      0
+# Min Latencies: 00006 00008
+# Avg Latencies: 00511 00519
+# Max Latencies: 125436 125239
+# Histogram Overflows: 00105 00105
+wake-ups later than 20 ms, per vCPU (us bucket: count):
+# Histogram Overflow at cycle number:

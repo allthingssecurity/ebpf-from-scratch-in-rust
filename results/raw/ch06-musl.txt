@@ -1,0 +1,7 @@
+=== musl
+../../target/x86_64-unknown-linux-musl/release/corefield: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), static-pie linked, BuildID[sha1]=659e747b74eb5cc7c358bd275c99950c6a08df5f, not stripped
+-rwxrwxr-x 2 user user 5184712 Nov 27 12:08 ../../target/release/corefield
+-rwxrwxr-x 2 user user 5218336 Nov 27 12:09 ../../target/x86_64-unknown-linux-musl/release/corefield
+	statically linked
+tgid_70    right  1000  wrong     0
+tgid_68    right     0  wrong  1000

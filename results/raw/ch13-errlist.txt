@@ -1,0 +1,25 @@
+$ ./errlist.sh
+entries on the error injection list: 1013
+  64-bit system call entry points (__x64_sys_*): 424
+  32-bit system call entry points (__ia32_*):    530
+  inner syscall bodies (__do_sys_*):              54
+  everything else:
+    __filemap_add_folio	ERRNO
+    should_fail_bio	ERRNO
+    page_pool_alloc_netmems	NULL
+functions a kprobe could attach to: 64751
+__x64_sys_openat	ERRNO
+__x64_sys_write	ERRNO
+__x64_sys_fdatasync	ERRNO
+__x64_sys_fsync	ERRNO
+__x64_sys_connect	ERRNO
+vfs_fsync: not on the list
+vfs_fsync_range: not on the list
+do_fsync: not on the list
+ext4_sync_file: not on the list
+$ sudo cat /sys/kernel/debug/error_injection/list | grep -v -E "^__(x64_sys|ia32|do_sys)_"
+__do_compat_sys_rt_sigreturn	ERRNO
+__do_compat_sys_sigreturn	ERRNO
+__filemap_add_folio	ERRNO
+should_fail_bio	ERRNO
+page_pool_alloc_netmems	NULL

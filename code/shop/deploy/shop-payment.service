@@ -1,0 +1,12 @@
+[Unit]
+Description=Fake payment provider for the shop
+After=network.target
+
+[Service]
+User=shop
+ExecStart=/usr/local/bin/shop-payment
+Slice=payment.slice
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

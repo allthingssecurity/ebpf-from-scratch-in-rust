@@ -1,0 +1,16 @@
+$ ./build-test.sh report      # rerun with the final loader (WARN labels, unit name)
+   Compiling evilcrate v0.1.0 (.../code/ch14-lsm/evilcrate)
+warning: evilcrate@0.1.0: ~/.ssh/id_ed25519: read 100 bytes
+warning: evilcrate@0.1.0: ~/.aws/credentials: read 100 bytes
+warning: evilcrate@0.1.0: connect 1.1.1.1:443: connected
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.34s
+--- warden's log:
+profile 1 build: flags 0x8
+warden: watching for 40 s
+WARN open       /srv/ch14/home/.ssh/id_ed25519
+     by build_script_bu(52236) <- cargo(52163) <- sudo(52162) <- build-test.sh(52145) <- sh(52131) <- flock(50978)
+WARN HONEYTOKEN /srv/ch14/home/.aws/credentials
+     by build_script_bu(52236) <- cargo(52163) <- sudo(52162) <- build-test.sh(52145) <- sh(52131) <- flock(50978)
+     in run-r8ce431fef3a94c6ba847810ad1e9d972.scope (/ch14.slice/ch14-build.slice/run-r8ce431fef3a94c6ba847810ad1e9d972.scope)
+WARN connect    1.1.1.1:443
+     by build_script_bu(52236) <- cargo(52163) <- sudo(52162) <- build-test.sh(52145) <- sh(52131) <- flock(50978)

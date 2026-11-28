@@ -1,0 +1,6 @@
+# (a), stricter: the backend may start one program, itself.
+scope shop /sys/fs/cgroup/shop.slice block
+allow-exec shop /usr/local/bin/shop-backend
+quiet-exec shop /lib64/ld-linux-x86-64.so.2
+deny-open shop /etc/shadow
+deny-open shop /etc/shop/tls/

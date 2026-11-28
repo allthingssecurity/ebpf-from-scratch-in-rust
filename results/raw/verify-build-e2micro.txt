@@ -1,0 +1,21 @@
+OK  ch01-hello  730 s
+SKIP  ch02-lab (no build.sh)
+OK  ch03-machine  14 s
+OK  ch04-verifier  54 s
+OK  ch05-maps  ~300 s   (from VM log; ssh session dropped before the line reached the Mac)
+OK  ch06-loading  ~2700 s (setup-tools builds aya-tool + bindgen-cli on 1 GB, then fetch-btf, gen-bindings, build)
+OK  ch07-hooks  33 s
+OK  ch08-languages  518 s
+OK  ch09-tracing  627 s
+OK  ch10-profiling  1016 s
+OK  ch11-xdp  26 s
+OK  ch12-tc  116 s
+OK  ch13-chaos  74 s
+OK  ch14-lsm  48 s
+FAIL  ch15-sched  14 s
+OK  ch16-limits  64 s
+OK  ch17-design  62 s
+# ch15 FAIL above: ebpf1 held a mid-investigation debug copy of shopsched.bpf.c (pushed 19:47, before the final source);
+# clang 18: "Invalid usage of the XADD return value". After pushing the final source:
+OK  ch15-sched  12 s
+# All 446 source files on ebpf1 then matched the book's code/ tree (md5); only build outputs differ.

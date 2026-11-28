@@ -1,0 +1,11 @@
+● shop-backend.service - Shop backend (the book's running example)
+     Active: active (running) since Fri 2026-11-27 10:05:26 UTC; 1s ago
+     CGroup: /shop.slice/shop-backend.service
+● shop-payment.service - Fake payment provider for the shop
+     Active: active (running) since Fri 2026-11-27 10:05:26 UTC; 1s ago
+     CGroup: /payment.slice/shop-payment.service
+● nginx.service - A high performance web server and a reverse proxy server
+     Active: active (running) since Fri 2026-11-27 10:05:26 UTC; 1s ago
+     CGroup: /system.slice/nginx.service
+$ systemctl show -p ControlGroup shop-backend
+ControlGroup=/shop.slice/shop-backend.service

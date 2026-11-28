@@ -1,0 +1,20 @@
+# ebpf1, kernel 7.0.0-1018-gcp: ls -l /sys/kernel/btf/vmlinux; module BTF count; lines of bpftool btf dump; STRUCT count; task_struct pid/tgid; bpftool feature probe map types available; lines of vmlinux.h
+-r--r--r-- 1 root root 7293377 Nov 27 10:05 /sys/kernel/btf/vmlinux
+39
+8021q
+aesni_intel
+autofs4
+binfmt_misc
+cfg80211
+411494
+13354
+[159796] STRUCT 'task_struct' size=9856 vlen=268
+	'pid' type_id=145378 bits_offset=22144
+	'tgid' type_id=145378 bits_offset=22176
+	'thread_pid' type_id=438 bits_offset=22976
+34
+172989
+# task_struct members on 7.0.0-1018-gcp between bits 19400 and 20000 (what byte 2468 = bit 19744 hits):
+	'rcu_tasks_exit_cpu' type_id=127910 bits_offset=19712
+	'rcu_tasks_exit_list' type_id=133651 bits_offset=19776
+(rcu_tasks_exit_cpu is an int, bits 19712-19743; bits 19744-19775 are padding)

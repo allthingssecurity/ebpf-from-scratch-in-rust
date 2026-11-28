@@ -1,0 +1,4 @@
+# A fixed nightly, so the book's builds can be repeated.
+[toolchain]
+channel = "nightly-2026-11-25"
+components = ["rust-src"]

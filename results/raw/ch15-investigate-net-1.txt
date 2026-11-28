@@ -1,0 +1,36 @@
+== round n2 probe: matrixprod 1607.34 int64 2032.23
+== round n2 mode cgidle: batch got 2774 cs of CPU in 20 s, idle 15 cs, steal 1 cs
+tcp: TcpExtListenDrops=0 TcpExtListenOverflows=0 TcpExtTCPDelivered=20649 TcpExtTCPLossProbes=0 TcpExtTCPSynRetrans=0 TcpExtTCPTimeouts=0 TcpRetransSegs=0 
+slices ms before: shop=2059881 payment=16212 system=178808 user=1170568 
+slices ms after:  shop=2071145 payment=16294 system=179229 user=1170934 
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           554     27.7     29.45     77.85     88.04      0
+checkout       193      9.7     65.00    118.00    125.00      0
+products       554     27.7     50.00    102.15    144.32      0
+search         554     27.7     36.96     89.00    144.14      0
+== round n2 mode scx: batch got 2452 cs of CPU in 20 s, idle 2 cs, steal 1 cs
+tcp: TcpExtListenDrops=0 TcpExtListenOverflows=0 TcpExtTCPDelivered=18545 TcpExtTCPLossProbes=0 TcpExtTCPSynRetrans=0 TcpExtTCPTimeouts=0 TcpRetransSegs=0 
+slices ms before: shop=2071145 payment=16294 system=179262 user=1171124 
+slices ms after:  shop=2085585 payment=16367 system=179797 user=1171836 
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           500     25.0     23.14    179.51    194.66      0
+checkout       169      8.4     41.76    211.72    212.11      0
+products       500     25.0     44.43    196.49    212.01      0
+search         500     25.0     33.86    189.11    215.57      0
+attached: batch cgroup /sys/fs/cgroup/batch.slice (id 7192), stall false
+preempt true, shop slice 20 ms
+state enabled, ops shopsched
+enqueued: shop 30148, batch 16778; batch rescued 38, preempted 14972
+DEBUG dispatch shop 30148 batch 16739 none 709; batch other 0 (); batch runs 16823 >3ms 685 max 503949 us; shop >20ms 155 max 8212586655 us
+DEBUG move failed with tasks queued: batch 2 shop 1
+DEBUG at rescue, running: stress-ng-cpu 36
+DEBUG at rescue, running: shop-payment 1
+DEBUG at rescue, running: shop-load 1
+DEBUG at rescue, running: round.sh 1
+DEBUG at rescue, running: nginx 1
+DEBUG at rescue, running: shop-load 1
+DEBUG at rescue, running: jbd2/sda1-8 1
+DEBUG at rescue, running: shop-backend 34
+DEBUG shop wait log2(us) [2, 3229, 6833, 9900, 2580, 3349, 2098, 1226, 251, 193, 321, 78, 32, 40, 7, 1, 8, 0, 0, 0, 0, 0, 0, 0]
+DEBUG batch wait log2(us) [0, 3, 1617, 1455, 2628, 3415, 1395, 558, 1033, 1018, 1063, 2533, 8, 5, 6, 1, 39, 0, 0, 0, 0, 0, 0, 0]
+after unload: state disabled

@@ -1,0 +1,16 @@
+// fsync time of the shop's backend, block I/O time, and how long
+// jbd2 (the ext4 journal thread) waits for a CPU after it is woken.
+kprobe:__x64_sys_fsync, kprobe:__x64_sys_fdatasync /comm == "shop-backend"/ { @fs[tid] = nsecs; }
+kretprobe:__x64_sys_fsync, kretprobe:__x64_sys_fdatasync /@fs[tid]/ {
+  @fsync_ms = hist((nsecs - @fs[tid]) / 1000000); delete(@fs[tid]);
+}
+tracepoint:block:block_rq_issue { @rq[args.dev, args.sector] = nsecs; }
+tracepoint:block:block_rq_complete /@rq[args.dev, args.sector]/ {
+  @disk_ms = hist((nsecs - @rq[args.dev, args.sector]) / 1000000);
+  delete(@rq[args.dev, args.sector]);
+}
+tracepoint:sched:sched_wakeup /args.comm == "jbd2/sda1-8" || args.comm == "shop-backend"/ { @wk[args.pid] = nsecs; }
+tracepoint:sched:sched_switch /@wk[args.next_pid]/ {
+  @runq_ms[args.next_comm] = hist((nsecs - @wk[args.next_pid]) / 1000000);
+  delete(@wk[args.next_pid]);
+}

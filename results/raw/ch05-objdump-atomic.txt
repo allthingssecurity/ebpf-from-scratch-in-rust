@@ -1,0 +1,60 @@
+== count_plain
+0000000000000128 <count_plain>:
+      37:	call 0xe
+      38:	r1 = 0x0 ll
+      40:	r1 = *(u32 *)(r1 + 0x0)
+      41:	r0 >>= 0x20
+      42:	if r1 != r0 goto +0xb <count_plain+0x88>
+      43:	r1 = 0x0
+      44:	*(u32 *)(r10 - 0x4) = r1
+      45:	r2 = r10
+      46:	r2 += -0x4
+      47:	r1 = 0x0 ll
+      49:	call 0x1
+      50:	if r0 == 0x0 goto +0x3 <count_plain+0x88>
+      51:	r1 = *(u64 *)(r0 + 0x0)
+      52:	r1 += 0x1
+      53:	*(u64 *)(r0 + 0x0) = r1
+      54:	r0 = 0x0
+      55:	exit
+== count_atomic
+0000000000000000 <count_atomic>:
+       0:	call 0xe
+       1:	r1 = 0x0 ll
+       3:	r1 = *(u32 *)(r1 + 0x0)
+       4:	r0 >>= 0x20
+       5:	if r1 != r0 goto +0xa <count_atomic+0x80>
+       6:	r1 = 0x0
+       7:	*(u32 *)(r10 - 0x4) = r1
+       8:	r2 = r10
+       9:	r2 += -0x4
+      10:	r1 = 0x0 ll
+      12:	call 0x1
+      13:	if r0 == 0x0 goto +0x2 <count_atomic+0x80>
+      14:	r1 = 0x1
+      15:	lock *(u64 *)(r0 + 0x0) += r1
+      16:	r0 = 0x0
+      17:	exit
+== count_percpu
+0000000000000090 <count_percpu>:
+      18:	call 0xe
+      19:	r1 = 0x0 ll
+      21:	r1 = *(u32 *)(r1 + 0x0)
+      22:	r0 >>= 0x20
+      23:	if r1 != r0 goto +0xb <count_percpu+0x88>
+      24:	r1 = 0x0
+      25:	*(u32 *)(r10 - 0x4) = r1
+      26:	r2 = r10
+      27:	r2 += -0x4
+      28:	r1 = 0x0 ll
+      30:	call 0x1
+      31:	if r0 == 0x0 goto +0x3 <count_percpu+0x88>
+      32:	r1 = *(u64 *)(r0 + 0x0)
+      33:	r1 += 0x1
+      34:	*(u64 *)(r0 + 0x0) = r1
+      35:	r0 = 0x0
+      36:	exit
+== xadd-try (old value used), default CPU
+error: linking with `bpf-linker` failed: exit status: 1
+         Error: LLVM issued diagnostic with error severity
+error: could not compile `xadd-try-ebpf` (bin "xadd-try") due to 1 previous error

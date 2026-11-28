@@ -1,0 +1,29 @@
+$ ./delay-test.sh to 300 20
+qdisc on lo: qdisc fq 8001: root refcnt 2 limit 10000p flow_limit 100p buckets 1024 orphan_mask 1023 quantum 131100b initial_quantum 655500b low_rate_threshold 550Kbit refill_delay 40ms timer_slack 10us horizon 10s horizon_drop 
+delaying TCP packets to port 9090 on lo by 300 ms for 28 s
+  one payment call: 0.321025 s
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           319     15.9      4.68     45.55     59.38      0
+checkout       115      5.8    536.13    557.75    571.24      0
+products       319     15.9     41.16     63.67     71.69      0
+search         319     15.9     14.42     48.84     68.98      0
+charges approved:              115
+  of them with an order id:    0
+order rows written:            115
+packets delayed 598, handshake packets passed 118
+qdisc on lo after: qdisc noqueue 0: root refcnt 2 
+======
+$ ./delay-test.sh to 300 10 nofq
+qdisc on lo: qdisc noqueue 0: root refcnt 2 
+delaying TCP packets to port 9090 on lo by 300 ms for 18 s
+  one payment call: 0.020781 s
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           400     40.0     17.93     51.90     59.65      0
+checkout       135     13.5     38.62     62.23     77.88      0
+products       400     40.0     44.29     73.15     95.18      0
+search         400     40.0     23.48     65.44     74.16      0
+charges approved:              135
+  of them with an order id:    0
+order rows written:            135
+packets delayed 940, handshake packets passed 138
+qdisc on lo after: qdisc noqueue 0: root refcnt 2 

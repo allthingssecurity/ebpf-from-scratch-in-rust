@@ -1,0 +1,86 @@
+== without egressguard
+$ curl -d amount=1 http://127.0.0.1:9090/pay
+200
+(exit 0)
+$ curl http://1.1.1.1/
+301
+(exit 0)
+$ curl http://example.com/
+200
+(exit 0)
+$ ping -c 1 -W 2 1.1.1.1
+PING 1.1.1.1 (1.1.1.1) 56(84) bytes of data.
+64 bytes from 1.1.1.1: icmp_seq=1 ttl=61 time=11.5 ms
+
+--- 1.1.1.1 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 11.509/11.509/11.509/0.000 ms
+(exit 0)
+$ python3: sendto(b'hello', ('1.1.1.1', 53))
+5 bytes sent
+(exit 0)
+== with egressguard, CPU 0
+$ curl -d amount=1 http://127.0.0.1:9090/pay
+200
+(exit 0)
+$ curl http://1.1.1.1/
+curl: (7) Failed to connect to 1.1.1.1 port 80 after 0 ms: Couldn't connect to server
+000
+(exit 7)
+$ curl http://example.com/
+curl: (6) Could not resolve host: example.com
+000
+(exit 6)
+$ ping -c 1 -W 2 1.1.1.1
+ping: connect: Operation not permitted
+(exit 2)
+$ python3: sendto(b'hello', ('1.1.1.1', 53))
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+PermissionError: [Errno 1] Operation not permitted
+(exit 1)
+== with egressguard, CPU 1
+$ curl -d amount=1 http://127.0.0.1:9090/pay
+200
+(exit 0)
+$ curl http://1.1.1.1/
+curl: (7) Failed to connect to 1.1.1.1 port 80 after 0 ms: Couldn't connect to server
+000
+(exit 7)
+$ curl http://example.com/
+curl: (6) Could not resolve host: example.com
+000
+(exit 6)
+$ ping -c 1 -W 2 1.1.1.1
+ping: connect: Operation not permitted
+(exit 2)
+$ python3: sendto(b'hello', ('1.1.1.1', 53))
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+PermissionError: [Errno 1] Operation not permitted
+(exit 1)
+== the shop, with egressguard
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           399     39.9     17.96     58.86     74.82      0
+checkout       135     13.5     46.11     83.10     83.81      0
+products       399     39.9     45.15     72.12     77.13      0
+search         399     39.9     20.31     62.23     81.84      0
+== egressguard's log
+attached to /sys/fs/cgroup/shop.slice (connect4, egress)
+allow 127.0.0.1:9090
+allow replies from port 8080
+DENY connect pid 137361 curl -> 1.1.1.1:80 tcp
+DENY connect pid 137367 curl -> 127.0.0.53:53 udp
+DENY connect pid 137367 curl -> 127.0.0.53:53 udp
+DENY connect pid 137367 curl -> 127.0.0.53:53 udp
+DENY connect pid 137367 curl -> 127.0.0.53:53 udp
+DENY connect pid 137374 ping -> 1.1.1.1:1025 udp
+DENY packet -> 1.1.1.1:53 udp
+DENY connect pid 137393 curl -> 1.1.1.1:80 tcp
+DENY connect pid 137399 curl -> 127.0.0.53:53 udp
+DENY connect pid 137399 curl -> 127.0.0.53:53 udp
+DENY connect pid 137399 curl -> 127.0.0.53:53 udp
+DENY connect pid 137399 curl -> 127.0.0.53:53 udp
+DENY connect pid 137406 ping -> 1.1.1.1:1025 udp
+DENY packet -> 1.1.1.1:53 udp
+denied 12 connects, 2 packets

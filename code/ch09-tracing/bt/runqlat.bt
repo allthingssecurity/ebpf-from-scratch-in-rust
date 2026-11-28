@@ -1,0 +1,12 @@
+// Run-queue latency, like BCC's runqlat: how long a runnable thread waits
+// before it gets a CPU.
+tracepoint:sched:sched_wakeup, tracepoint:sched:sched_wakeup_new
+{ @qtime[args->pid] = nsecs; }
+tracepoint:sched:sched_switch
+{
+  if (args->prev_state == 0) { @qtime[args->prev_pid] = nsecs; }
+  $t = @qtime[args->next_pid];
+  if ($t) { @usecs = hist((nsecs - $t) / 1000); }
+  delete(@qtime[args->next_pid]);
+}
+END { clear(@qtime); }

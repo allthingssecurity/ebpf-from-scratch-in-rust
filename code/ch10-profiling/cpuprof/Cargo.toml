@@ -1,0 +1,11 @@
+[package]
+name = "cpuprof"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+aya = "=0.16.0"
+anyhow = "1"
+# Turns addresses into function names (ELF symbols, DWARF line tables and
+# inlined functions, kallsyms), from the libbpf project.
+blazesym = "=0.2.7"

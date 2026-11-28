@@ -1,0 +1,9 @@
+=== lru
+clients 127.0.2.1-150 x1 on CPU 1: 150 ok, 0 failed
+clients 127.0.1.1-150 x1 on CPU 0: 150 ok, 0 failed
+44 clients in the table (max 64)
+1023: lru_percpu_hash  name CLIENTS  flags 0x0
+clients 127.0.2.1-150 x1 on CPU 1: 150 ok, 0 failed
+clients 127.0.1.1-150 x1 on CPU 0: 150 ok, 0 failed
+300 clients in the table (max 1024)
+1031: lru_percpu_hash  name CLIENTS  flags 0x0

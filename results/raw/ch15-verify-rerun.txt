@@ -1,0 +1,14 @@
+stress-ng, version 0.17.06 (gcc 13.2.0, x86_64 Linux 7.0.0-1018-gcp)
+./setup.sh: 9: rustup: not found
+skipping /sys/kernel/btf/vmlinux (will be loaded as base)
+172989 bpf/vmlinux.h
+/sys/fs/cgroup/batch.slice
+    Updating crates.io index
+     Locking 90 packages to highest compatible versions
+    Finished `release` profile [optimized] target(s) in 0.52s
+-rwxrwxr-x 2 user user 917848 Nov 27 16:21 ../target/release/shopsched
+mode                products req/s              checkout p50              checkout p99              products p99                   batch s
+quiet            41.8 (41.6, 41.9)         40.6 (40.6, 40.5)         74.5 (70.9, 78.0)         74.1 (73.0, 75.3)            0.0 (0.0, 0.0)
+batch            21.8 (21.8, 21.7)         65.2 (69.2, 61.2)      140.7 (154.7, 126.8)      122.0 (131.2, 112.8)         30.0 (30.0, 29.9)
+cgidle           29.1 (29.9, 28.4)         58.2 (53.5, 63.0)      109.1 (109.2, 109.1)         93.8 (91.8, 95.7)         26.2 (25.9, 26.4)
+scx              32.5 (32.6, 32.5)         39.0 (39.6, 38.4)         93.3 (97.9, 88.7)         87.2 (91.6, 82.8)         25.1 (25.0, 25.1)

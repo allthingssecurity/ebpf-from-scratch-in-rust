@@ -1,0 +1,51 @@
+u32 handle_exec(enum c_void * ctx):
+   5: (85) call bpf_ringbuf_reserve#443968
+  10: (85) call bpf_get_current_pid_tgid#313376
+  19: (85) call pc+133#bpf_prog_4f9302ba65b90ccd_memset
+  22: (85) call bpf_get_current_comm#314464
+  71: (85) call pc+81#bpf_prog_4f9302ba65b90ccd_memset
+  76: (85) call pc+76#bpf_prog_4f9302ba65b90ccd_memset
+ 125: (85) call bpf_probe_read_kernel#-140256
+ 139: (85) call bpf_probe_read_kernel_str#-140144
+ 150: (85) call bpf_ringbuf_submit#445456
+void memset(u8 * s, i32 c, usize n):
+192
+  19: (85) call pc+133#bpf_prog_4f9302ba65b90ccd_memset
+; fun(buf, size_of_buf)
+  20: (bf) r1 = r9
+  21: (b7) r2 = 16
+  22: (85) call bpf_get_current_comm#314464
+; if ret == 0 { Ok(comm) } else { Err(ret as i32) }
+  23: (55) if r0 != 0x0 goto pc+43
+  24: (bf) r1 = r10
+  25: (07) r1 += -16
+  26: (bf) r2 = r10
+  27: (07) r2 += -19
+; if ret == 0 { Ok(comm) } else { Err(ret as i32) }
+  28: (71) r3 = *(u8 *)(r1 +0)
+  71: (85) call pc+81#bpf_prog_4f9302ba65b90ccd_memset
+  72: (bf) r1 = r10
+  73: (07) r1 += -32
+  74: (b7) r2 = 0
+  75: (b7) r3 = 9
+  76: (85) call pc+76#bpf_prog_4f9302ba65b90ccd_memset
+  77: (79) r9 = *(u64 *)(r10 -40)
+; e.comm = bpf_get_current_comm().unwrap_or([0; 16]);
+  78: (bf) r1 = r7
+  79: (07) r1 += 4
+  80: (bf) r2 = r10
+  81: (07) r2 += -19
+  82: (71) r3 = *(u8 *)(r2 +0)
+void memset(u8 * s, i32 c, usize n):
+; if self.start < self.end {
+ 153: (15) if r3 == 0x0 goto pc+6
+ 154: (b7) r4 = 0
+; unsafe { intrinsics::offset(self, count) }
+ 155: (bf) r5 = r1
+ 156: (0f) r5 += r4
+; unsafe { *s.add(i) = b }
+ 157: (73) *(u8 *)(r5 +0) = r2
+; intrinsics::unchecked_add(self, rhs)
+ 158: (07) r4 += 1
+; if self.start < self.end {
+ 159: (2d) if r3 > r4 goto pc-5

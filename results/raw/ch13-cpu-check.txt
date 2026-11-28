@@ -1,0 +1,8 @@
+$ ./cpu-check.sh
+failing 500 in 1000 fsync/fdatasync calls with errno 5 in /sys/fs/cgroup/system.slice/ch13-victim.service (cgroup id 8349) for 6 s
+cpu 1: 200 fdatasync calls, errors: {}
+fsync      calls      0  failed      0
+fdatasync  calls    400  failed    188
+--- the victim's own output:
+cpu 0: 200 fdatasync calls, errors: {'Input/output error': 95}
+cpu 1: 200 fdatasync calls, errors: {'Input/output error': 93}

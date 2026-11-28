@@ -1,0 +1,7 @@
+// Every TCP send by shop-backend: size, and ms since the previous one.
+kprobe:tcp_sendmsg /comm == "shop-backend"/
+{
+  printf("%6d bytes  +%d ms\n", arg2, @last ? (nsecs - @last) / 1000000 : 0);
+  @last = nsecs;
+}
+END { clear(@last); }

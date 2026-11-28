@@ -1,0 +1,15 @@
+--- a/shopsched/src/main.rs	2026-11-27 21:51:26
++++ b/shopsched/src/main.rs	2026-11-27 21:51:26
+@@ -41,10 +41,12 @@
+     // The scx headers read some kernel constants from variables, which the
+     // loader must fill in from the running kernel's BTF (section 15.9).
+     let btf = Btf::from_vmlinux()?;
++    if std::env::var_os("SHOPSCHED_NO_ENUMS").is_none() {
+     rodata.__SCX_SLICE_DFL =
+         kernel_enum(&btf, "scx_public_consts", "SCX_SLICE_DFL")?;
+     rodata.__SCX_KICK_PREEMPT =
+         kernel_enum(&btf, "scx_kick_flags", "SCX_KICK_PREEMPT")?;
++    }
+     rodata.no_preempt = no_preempt;
+     if let Some(ms) = slice_ms {
+         rodata.shop_slice = ms * 1_000_000;

@@ -1,0 +1,21 @@
+== how busy is the shop with 8 customers?
+shop-backend: 71% of one CPU
+whole machine: 84% of one CPU (2 CPUs)
+== profile
+sampling all CPUs at 100 Hz for 20 s...
+1670 samples, 456 distinct stacks, written to cpuprof.folded
+49 samples had no user stack
+samples      %  on top of the stack
+    499  29.9%  <u8>::is_ascii_uppercase
+    218  13.1%  <[u8]>::eq_ignore_ascii_case_simple
+    119   7.1%  <[u8]>::eq_ignore_ascii_case
+     62   3.7%  <core::ops::range::RangeInclusive<usize>>::is_empty
+     36   2.2%  <core::slice::iter::Windows<u8> as core::iter::traits::iterator:
+     35   2.1%  <core::slice::iter::Windows<u8> as core::iter::traits::iterator:
+     32   1.9%  sqlite3VdbeExec
+     31   1.9%  finish_task_switch.isra.0_[k]
+     30   1.8%  _raw_spin_unlock_irqrestore_[k]
+     27   1.6%  <u8>::to_ascii_lowercase
+     24   1.4%  <core::ops::range::Range<usize> as core::iter::range::RangeItera
+     21   1.3%  malloc
+shop-backend: 1441 samples, 1066 (74.0%) inside score

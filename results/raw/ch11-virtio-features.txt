@@ -1,0 +1,5 @@
+bit  2 CTRL_GUEST_OFFLOADS  1
+bit  7 GUEST_TSO4           1
+bit 15 MRG_RXBUF            1
+bit 27 ANY_LAYOUT           0
+bit 32 VERSION_1            0

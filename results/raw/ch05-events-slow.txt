@@ -1,0 +1,5 @@
+# evbench ring|perf 200000 256 (first trial, e2-medium), plus ctrbench first version 1000000 calls per CPU
+plain   expected   2000000 counted   1969748 lost   30252 wall   1418 ms   1419 ns/call prog  63.3 ns/run
+atomic  expected   2000000 counted   2000000 lost       0 wall   1384 ms   1385 ns/call prog  70.3 ns/run
+ring   256 KiB attempted   400000 received   400000 dropped        0 ( 0.0%) wall   890 ms  0.45 M events/s read
+perf   256 KiB attempted   400000 received   400000 dropped        0 ( 0.0%) wall  1168 ms  0.34 M events/s read

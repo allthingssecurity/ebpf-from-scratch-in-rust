@@ -1,0 +1,9 @@
+[package]
+name = "ctrbench"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+aya = "=0.16.0"
+anyhow = "1"
+libc = "=0.2.191"

@@ -1,0 +1,37 @@
+$ ./delay-test.sh to 300 20      # runs 2 and 3
+  one payment call: 0.321046 s
+checkout       117      5.8    537.03    560.74    567.83      0
+  one payment call: 0.320944 s
+checkout       116      5.8    536.73    561.46    561.77      0
+$ ./delay-test.sh from 2500 20   # default checkout
+qdisc on lo: qdisc fq 8005: root refcnt 2 limit 10000p flow_limit 100p buckets 1024 orphan_mask 1023 quantum 131100b initial_quantum 655500b low_rate_threshold 550Kbit refill_delay 40ms timer_slack 10us horizon 10s horizon_drop 
+delaying TCP packets from port 9090 on lo by 2500 ms for 28 s
+  one payment call: 2.520756 s
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           120      6.0      4.70     30.45     35.41      0
+checkout        37      1.9   2035.19   2059.91   2059.91     37
+products       120      6.0     41.19     48.55     53.55      0
+search         120      6.0     13.03     35.56     36.46      0
+charges approved:              37
+  of them with an order id:    0
+order rows written:            0
+packets delayed 308, handshake packets passed 39
+qdisc on lo after: qdisc noqueue 0: root refcnt 2 
+$ ./safe-mode.sh on
+shop-backend listening on 127.0.0.1:8080, safe checkout: true
+$ ./delay-test.sh from 2500 20   # safe checkout
+qdisc on lo: qdisc fq 8006: root refcnt 2 limit 10000p flow_limit 100p buckets 1024 orphan_mask 1023 quantum 131100b initial_quantum 655500b low_rate_threshold 550Kbit refill_delay 40ms timer_slack 10us horizon 10s horizon_drop 
+delaying TCP packets from port 9090 on lo by 2500 ms for 28 s
+  one payment call: 2.520675 s
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           120      6.0      4.81     40.48     51.52      0
+checkout        37      1.9   2039.66   2068.35   2068.35     37
+products       120      6.0     41.02     52.53     61.15      0
+search         120      6.0     13.37     47.28     69.93      0
+charges approved:              37
+  of them with an order id:    37
+order rows for them, paid:    0
+order rows for them, pending: 37
+order rows written:            37
+packets delayed 312, handshake packets passed 39
+qdisc on lo after: qdisc noqueue 0: root refcnt 2

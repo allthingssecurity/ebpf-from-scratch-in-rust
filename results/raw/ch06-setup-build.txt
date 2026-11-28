@@ -1,0 +1,31 @@
+=== setup-tools
+bindgen-cli built in 284 s
+aya-tool v0.1.0 (https://github.com/aya-rs/aya#05633484):
+    aya-tool
+bindgen-cli v0.73.2:
+    bindgen
+bindgen 0.73.2
+Generate Rust bindings to Kernel types using bpftool
+
+Usage: aya-tool generate [OPTIONS] [NAMES]... [-- <BINDGEN_ARGS>...]
+
+Arguments:
+  [NAMES]...         
+  [BINDGEN_ARGS]...  
+
+Options:
+      --btf <BTF>        [default: /sys/kernel/btf/vmlinux]
+      --header <HEADER>  
+  -h, --help             Print help
+info: component rust-std for target x86_64-unknown-linux-musl is up to date
+=== fetch-btf
+cp: cannot create regular file 'vmlinux-7.0.btf': Permission denied
+=== gen-bindings
+  63982 corefield-ebpf/src/vmlinux_68.rs
+  76549 corefield-ebpf/src/vmlinux_70.rs
+ 140531 total
+68508:pub struct task_struct {
+=== build
+-rw-rw-r-- 2 user user 3414640 Nov 27 12:08 ../target-ebpf/bpfel-unknown-none/release/corefield
+-rwxrwxr-x 2 user user 5184712 Nov 27 12:08 ../target/release/corefield
+-rw-rw-r-- 1 user user  859552 Nov 27 12:08 corefield-c/corefield.bpf.o

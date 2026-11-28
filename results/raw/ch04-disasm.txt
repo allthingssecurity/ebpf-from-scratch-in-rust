@@ -1,0 +1,332 @@
+0000000000000c08 <nocheck>:
+     385:	r1 = *(u32 *)(r1 + 0x0)
+     386:	r2 = *(u8 *)(r1 + 0xc)
+     387:	r1 = *(u8 *)(r1 + 0xd)
+     388:	r1 <<= 0x8
+     389:	r1 |= r2
+     390:	if r1 != 0x8 goto +0xb <nocheck+0x88>
+     391:	r1 = 0x0
+     392:	*(u32 *)(r10 - 0x4) = r1
+     393:	r2 = r10
+     394:	r2 += -0x4
+     395:	r1 = 0x0 ll
+     397:	call 0x1
+     398:	if r0 == 0x0 goto +0x3 <nocheck+0x88>
+     399:	r1 = *(u64 *)(r0 + 0x0)
+     400:	r1 += 0x1
+     401:	*(u64 *)(r0 + 0x0) = r1
+     402:	r0 = 0x2
+     403:	exit
+0000000000000060 <check>:
+      12:	r2 = *(u32 *)(r1 + 0x4)
+      13:	r1 = *(u32 *)(r1 + 0x0)
+      14:	r3 = r1
+      15:	r3 += 0xe
+      16:	if r3 > r2 goto +0x10 <check+0xa8>
+      17:	r2 = *(u8 *)(r1 + 0xc)
+      18:	r1 = *(u8 *)(r1 + 0xd)
+      19:	r1 <<= 0x8
+      20:	r1 |= r2
+      21:	if r1 != 0x8 goto +0xb <check+0xa8>
+      22:	r1 = 0x0
+      23:	*(u32 *)(r10 - 0x4) = r1
+      24:	r2 = r10
+      25:	r2 += -0x4
+      26:	r1 = 0x0 ll
+      28:	call 0x1
+      29:	if r0 == 0x0 goto +0x3 <check+0xa8>
+      30:	r1 = *(u64 *)(r0 + 0x0)
+      31:	r1 += 0x1
+      32:	*(u64 *)(r0 + 0x0) = r1
+      33:	r0 = 0x2
+      34:	exit
+0000000000001c58 <slice>:
+     907:	r2 = *(u32 *)(r1 + 0x0)
+     908:	r1 = *(u32 *)(r1 + 0x4)
+     909:	r1 -= r2
+     910:	r3 = 0xe
+     911:	if r3 > r1 goto +0x11 <slice+0xb0>
+     912:	r1 = *(u8 *)(r2 + 0xc)
+     913:	r2 = *(u8 *)(r2 + 0xd)
+     914:	r2 <<= 0x8
+     915:	r2 |= r1
+     916:	r2 &= 0xffff
+     917:	if r2 != 0x8 goto +0xb <slice+0xb0>
+     918:	r1 = 0x0
+     919:	*(u32 *)(r10 - 0x4) = r1
+     920:	r2 = r10
+     921:	r2 += -0x4
+     922:	r1 = 0x0 ll
+     924:	call 0x1
+     925:	if r0 == 0x0 goto +0x3 <slice+0xb0>
+     926:	r1 = *(u64 *)(r0 + 0x0)
+     927:	r1 += 0x1
+     928:	*(u64 *)(r0 + 0x0) = r1
+     929:	r0 = 0x2
+     930:	exit
+0000000000000f70 <nullunwrap>:
+     494:	r2 = *(u32 *)(r1 + 0x4)
+     495:	r1 = *(u32 *)(r1 + 0x0)
+     496:	r3 = r1
+     497:	r3 += 0xe
+     498:	if r3 > r2 goto +0x22 <nullunwrap+0x138>
+     499:	r3 = *(u8 *)(r1 + 0xd)
+     500:	r3 <<= 0x8
+     501:	r4 = *(u8 *)(r1 + 0xc)
+     502:	r3 |= r4
+     503:	if r3 != 0x8 goto +0x1d <nullunwrap+0x138>
+     504:	r3 = r1
+     505:	r3 += 0xf
+     506:	if r3 > r2 goto +0x1a <nullunwrap+0x138>
+     507:	r3 = r1
+     508:	r3 += 0x18
+     509:	if r3 > r2 goto +0x17 <nullunwrap+0x138>
+     510:	r3 = *(u8 *)(r1 + 0x17)
+     511:	if r3 != 0x6 goto +0x15 <nullunwrap+0x138>
+     512:	r3 = *(u8 *)(r1 + 0xe)
+     513:	r3 <<= 0x2
+     514:	r3 &= 0x3c
+     515:	r1 += r3
+     516:	r3 = r1
+     517:	r3 += 0x12
+     518:	if r3 > r2 goto +0xe <nullunwrap+0x138>
+     519:	r2 = *(u8 *)(r1 + 0x10)
+     520:	r1 = *(u8 *)(r1 + 0x11)
+     521:	r1 <<= 0x8
+     522:	r1 |= r2
+     523:	*(u16 *)(r10 - 0x2) = r1
+     524:	r2 = r10
+     525:	r2 += -0x2
+     526:	r1 = 0x0 ll
+     528:	call 0x1
+     529:	if r0 == 0x0 goto +0x5 <nullunwrap+0x148>
+     530:	r1 = *(u64 *)(r0 + 0x0)
+     531:	r1 += 0x1
+     532:	*(u64 *)(r0 + 0x0) = r1
+     533:	r0 = 0x2
+     534:	exit
+     535:	call -0x1
+0000000000001350 <optint>:
+     618:	r2 = *(u32 *)(r1 + 0x4)
+     619:	r1 = *(u32 *)(r1 + 0x0)
+     620:	r3 = r1
+     621:	r3 += 0xe
+     622:	if r3 > r2 goto +0xd0 <optint+0x6a8>
+     623:	r3 = *(u8 *)(r1 + 0xd)
+     624:	r3 <<= 0x8
+     625:	r4 = *(u8 *)(r1 + 0xc)
+     626:	r3 |= r4
+     627:	if r3 != 0x8 goto +0xcb <optint+0x6a8>
+     628:	r3 = r1
+     629:	r3 += 0xf
+     630:	if r3 > r2 goto +0xc8 <optint+0x6a8>
+     631:	r3 = r1
+     632:	r3 += 0x18
+     633:	if r3 > r2 goto +0xc5 <optint+0x6a8>
+     634:	r3 = *(u8 *)(r1 + 0x17)
+     635:	if r3 != 0x6 goto +0xc3 <optint+0x6a8>
+     636:	r5 = *(u8 *)(r1 + 0xe)
+     637:	r5 <<= 0x2
+     638:	r5 &= 0x3c
+     639:	r3 = r5
+     640:	r3 += 0xe
+     641:	r4 = r1
+     642:	r4 += r3
+     643:	r0 = r4
+     644:	r0 += 0xd
+     645:	if r0 > r2 goto +0xb9 <optint+0x6a8>
+     646:	r4 = *(u8 *)(r4 + 0xc)
+     647:	r4 >>= 0x2
+     648:	r4 &= 0x3c
+     649:	r3 += r4
+     650:	r5 += 0x22
+     651:	if r5 >= r3 goto +0xb3 <optint+0x6a8>
+     652:	r4 = r5
+     653:	r4 += r1
+     654:	if r4 >= r2 goto +0xb0 <optint+0x6a8>
+     655:	r0 = *(u8 *)(r4 + 0x0)
+     656:	if r0 == 0x0 goto +0xae <optint+0x6a8>
+     657:	r4 = r1
+     658:	r4 += 0x1
+     659:	if r0 != 0x1 goto +0x96 <optint+0x600>
+     660:	r0 += r5
+     661:	if r0 >= r3 goto +0xa9 <optint+0x6a8>
+     662:	r5 = r0
+     663:	r5 += r1
+     664:	if r5 >= r2 goto +0xa6 <optint+0x6a8>
+     665:	r5 = *(u8 *)(r5 + 0x0)
+     666:	if r5 == 0x0 goto +0xa4 <optint+0x6a8>
+     667:	if r5 == 0x1 goto +0x9 <optint+0x1d8>
+     668:	r6 = r0
+     669:	r6 += r4
+     670:	if r6 >= r2 goto +0xa0 <optint+0x6a8>
+     671:	r6 = *(u8 *)(r6 + 0x0)
+     672:	if r5 != 0x2 goto +0x1 <optint+0x1c0>
+     673:	if r6 == 0x4 goto +0x92 <optint+0x650>
+     674:	r5 = 0x2
+     675:	if r5 > r6 goto +0x9b <optint+0x6a8>
+     676:	r5 = r6
+     677:	r5 += r0
+     678:	if r5 >= r3 goto +0x98 <optint+0x6a8>
+     679:	r0 = r5
+     680:	r0 += r1
+     681:	if r0 >= r2 goto +0x95 <optint+0x6a8>
+     682:	r0 = *(u8 *)(r0 + 0x0)
+     683:	if r0 == 0x0 goto +0x93 <optint+0x6a8>
+     684:	if r0 == 0x1 goto +0x9 <optint+0x260>
+     685:	r6 = r5
+     686:	r6 += r4
+     687:	if r6 >= r2 goto +0x8f <optint+0x6a8>
+     688:	r6 = *(u8 *)(r6 + 0x0)
+     689:	if r0 != 0x2 goto +0x1 <optint+0x248>
+     690:	if r6 == 0x4 goto +0x81 <optint+0x650>
+     691:	r0 = 0x2
+     692:	if r0 > r6 goto +0x8a <optint+0x6a8>
+     693:	r0 = r6
+     694:	r0 += r5
+     695:	if r0 >= r3 goto +0x87 <optint+0x6a8>
+     696:	r5 = r0
+     697:	r5 += r1
+     698:	if r5 >= r2 goto +0x84 <optint+0x6a8>
+     699:	r5 = *(u8 *)(r5 + 0x0)
+     700:	if r5 == 0x0 goto +0x82 <optint+0x6a8>
+     701:	if r5 == 0x1 goto +0x9 <optint+0x2e8>
+     702:	r6 = r0
+     703:	r6 += r4
+     704:	if r6 >= r2 goto +0x7e <optint+0x6a8>
+     705:	r6 = *(u8 *)(r6 + 0x0)
+     706:	if r5 != 0x2 goto +0x1 <optint+0x2d0>
+     707:	if r6 == 0x4 goto +0x70 <optint+0x650>
+     708:	r5 = 0x2
+     709:	if r5 > r6 goto +0x79 <optint+0x6a8>
+     710:	r5 = r6
+     711:	r5 += r0
+     712:	if r5 >= r3 goto +0x76 <optint+0x6a8>
+     713:	r0 = r5
+     714:	r0 += r1
+     715:	if r0 >= r2 goto +0x73 <optint+0x6a8>
+     716:	r0 = *(u8 *)(r0 + 0x0)
+     717:	if r0 == 0x0 goto +0x71 <optint+0x6a8>
+     718:	if r0 == 0x1 goto +0x9 <optint+0x370>
+     719:	r6 = r5
+     720:	r6 += r4
+     721:	if r6 >= r2 goto +0x6d <optint+0x6a8>
+     722:	r6 = *(u8 *)(r6 + 0x0)
+     723:	if r0 != 0x2 goto +0x1 <optint+0x358>
+     724:	if r6 == 0x4 goto +0x5f <optint+0x650>
+     725:	r0 = 0x2
+     726:	if r0 > r6 goto +0x68 <optint+0x6a8>
+     727:	r0 = r6
+     728:	r0 += r5
+     729:	if r0 >= r3 goto +0x65 <optint+0x6a8>
+     730:	r5 = r0
+     731:	r5 += r1
+     732:	if r5 >= r2 goto +0x62 <optint+0x6a8>
+     733:	r5 = *(u8 *)(r5 + 0x0)
+     734:	if r5 == 0x0 goto +0x60 <optint+0x6a8>
+     735:	if r5 == 0x1 goto +0x9 <optint+0x3f8>
+     736:	r6 = r0
+     737:	r6 += r4
+     738:	if r6 >= r2 goto +0x5c <optint+0x6a8>
+     739:	r6 = *(u8 *)(r6 + 0x0)
+     740:	if r5 != 0x2 goto +0x1 <optint+0x3e0>
+     741:	if r6 == 0x4 goto +0x4e <optint+0x650>
+     742:	r5 = 0x2
+     743:	if r5 > r6 goto +0x57 <optint+0x6a8>
+     744:	r5 = r6
+     745:	r5 += r0
+     746:	if r5 >= r3 goto +0x54 <optint+0x6a8>
+     747:	r0 = r5
+     748:	r0 += r1
+     749:	if r0 >= r2 goto +0x51 <optint+0x6a8>
+     750:	r0 = *(u8 *)(r0 + 0x0)
+     751:	if r0 == 0x0 goto +0x4f <optint+0x6a8>
+     752:	if r0 == 0x1 goto +0x9 <optint+0x480>
+     753:	r6 = r5
+     754:	r6 += r4
+     755:	if r6 >= r2 goto +0x4b <optint+0x6a8>
+     756:	r6 = *(u8 *)(r6 + 0x0)
+     757:	if r0 != 0x2 goto +0x1 <optint+0x468>
+     758:	if r6 == 0x4 goto +0x3d <optint+0x650>
+     759:	r0 = 0x2
+     760:	if r0 > r6 goto +0x46 <optint+0x6a8>
+     761:	r0 = r6
+     762:	r0 += r5
+     763:	if r0 >= r3 goto +0x43 <optint+0x6a8>
+     764:	r5 = r0
+     765:	r5 += r1
+     766:	if r5 >= r2 goto +0x40 <optint+0x6a8>
+     767:	r5 = *(u8 *)(r5 + 0x0)
+     768:	if r5 == 0x0 goto +0x3e <optint+0x6a8>
+     769:	if r5 == 0x1 goto +0x9 <optint+0x508>
+     770:	r6 = r0
+     771:	r6 += r4
+     772:	if r6 >= r2 goto +0x3a <optint+0x6a8>
+     773:	r6 = *(u8 *)(r6 + 0x0)
+     774:	if r5 != 0x2 goto +0x1 <optint+0x4f0>
+     775:	if r6 == 0x4 goto +0x2c <optint+0x650>
+     776:	r5 = 0x2
+     777:	if r5 > r6 goto +0x35 <optint+0x6a8>
+     778:	r5 = r6
+     779:	r5 += r0
+     780:	if r5 >= r3 goto +0x32 <optint+0x6a8>
+     781:	r0 = r5
+     782:	r0 += r1
+     783:	if r0 >= r2 goto +0x2f <optint+0x6a8>
+     784:	r0 = *(u8 *)(r0 + 0x0)
+     785:	if r0 == 0x0 goto +0x2d <optint+0x6a8>
+     786:	if r0 == 0x1 goto +0x9 <optint+0x590>
+     787:	r6 = r5
+     788:	r6 += r4
+     789:	if r6 >= r2 goto +0x29 <optint+0x6a8>
+     790:	r6 = *(u8 *)(r6 + 0x0)
+     791:	if r0 != 0x2 goto +0x1 <optint+0x578>
+     792:	if r6 == 0x4 goto +0x1b <optint+0x650>
+     793:	r0 = 0x2
+     794:	if r0 > r6 goto +0x24 <optint+0x6a8>
+     795:	r0 = r6
+     796:	r0 += r5
+     797:	if r0 >= r3 goto +0x21 <optint+0x6a8>
+     798:	r3 = r0
+     799:	r3 += r1
+     800:	if r3 >= r2 goto +0x1e <optint+0x6a8>
+     801:	r1 = *(u8 *)(r3 + 0x0)
+     802:	r3 = 0x2
+     803:	if r3 > r1 goto +0x1b <optint+0x6a8>
+     804:	r0 += r4
+     805:	if r0 >= r2 goto +0x19 <optint+0x6a8>
+     806:	if r1 != 0x2 goto +0x2 <optint+0x5f8>
+     807:	r1 = *(u8 *)(r0 + 0x0)
+     808:	if r1 == 0x4 goto +0xb <optint+0x650>
+     809:	goto +0x15 <optint+0x6a8>
+     810:	r6 = r5
+     811:	r6 += r4
+     812:	if r6 >= r2 goto +0x12 <optint+0x6a8>
+     813:	r6 = *(u8 *)(r6 + 0x0)
+     814:	if r0 != 0x2 goto +0x1 <optint+0x630>
+     815:	if r6 == 0x4 goto +0x4 <optint+0x650>
+     816:	r0 = 0x2
+     817:	if r0 > r6 goto +0xd <optint+0x6a8>
+     818:	r0 = r6
+     819:	goto -0xa0 <optint+0x150>
+     820:	r1 = 0x2
+     821:	*(u32 *)(r10 - 0x4) = r1
+     822:	r2 = r10
+     823:	r2 += -0x4
+     824:	r1 = 0x0 ll
+     826:	call 0x1
+     827:	if r0 == 0x0 goto +0x3 <optint+0x6a8>
+     828:	r1 = *(u64 *)(r0 + 0x0)
+     829:	r1 += 0x1
+     830:	*(u64 *)(r0 + 0x0) = r1
+     831:	r0 = 0x2
+     832:	exit
+
+0000000000000000 <_RNvNtCshZBBBFwlxtB_4core6option13unwrap_failed>:
+       0:	call 0x1
+
+0000000000000008 <_RNvNtCshZBBBFwlxtB_4core9panicking9panic_fmt>:
+       1:	goto -0x1 <_RNvNtCshZBBBFwlxtB_4core9panicking9panic_fmt>
+
+0000000000000010 <_RNvNtCshZBBBFwlxtB_4core9panicking5panic>:
+       2:	call -0x2

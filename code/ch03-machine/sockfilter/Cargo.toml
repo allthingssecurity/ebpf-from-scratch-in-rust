@@ -1,0 +1,9 @@
+[package]
+name = "sockfilter"
+version = "0.1.0"
+edition = "2021"
+description = "Chapter 3: eBPF by hand. Raw instructions, bpf(2), an interpreter"
+
+# No eBPF library on purpose: we talk to the kernel through libc's syscall().
+[dependencies]
+libc = "=0.2.191"

@@ -1,0 +1,1008 @@
+== round w1 probe: matrixprod 1599.55 int64 2027.74
+== round w1 mode scx: batch got 2495 cs of CPU in 20 s, idle 3 cs, steal 3 cs
+tcp: TcpExtListenDrops=0 TcpExtListenOverflows=0 TcpExtTCPDelivered=24612 TcpExtTCPLossProbes=0 TcpExtTCPSynRetrans=0 TcpExtTCPTimeouts=0 TcpRetransSegs=0 
+checkout       233     11.7     40.25     87.00     95.87      0
+products       660     33.0     44.72     93.50    118.81      0
+enqueued: shop 40393, batch 22599; batch rescued 1, preempted 20123
+
+
+@disk_ms: 
+[0]                10108 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[1]                   82 |                                                    |
+[2, 4)                 9 |                                                    |
+[4, 8)                 8 |                                                    |
+[8, 16)               44 |                                                    |
+[16, 32)               7 |                                                    |
+[32, 64)              36 |                                                    |
+[64, 128)              5 |                                                    |
+
+
+@fsync_ms: 
+[0]                 3369 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[1]                  469 |@@@@@@@                                             |
+[2, 4)               664 |@@@@@@@@@@                                          |
+[4, 8)                 0 |                                                    |
+[8, 16)                0 |                                                    |
+[16, 32)               1 |                                                    |
+[32, 64)               0 |                                                    |
+[64, 128)              1 |                                                    |
+
+@runq_ms[jbd2/sda1-8]: 
+[0]                 3388 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@runq_ms[shop-backend]: 
+[0]                13383 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[1]                    1 |                                                    |
+[2, 4)                 1 |                                                    |
+
+
+--- off-CPU > 50 ms
+
+
+
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    0x7518fab274ed
+    0x571c6eb7d70d
+]: 1
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    schedule_timeout+260
+    inet_csk_accept+489
+    inet_accept+52
+    do_accept+262
+    __sys_accept4+136
+, 
+    accept4+84
+    _RNvMNtNtNtNtNtCsh0g7Hz38UNf_3std3sys3net10connection6socket4unixNtB2_6Socket6accept+68
+    _RNvMs7_NtNtCsh0g7Hz38UNf_3std3net3tcpNtB5_11TcpListener6accept+44
+    _RINvNtNtCsh0g7Hz38UNf_3std3sys9backtrace28___rust_begin_short_backtraceNCINvMs1_CslsAXjWBMu68_9tiny_httpNtB1g_6Server13from_listenerNtNtB1g_10connection8ListenerE0uEB1g_+285
+    0x6ffec5337220fa83
+]: 1
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    0x7518fab274ed
+    0x571c6eb7d70d
+]: 1
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    0x7518fab274ed
+    0x571c6eb7d70d
+]: 1
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    0x7518fab274ed
+    0x571c6eb7d70d
+]: 1
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    0x7518fab274ed
+    0x571c6eb7d70d
+]: 1
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    io_schedule+76
+    folio_wait_bit_common+322
+    folio_wait_bit+24
+    folio_wait_writeback+61
+    __filemap_fdatawait_range+142
+, 
+    fdatasync+60
+    0x7518fae94d19
+    0x7518faea3939
+    sqlite3PagerCommitPhaseOne+776
+    sqlite3BtreeCommitPhaseOne+94
+    sqlite3VdbeHalt+1682
+]: 1
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    0x7518fab274ed
+    0x571c6eb7d70d
+]: 1
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    syscall+29
+    _RNvCsflFvVT72Y2Q_12shop_backend8checkout+1538
+]: 1
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    0x7518fab274ed
+    0x571c6eb7d70d
+]: 1
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    syscall+29
+    _RNvCsflFvVT72Y2Q_12shop_backend8checkout+1759
+]: 1
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    0x7518fab274ed
+    0x571c6eb7d70d
+]: 1
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    syscall+29
+    _RNvCsflFvVT72Y2Q_12shop_backend8checkout+1538
+]: 2
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    syscall+29
+    _RNvCsflFvVT72Y2Q_12shop_backend4lock+204
+]: 6
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    syscall+29
+    _RNvCsflFvVT72Y2Q_12shop_backend4lock+204
+]: 6
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    syscall+29
+    _RNvCsflFvVT72Y2Q_12shop_backend4lock+204
+]: 6
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    syscall+29
+    _RNvCsflFvVT72Y2Q_12shop_backend4lock+204
+]: 7
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    syscall+29
+    _RNvCsflFvVT72Y2Q_12shop_backend4lock+204
+]: 8
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    syscall+29
+    _RNvCsflFvVT72Y2Q_12shop_backend4lock+204
+]: 8
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    syscall+29
+    _RNvCsflFvVT72Y2Q_12shop_backend4lock+204
+]: 10
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    syscall+29
+    _RNvCsflFvVT72Y2Q_12shop_backend4lock+204
+]: 10
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    syscall+29
+    _RNvMs1_CslsAXjWBMu68_9tiny_httpNtB5_6Server4recv+196
+    0xec83485354415541
+]: 78
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    syscall+29
+    _RNvMs1_CslsAXjWBMu68_9tiny_httpNtB5_6Server4recv+196
+    0xec83485354415541
+]: 84
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    syscall+29
+    _RNvMs1_CslsAXjWBMu68_9tiny_httpNtB5_6Server4recv+196
+    0xec83485354415541
+]: 87
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    syscall+29
+    _RNvMs1_CslsAXjWBMu68_9tiny_httpNtB5_6Server4recv+196
+    0xec83485354415541
+]: 88
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    syscall+29
+    _RNvMs1_CslsAXjWBMu68_9tiny_httpNtB5_6Server4recv+196
+    0xec83485354415541
+]: 89
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    syscall+29
+    _RNvMs1_CslsAXjWBMu68_9tiny_httpNtB5_6Server4recv+196
+    0xec83485354415541
+]: 91
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    syscall+29
+    _RNvMs1_CslsAXjWBMu68_9tiny_httpNtB5_6Server4recv+196
+    0xec83485354415541
+]: 95
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    schedule_timeout+260
+    wait_woken+127
+    sk_wait_data+376
+    tcp_recvmsg_locked+568
+    tcp_recvmsg+131
+, 
+    __recv+106
+    _RNvMNtNtCsh0g7Hz38UNf_3std3net3udpNtB2_9UdpSocket4recv+20
+    _RNvXs4_NtNtNtCs3BN1jqgSbDf_5alloc2io8buffered9bufreaderINtB5_9BufReaderNtNtNtCslsAXjWBMu68_9tiny_http4util18refined_tcp_stream16RefinedTcpStreamENtNtB9_4read4Read4readB1d_+294
+    0x10000000000
+]: 96
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    schedule_timeout+260
+    wait_woken+127
+    sk_wait_data+376
+    tcp_recvmsg_locked+568
+    tcp_recvmsg+131
+, 
+    __recv+106
+    _RNvMNtNtCsh0g7Hz38UNf_3std3net3udpNtB2_9UdpSocket4recv+20
+    _RNvXs4_NtNtNtCs3BN1jqgSbDf_5alloc2io8buffered9bufreaderINtB5_9BufReaderNtNtNtCslsAXjWBMu68_9tiny_http4util18refined_tcp_stream16RefinedTcpStreamENtNtB9_4read4Read4readB1d_+294
+    0x10000000000
+]: 101
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    schedule_timeout+260
+    wait_woken+127
+    sk_wait_data+376
+    tcp_recvmsg_locked+568
+    tcp_recvmsg+131
+, 
+    __recv+106
+    _RNvMNtNtCsh0g7Hz38UNf_3std3net3udpNtB2_9UdpSocket4recv+20
+    _RNvXs4_NtNtNtCs3BN1jqgSbDf_5alloc2io8buffered9bufreaderINtB5_9BufReaderNtNtNtCslsAXjWBMu68_9tiny_http4util18refined_tcp_stream16RefinedTcpStreamENtNtB9_4read4Read4readB1d_+294
+    0x10000000000
+]: 103
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    schedule_timeout+260
+    wait_woken+127
+    sk_wait_data+376
+    tcp_recvmsg_locked+568
+    tcp_recvmsg+131
+, 
+    __recv+106
+    _RNvMNtNtCsh0g7Hz38UNf_3std3net3udpNtB2_9UdpSocket4recv+20
+    _RNvXs4_NtNtNtCs3BN1jqgSbDf_5alloc2io8buffered9bufreaderINtB5_9BufReaderNtNtNtCslsAXjWBMu68_9tiny_http4util18refined_tcp_stream16RefinedTcpStreamENtNtB9_4read4Read4readB1d_+294
+    0x10000000000
+]: 104
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    schedule_timeout+260
+    wait_woken+127
+    sk_wait_data+376
+    tcp_recvmsg_locked+568
+    tcp_recvmsg+131
+, 
+    __recv+106
+    _RNvMNtNtCsh0g7Hz38UNf_3std3net3udpNtB2_9UdpSocket4recv+20
+    _RNvXs4_NtNtNtCs3BN1jqgSbDf_5alloc2io8buffered9bufreaderINtB5_9BufReaderNtNtNtCslsAXjWBMu68_9tiny_http4util18refined_tcp_stream16RefinedTcpStreamENtNtB9_4read4Read4readB1d_+294
+    0x10000000000
+]: 105
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    syscall+29
+    _RNvMs1_CslsAXjWBMu68_9tiny_httpNtB5_6Server4recv+196
+    0xec83485354415541
+]: 109
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    schedule_timeout+260
+    wait_woken+127
+    sk_wait_data+376
+    tcp_recvmsg_locked+568
+    tcp_recvmsg+131
+, 
+    __recv+106
+    _RNvMNtNtCsh0g7Hz38UNf_3std3net3udpNtB2_9UdpSocket4recv+20
+    _RNvXs4_NtNtNtCs3BN1jqgSbDf_5alloc2io8buffered9bufreaderINtB5_9BufReaderNtNtNtCslsAXjWBMu68_9tiny_http4util18refined_tcp_stream16RefinedTcpStreamENtNtB9_4read4Read4readB1d_+294
+    0x10000000000
+]: 112
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    schedule_timeout+260
+    wait_woken+127
+    sk_wait_data+376
+    tcp_recvmsg_locked+568
+    tcp_recvmsg+131
+, 
+    __recv+106
+    _RNvMNtNtCsh0g7Hz38UNf_3std3net3udpNtB2_9UdpSocket4recv+20
+    _RNvXs4_NtNtNtCs3BN1jqgSbDf_5alloc2io8buffered9bufreaderINtB5_9BufReaderNtNtNtCslsAXjWBMu68_9tiny_http4util18refined_tcp_stream16RefinedTcpStreamENtNtB9_4read4Read4readB1d_+294
+    0x10000000000
+]: 114
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    schedule_timeout+260
+    wait_woken+127
+    sk_wait_data+376
+    tcp_recvmsg_locked+568
+    tcp_recvmsg+131
+, 
+    __recv+106
+    _RNvMNtNtCsh0g7Hz38UNf_3std3net3udpNtB2_9UdpSocket4recv+20
+    _RNvXs4_NtNtNtCs3BN1jqgSbDf_5alloc2io8buffered9bufreaderINtB5_9BufReaderNtNtNtCslsAXjWBMu68_9tiny_http4util18refined_tcp_stream16RefinedTcpStreamENtNtB9_4read4Read4readB1d_+294
+    0x10000000000
+]: 117
+@long_ms: 
+[32, 64)             615 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[64, 128)            509 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@         |
+[128, 256)           497 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@          |
+[256, 512)            19 |@                                                   |
+[512, 1K)              0 |                                                    |
+[1K, 2K)               0 |                                                    |
+[2K, 4K)               0 |                                                    |
+[4K, 8K)               8 |                                                    |
+
+
+
+== round w1 probe: matrixprod 1601.29 int64 2031.23
+== round w1 mode cgidle: batch got 2651 cs of CPU in 20 s, idle 66 cs, steal 2 cs
+tcp: TcpExtListenDrops=0 TcpExtListenOverflows=0 TcpExtTCPDelivered=20674 TcpExtTCPLossProbes=0 TcpExtTCPSynRetrans=0 TcpExtTCPTimeouts=0 TcpRetransSegs=0 
+checkout       193      9.7     64.88    116.01    163.48      0
+products       555     27.8     51.78     95.97    110.99      0
+
+
+@disk_ms: 
+[0]                 8329 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[1]                  161 |@                                                   |
+[2, 4)                 3 |                                                    |
+[4, 8)                 2 |                                                    |
+[8, 16)               37 |                                                    |
+[16, 32)              28 |                                                    |
+[32, 64)               5 |                                                    |
+[64, 128)             15 |                                                    |
+
+
+@fsync_ms: 
+[0]                 1911 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[1]                  857 |@@@@@@@@@@@@@@@@@@@@@@@                             |
+[2, 4)               571 |@@@@@@@@@@@@@@@                                     |
+[4, 8)               424 |@@@@@@@@@@@                                         |
+[8, 16)                0 |                                                    |
+[16, 32)               0 |                                                    |
+[32, 64)               0 |                                                    |
+[64, 128)              1 |                                                    |
+
+@runq_ms[jbd2/sda1-8]: 
+[0]                 2793 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[1]                   31 |                                                    |
+
+@runq_ms[shop-backend]: 
+[0]                11034 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[1]                  310 |@                                                   |
+[2, 4)                37 |                                                    |
+
+
+--- off-CPU > 50 ms
+
+
+
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    jbd2_log_wait_commit+211
+    jbd2_complete_transaction+115
+    ext4_fc_commit+700
+    ext4_sync_file+526
+    do_fsync+90
+, 
+    fdatasync+60
+    0x7518fae94d19
+    0x7518faea3939
+    sqlite3PagerCommitPhaseOne+776
+    sqlite3BtreeCommitPhaseOne+94
+    sqlite3VdbeHalt+1682
+]: 1
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    syscall+29
+    _RNvCsflFvVT72Y2Q_12shop_backend8checkout+1759
+]: 1
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    syscall+29
+    _RNvCsflFvVT72Y2Q_12shop_backend8checkout+1538
+]: 1
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    syscall+29
+    _RNvCsflFvVT72Y2Q_12shop_backend8checkout+1759
+]: 2
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    syscall+29
+    _RNvCsflFvVT72Y2Q_12shop_backend4lock+204
+]: 3
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    syscall+29
+    _RNvCsflFvVT72Y2Q_12shop_backend4lock+204
+]: 3
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    syscall+29
+    _RNvCsflFvVT72Y2Q_12shop_backend4lock+204
+]: 5
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    syscall+29
+    _RNvCsflFvVT72Y2Q_12shop_backend4lock+204
+]: 7
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    syscall+29
+    _RNvCsflFvVT72Y2Q_12shop_backend4lock+204
+]: 7
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    syscall+29
+    _RNvCsflFvVT72Y2Q_12shop_backend4lock+204
+]: 9
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    syscall+29
+    _RNvCsflFvVT72Y2Q_12shop_backend4lock+204
+]: 10
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    syscall+29
+    _RNvCsflFvVT72Y2Q_12shop_backend4lock+204
+]: 15
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    schedule_timeout+260
+    wait_woken+127
+    sk_wait_data+376
+    tcp_recvmsg_locked+568
+    tcp_recvmsg+131
+, 
+    __recv+106
+    _RNvMNtNtCsh0g7Hz38UNf_3std3net3udpNtB2_9UdpSocket4recv+20
+    _RNvXs4_NtNtNtCs3BN1jqgSbDf_5alloc2io8buffered9bufreaderINtB5_9BufReaderNtNtNtCslsAXjWBMu68_9tiny_http4util18refined_tcp_stream16RefinedTcpStreamENtNtB9_4read4Read4readB1d_+294
+    0x10000000000
+]: 107
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    schedule_timeout+260
+    wait_woken+127
+    sk_wait_data+376
+    tcp_recvmsg_locked+568
+    tcp_recvmsg+131
+, 
+    __recv+106
+    _RNvMNtNtCsh0g7Hz38UNf_3std3net3udpNtB2_9UdpSocket4recv+20
+    _RNvXs4_NtNtNtCs3BN1jqgSbDf_5alloc2io8buffered9bufreaderINtB5_9BufReaderNtNtNtCslsAXjWBMu68_9tiny_http4util18refined_tcp_stream16RefinedTcpStreamENtNtB9_4read4Read4readB1d_+294
+    0x10000000000
+]: 110
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    schedule_timeout+260
+    wait_woken+127
+    sk_wait_data+376
+    tcp_recvmsg_locked+568
+    tcp_recvmsg+131
+, 
+    __recv+106
+    _RNvMNtNtCsh0g7Hz38UNf_3std3net3udpNtB2_9UdpSocket4recv+20
+    _RNvXs4_NtNtNtCs3BN1jqgSbDf_5alloc2io8buffered9bufreaderINtB5_9BufReaderNtNtNtCslsAXjWBMu68_9tiny_http4util18refined_tcp_stream16RefinedTcpStreamENtNtB9_4read4Read4readB1d_+294
+    0x10000000000
+]: 110
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    schedule_timeout+260
+    wait_woken+127
+    sk_wait_data+376
+    tcp_recvmsg_locked+568
+    tcp_recvmsg+131
+, 
+    __recv+106
+    _RNvMNtNtCsh0g7Hz38UNf_3std3net3udpNtB2_9UdpSocket4recv+20
+    _RNvXs4_NtNtNtCs3BN1jqgSbDf_5alloc2io8buffered9bufreaderINtB5_9BufReaderNtNtNtCslsAXjWBMu68_9tiny_http4util18refined_tcp_stream16RefinedTcpStreamENtNtB9_4read4Read4readB1d_+294
+    0x10000000000
+]: 110
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    schedule_timeout+260
+    wait_woken+127
+    sk_wait_data+376
+    tcp_recvmsg_locked+568
+    tcp_recvmsg+131
+, 
+    __recv+106
+    _RNvMNtNtCsh0g7Hz38UNf_3std3net3udpNtB2_9UdpSocket4recv+20
+    _RNvXs4_NtNtNtCs3BN1jqgSbDf_5alloc2io8buffered9bufreaderINtB5_9BufReaderNtNtNtCslsAXjWBMu68_9tiny_http4util18refined_tcp_stream16RefinedTcpStreamENtNtB9_4read4Read4readB1d_+294
+    0x10000000000
+]: 116
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    schedule_timeout+260
+    wait_woken+127
+    sk_wait_data+376
+    tcp_recvmsg_locked+568
+    tcp_recvmsg+131
+, 
+    __recv+106
+    _RNvMNtNtCsh0g7Hz38UNf_3std3net3udpNtB2_9UdpSocket4recv+20
+    _RNvXs4_NtNtNtCs3BN1jqgSbDf_5alloc2io8buffered9bufreaderINtB5_9BufReaderNtNtNtCslsAXjWBMu68_9tiny_http4util18refined_tcp_stream16RefinedTcpStreamENtNtB9_4read4Read4readB1d_+294
+    0x10000000000
+]: 116
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    schedule_timeout+260
+    wait_woken+127
+    sk_wait_data+376
+    tcp_recvmsg_locked+568
+    tcp_recvmsg+131
+, 
+    __recv+106
+    _RNvMNtNtCsh0g7Hz38UNf_3std3net3udpNtB2_9UdpSocket4recv+20
+    _RNvXs4_NtNtNtCs3BN1jqgSbDf_5alloc2io8buffered9bufreaderINtB5_9BufReaderNtNtNtCslsAXjWBMu68_9tiny_http4util18refined_tcp_stream16RefinedTcpStreamENtNtB9_4read4Read4readB1d_+294
+    0x10000000000
+]: 120
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    syscall+29
+    _RNvMs1_CslsAXjWBMu68_9tiny_httpNtB5_6Server4recv+196
+    0xec83485354415541
+]: 120
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    schedule_timeout+260
+    wait_woken+127
+    sk_wait_data+376
+    tcp_recvmsg_locked+568
+    tcp_recvmsg+131
+, 
+    __recv+106
+    _RNvMNtNtCsh0g7Hz38UNf_3std3net3udpNtB2_9UdpSocket4recv+20
+    _RNvXs4_NtNtNtCs3BN1jqgSbDf_5alloc2io8buffered9bufreaderINtB5_9BufReaderNtNtNtCslsAXjWBMu68_9tiny_http4util18refined_tcp_stream16RefinedTcpStreamENtNtB9_4read4Read4readB1d_+294
+    0x10000000000
+]: 123
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    syscall+29
+    _RNvMs1_CslsAXjWBMu68_9tiny_httpNtB5_6Server4recv+196
+    0xec83485354415541
+]: 128
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    syscall+29
+    _RNvMs1_CslsAXjWBMu68_9tiny_httpNtB5_6Server4recv+196
+    0xec83485354415541
+]: 128
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    syscall+29
+    _RNvMs1_CslsAXjWBMu68_9tiny_httpNtB5_6Server4recv+196
+    0xec83485354415541
+]: 129
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    syscall+29
+    _RNvMs1_CslsAXjWBMu68_9tiny_httpNtB5_6Server4recv+196
+    0xec83485354415541
+]: 129
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    syscall+29
+    _RNvMs1_CslsAXjWBMu68_9tiny_httpNtB5_6Server4recv+196
+    0xec83485354415541
+]: 130
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    syscall+29
+    _RNvMs1_CslsAXjWBMu68_9tiny_httpNtB5_6Server4recv+196
+    0xec83485354415541
+]: 131
+@long[
+    perf_trace_sched_switch+20
+    __schedule+1124
+    schedule+39
+    futex_do_wait+58
+    __futex_wait+153
+    futex_wait+114
+    do_futex+261
+    __x64_sys_futex+297
+, 
+    syscall+29
+    _RNvMs1_CslsAXjWBMu68_9tiny_httpNtB5_6Server4recv+196
+    0xec83485354415541
+]: 137
+@long_ms: 
+[32, 64)             844 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[64, 128)            716 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@        |
+[128, 256)           345 |@@@@@@@@@@@@@@@@@@@@@                               |
+[256, 512)           103 |@@@@@@                                              |
+
+
+

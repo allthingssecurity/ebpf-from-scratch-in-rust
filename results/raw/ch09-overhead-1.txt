@@ -1,0 +1,6 @@
+none       run 1    50.3 req/s  search p50  11.43 ms
+none       run 2    49.9 req/s  search p50  11.46 ms
+none       run 3    50.1 req/s  search p50  11.56 ms
+sqlslow    run 1    30.1 req/s  search p50  55.49 ms
+sqlslow    run 2    30.4 req/s  search p50  55.23 ms
+sqlslow    run 3    25.4 req/s  search p50  62.06 ms

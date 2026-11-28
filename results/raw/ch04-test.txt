@@ -1,0 +1,9 @@
+$ sudo ./parsers test
+SYN to :80, MSS option   74 B packets=1 tcp=1 syn+mss=1 GET=0 POST=0 mss=65495 
+GET to :80               78 B packets=2 tcp=2 syn+mss=1 GET=1 POST=0 mss=65495 
+POST to :8080            79 B packets=3 tcp=3 syn+mss=1 GET=1 POST=1 mss=65495 
+SYN, option length 0     58 B packets=4 tcp=4 syn+mss=1 GET=1 POST=1 mss=65495 
+UDP to :53               42 B packets=5 tcp=4 syn+mss=1 GET=1 POST=1 mss=65495 
+IHL 15, no room for TCP  74 B packets=6 tcp=5 syn+mss=1 GET=1 POST=1 mss=65495 
+cut after IP header      36 B packets=7 tcp=6 syn+mss=1 GET=1 POST=1 mss=65495 
+14-byte frame            14 B packets=8 tcp=6 syn+mss=1 GET=1 POST=1 mss=65495 

@@ -1,0 +1,10 @@
+/*
+!/.gitignore
+!/.github/
+!/code/
+!/results/
+target/
+target-ebpf/
+__pycache__/
+*.pyc
+.DS_Store

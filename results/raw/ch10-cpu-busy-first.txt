@@ -1,0 +1,9 @@
+== 4 customers
+shop-backend: 57% of one CPU
+whole machine: 71% of one CPU (2 CPUs)
+== 8 customers
+shop-backend: 72% of one CPU
+whole machine: 84% of one CPU (2 CPUs)
+== 16 customers
+shop-backend: 70% of one CPU
+whole machine: 84% of one CPU (2 CPUs)

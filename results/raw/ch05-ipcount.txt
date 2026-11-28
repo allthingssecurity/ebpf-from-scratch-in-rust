@@ -1,0 +1,68 @@
+### first run: block 127.0.0.64/26
+clients 127.0.0.10-14 x3 on CPU 0: 15 ok, 0 failed
+clients 127.0.0.20-24 x3 on CPU 1: 15 ok, 0 failed
+clients 127.0.0.70-71 x1 on CPU 1: 0 ok, 2 failed
+blocking 127.0.0.64/26
+counting for 12 seconds...
+dropped 127.0.0.70 -> port 80 on CPU 1
+dropped 127.0.0.70 -> port 80 on CPU 1
+dropped 127.0.0.71 -> port 80 on CPU 1
+dropped 127.0.0.71 -> port 80 on CPU 1
+12 clients in the table (max 1024)
+client           requests       per CPU  blocked  bytes out
+127.0.0.22              3           0+3        0       4116
+127.0.0.10              3           3+0        0       4116
+127.0.0.12              3           3+0        0       4116
+127.0.0.23              3           0+3        0       4116
+127.0.0.21              3           0+3        0       4116
+127.0.0.20              3           0+3        0       4116
+127.0.0.13              3           3+0        0       4116
+127.0.0.14              3           3+0        0       4116
+127.0.0.11              3           3+0        0       4116
+127.0.0.24              3           0+3        0       4116
+127.0.0.70              0           0+0        2          0
+127.0.0.71              0           0+0        2          0
+### after the loader exited
+total 0
+-rw------- 1 root root 0 Nov 27 11:18 BLOCKLIST
+-rw------- 1 root root 0 Nov 27 11:18 CLIENTS
+(no program front_in)
+720: lru_percpu_hash  name CLIENTS  flags 0x0
+	key 4B  value 24B  max_entries 1024  memlock 131968B
+721: lpm_trie  name BLOCKLIST  flags 0x1
+	key 8B  value 1B  max_entries 1024  memlock 29B
+key: 1a 00 00 00 7f 00 00 40  value: 01
+Found 1 element
+key: 1c 00 00 00 7f 00 00 20  value: 01
+key: 1a 00 00 00 7f 00 00 40  value: 01
+Found 2 elements
+key:
+7f 00 00 0a
+value (CPU 00):
+03 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00
+c0 0a 00 00 00 00 00 00
+value (CPU 01):
+00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00
+54 05 00 00 00 00 00 00
+### second run: same tables
+clients 127.0.0.10-10 x1 on CPU 1: 1 ok, 0 failed
+clients 127.0.0.35-35 x1 on CPU 0: 0 ok, 1 failed
+counting for 8 seconds...
+dropped 127.0.0.35 -> port 80 on CPU 0
+dropped 127.0.0.35 -> port 80 on CPU 0
+13 clients in the table (max 1024)
+client           requests       per CPU  blocked  bytes out
+127.0.0.10              4           3+1        0       5488
+127.0.0.22              3           0+3        0       4116
+127.0.0.12              3           3+0        0       4116
+127.0.0.23              3           0+3        0       4116
+127.0.0.21              3           0+3        0       4116
+127.0.0.20              3           0+3        0       4116
+127.0.0.13              3           3+0        0       4116
+127.0.0.14              3           3+0        0       4116
+127.0.0.11              3           3+0        0       4116
+127.0.0.24              3           0+3        0       4116
+127.0.0.70              0           0+0        2          0
+127.0.0.71              0           0+0        2          0
+### remove the pins
+(maps gone)

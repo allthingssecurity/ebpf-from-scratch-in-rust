@@ -1,0 +1,28 @@
+== shop, load and test commands pinned to CPU 0
+hook                     CPU 0     CPU 1
+sched_process_exec          14         2
+do_fsync                   496         0
+handle                     232         0
+handler                    232         0
+sched_switch              6952      3770
+block_bio_queue            798      1459
+tcp_sendmsg               1832         5
+tcp_cleanup_rbuf          3104         3
+skb_ingress               2320         0
+skb_egress                2278         0
+file_open                  368        48
+== shop, load and test commands pinned to CPU 1
+hook                     CPU 0     CPU 1
+sched_process_exec           1        15
+do_fsync                     0       932
+handle                       0       429
+handler                      0       429
+sched_switch              8509     11840
+block_bio_queue           2183      1836
+tcp_sendmsg                  0      3403
+tcp_cleanup_rbuf             2      6486
+skb_ingress                 21      3982
+skb_egress                  34      4172
+file_open                    3       631
+ALERT honeytoken /srv/shopwatch/.aws/credentials opened by pid 39623 (cat) uid 1001 cgroup 15799
+ALERT honeytoken /srv/shopwatch/.aws/credentials opened by pid 39708 (cat) uid 1001 cgroup 15799

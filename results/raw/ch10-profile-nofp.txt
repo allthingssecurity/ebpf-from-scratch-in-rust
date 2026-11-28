@@ -1,0 +1,17 @@
+sampling all CPUs at 49 Hz for 20 s...
+713 samples, 249 distinct stacks, written to cpuprof.folded
+36 samples had no user stack
+samples      %  on top of the stack
+    196  27.5%  <u8>::is_ascii_uppercase
+     73  10.2%  <[u8]>::eq_ignore_ascii_case_simple
+     49   6.9%  <[u8]>::eq_ignore_ascii_case
+     38   5.3%  <core::slice::iter::Windows<u8> as core::iter::traits::iterator:
+     28   3.9%  <core::ops::range::RangeInclusive<usize>>::is_empty
+     16   2.2%  sqlite3VdbeExec
+     14   2.0%  _raw_spin_unlock_irqrestore_[k]
+     14   2.0%  malloc
+     12   1.7%  finish_task_switch.isra.0_[k]
+     10   1.4%  shop_backend::score
+      8   1.1%  <core::slice::iter::Windows<u8> as core::iter::traits::iterator:
+      7   1.0%  <u8>::to_ascii_lowercase
+shop-backend: 589 samples; with score 427 (72.5%), search 7, handle 3

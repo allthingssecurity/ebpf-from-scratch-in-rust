@@ -1,0 +1,8 @@
+$ sudo grep -r secure_path /etc/sudoers
+Defaults	secure_path="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin"
+$ ls -ld /sbin
+lrwxrwxrwx 1 root root 8 Apr 22  2024 /sbin -> usr/sbin
+$ echo $PATH
+/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+$ sudo sh -c "command -v bpftool"
+/usr/local/sbin/bpftool

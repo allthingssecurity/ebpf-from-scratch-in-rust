@@ -1,0 +1,21 @@
+
+
+@kprobe_sys_execve: 21
+@raw_sys_enter_59: 21
+@sched_process_exec: 20
+@sys_enter_execve: 21
+@sys_enter_openat: 40
+^ bpftrace, loop on CPU 0
+33,syscalls:sys_enter_execve
+^ perf stat (no eBPF), loop on CPU 0
+
+
+@kprobe_sys_execve: 21
+@raw_sys_enter_59: 21
+@sched_process_exec: 20
+@sys_enter_execve: 0
+@sys_enter_openat: 0
+^ bpftrace, loop on CPU 1
+33,syscalls:sys_enter_execve
+^ perf stat (no eBPF), loop on CPU 1
+7.0.0-1018-gcp

@@ -1,0 +1,15 @@
+none  run 1   118.6 req/s
+none  run 2   122.8 req/s
+none  run 3   130.1 req/s
+49    run 1   135.5 req/s
+690 samples, 238 distinct stacks, written to /tmp/overhead.folded
+49    run 2   133.5 req/s
+671 samples, 229 distinct stacks, written to /tmp/overhead.folded
+49    run 3   146.5 req/s
+748 samples, 266 distinct stacks, written to /tmp/overhead.folded
+999   run 1   132.5 req/s
+14267 samples, 2729 distinct stacks, written to /tmp/overhead.folded
+999   run 2   141.2 req/s
+14496 samples, 2844 distinct stacks, written to /tmp/overhead.folded
+999   run 3   140.7 req/s
+14266 samples, 2755 distinct stacks, written to /tmp/overhead.folded

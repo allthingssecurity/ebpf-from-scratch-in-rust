@@ -1,0 +1,11 @@
+# (c) An AI coding agent: writes only in its workspace, network only to
+# its API (a stand-in on 127.0.0.1:8088), every program it starts logged.
+scope agent /sys/fs/cgroup/ch14.slice/ch14-agent.slice MODE
+log-exec agent
+quiet-exec agent /lib64/ld-linux-x86-64.so.2
+allow-write agent /srv/ch14/agent-ws/
+allow-write agent /dev/null
+allow-write agent /dev/tty
+allow-connect agent 127.0.0.1:8088
+deny-open agent /srv/ch14/home/.ssh/
+deny-open agent /srv/ch14/home/.aws/

@@ -1,0 +1,16 @@
+######## none
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+checkout       300     15.0     40.85     69.90     82.87      0
+tracing fsync latency for 21 s (shop cgroup id 32856)...
+
+shop-backend: 0 fsyncs
+
+everything else: 0 fsyncs
+######## backup
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+checkout        59      3.0    319.11    633.65    633.65      0
+tracing fsync latency for 21 s (shop cgroup id 32856)...
+
+shop-backend: 0 fsyncs
+
+everything else: 0 fsyncs

@@ -1,0 +1,58 @@
+######## quiet, threshold 0 ms
+tracing SQLite statements over 0 ms, 21 s...
+
+ runs  steps   avg ms   max ms  total ms  statement
+  301   5001    37.86    54.50   11394.4  SELECT id, name FROM products
+  301      1     3.79     6.26    1140.4  INSERT INTO cart(user, product, qty) VALUES 
+  109      1     4.01     6.23     437.2  INSERT INTO orders(total_cents, paid) VALUES
+  109      1     3.57     5.77     389.1  DELETE FROM cart WHERE user = ?1
+  301     21     0.25     0.71      75.0  SELECT id, name, price_cents FROM products O
+  109      1     0.06     0.28       6.6  SELECT coalesce(sum(p.price_cents * c.qty), 
+######## backup job, threshold 100 ms
+tracing SQLite statements over 100 ms, 21 s...
+  124.75 ms      1 steps  DELETE FROM cart WHERE user = ?1
+  128.37 ms      1 steps  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  110.76 ms      1 steps  INSERT INTO orders(total_cents, paid) VALUES (?1, 1)
+  128.64 ms      1 steps  DELETE FROM cart WHERE user = ?1
+  126.46 ms      1 steps  DELETE FROM cart WHERE user = ?1
+  127.79 ms      1 steps  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  123.88 ms      1 steps  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  125.95 ms      1 steps  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  111.31 ms      1 steps  INSERT INTO orders(total_cents, paid) VALUES (?1, 1)
+  129.38 ms      1 steps  DELETE FROM cart WHERE user = ?1
+  113.01 ms      1 steps  INSERT INTO orders(total_cents, paid) VALUES (?1, 1)
+  150.94 ms      1 steps  INSERT INTO orders(total_cents, paid) VALUES (?1, 1)
+  141.93 ms      1 steps  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  150.14 ms      1 steps  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  120.94 ms      1 steps  INSERT INTO orders(total_cents, paid) VALUES (?1, 1)
+  122.46 ms      1 steps  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  146.80 ms      1 steps  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  118.47 ms      1 steps  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  153.82 ms      1 steps  DELETE FROM cart WHERE user = ?1
+  153.15 ms      1 steps  INSERT INTO orders(total_cents, paid) VALUES (?1, 1)
+  150.46 ms      1 steps  DELETE FROM cart WHERE user = ?1
+  113.40 ms      1 steps  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  148.09 ms      1 steps  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  113.20 ms      1 steps  INSERT INTO orders(total_cents, paid) VALUES (?1, 1)
+  138.27 ms      1 steps  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  138.71 ms      1 steps  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  134.84 ms      1 steps  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  132.97 ms      1 steps  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  123.24 ms      1 steps  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  135.15 ms      1 steps  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  124.30 ms      1 steps  INSERT INTO orders(total_cents, paid) VALUES (?1, 1)
+  141.81 ms      1 steps  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  133.89 ms      1 steps  DELETE FROM cart WHERE user = ?1
+  174.33 ms      1 steps  DELETE FROM cart WHERE user = ?1
+  128.42 ms      1 steps  INSERT INTO cart(user, product, qty) VALUES (?1, ?2, 1)
+  117.29 ms      1 steps  DELETE FROM cart WHERE user = ?1
+  104.89 ms   5001 steps  SELECT id, name FROM products
+  107.98 ms   5001 steps  SELECT id, name FROM products
+  108.13 ms   5001 steps  SELECT id, name FROM products
+  146.44 ms   5001 steps  SELECT id, name FROM products
+
+ runs  steps   avg ms   max ms  total ms  statement
+   19      1   132.67   150.14    2520.7  INSERT INTO cart(user, product, qty) VALUES 
+    9      1   137.67   174.33    1239.0  DELETE FROM cart WHERE user = ?1
+    8      1   124.70   153.15     997.6  INSERT INTO orders(total_cents, paid) VALUES
+    4   5001   116.86   146.44     467.4  SELECT id, name FROM products

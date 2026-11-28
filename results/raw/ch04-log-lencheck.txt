@@ -1,0 +1,16 @@
+0: R1=ctx() R10=fp0
+; #[xdp] @ main.rs:309
+0: (61) r2 = *(u32 *)(r1 +0)          ; R1=ctx() R2=pkt(r=0)
+1: (61) r1 = *(u32 *)(r1 +4)          ; R1=pkt_end()
+; if ctx.data_end() - ctx.data() < 14 { @ main.rs:311
+2: (1f) r1 -= r2                      ; R1=scalar() R2=pkt(r=0)
+3: (b7) r3 = 14                       ; R3=14
+4: (2d) if r3 > r1 goto pc+16         ; R1=scalar(umin=14) R3=14
+; crate::intrinsics::read_via_copy(src) @ mod.rs:1763
+5: (71) r1 = *(u8 *)(r2 +12)
+invalid access to packet, off=12 size=1, R2(id=0,off=12,r=0)
+R2 offset is outside of the packet
+verification time 50 usec
+stack depth 0 max 0
+insns processed 6
+processed 6 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0

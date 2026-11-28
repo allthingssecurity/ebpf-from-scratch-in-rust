@@ -1,0 +1,42 @@
+== round h3 probe: matrixprod 1612.37 int64 2030.49
+== round h3 mode quiet: batch got 0 cs of CPU in 20 s, idle 2228 cs, steal 1 cs
+slices ms before: shop=1658967 payment=13065 system=159968 user=1071664 
+slices ms after:  shop=1670635 payment=13208 system=160631 user=1072220 
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           881     44.0     14.28     43.81     59.42      0
+checkout       311     15.6     38.11     67.85     74.20      0
+products       881     44.0     43.74     72.84     82.98      0
+search         881     44.0     19.03     47.79     64.69      0
+== round h3 mode batch: batch got 3092 cs of CPU in 20 s, idle 1 cs, steal 1 cs
+slices ms before: shop=1670635 payment=13208 system=160646 user=1072301 
+slices ms after:  shop=1679343 payment=13273 system=160970 user=1072599 
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           429     21.4     39.52    125.87    144.52      0
+checkout       143      7.2     81.64    146.00    174.64      0
+products       429     21.4     55.07    126.88    154.02      0
+search         429     21.4     54.98    133.70    152.94      0
+== round h3 mode cgidle: batch got 2707 cs of CPU in 20 s, idle 44 cs, steal 1 cs
+slices ms before: shop=1679343 payment=13273 system=160990 user=1072700 
+slices ms after:  shop=1690857 payment=13358 system=161411 user=1073078 
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           569     28.4     27.96     84.69     96.42      0
+checkout       199      9.9     65.93    124.00    133.31      0
+products       569     28.4     49.65    103.05    110.11      0
+search         569     28.4     34.54     80.99     98.03      0
+== round h3 mode scx: batch got 2536 cs of CPU in 20 s, idle 1 cs, steal 0 cs
+slices ms before: shop=1690857 payment=13358 system=161447 user=1073240 
+slices ms after:  shop=1704431 payment=13457 system=161935 user=1073677 
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           671     33.5     22.06     72.35     96.10      0
+checkout       236     11.8     39.10     86.86     92.18      0
+products       671     33.5     44.12     88.74    119.11      0
+search         671     33.5     32.54     80.44    103.94      0
+attached: batch cgroup /sys/fs/cgroup/batch.slice (id 7192), stall false
+preempt true, shop slice 20 ms
+state enabled, ops shopsched
+enqueued: shop 40388, batch 22824; batch rescued 0, preempted 20221
+DEBUG dispatch shop 40388 batch 22823 none 859; batch other 0 (); batch runs 22873 >3ms 887 max 703946 us; shop >20ms 152 max 7108686251 us
+DEBUG move failed with tasks queued: batch 0 shop 1
+DEBUG shop wait log2(us) [5, 4417, 8889, 14229, 3437, 4599, 2411, 1364, 235, 215, 424, 76, 30, 39, 18, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+DEBUG batch wait log2(us) [0, 9, 2290, 2025, 3587, 4708, 1790, 786, 1580, 1295, 1325, 3404, 4, 12, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+after unload: state disabled

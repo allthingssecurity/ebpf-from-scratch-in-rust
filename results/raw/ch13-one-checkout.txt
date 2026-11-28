@@ -1,0 +1,14 @@
+$ ./one-checkout.sh        # 300 ms on packets to :9090, tcpdump -ttt on lo
+checkout: 200 in 0.533439 s
+ 00:00:00.000000 IP 42988 > 9090: Flags [S], seq 1186823355, win 65495, length 0
+ 00:00:00.000008 IP 9090 > 42988: Flags [S.], seq 2505716215, ack 1186823356, win 65483, length 0
+ 00:00:00.300086 IP 42988 > 9090: Flags [.], ack 1, win 128, length 0
+ 00:00:00.000057 IP 42988 > 9090: Flags [P.], seq 1:53, ack 1, win 128, length 52
+ 00:00:00.000018 IP 9090 > 42988: Flags [.], ack 53, win 128, length 0
+ 00:00:00.203682 IP 42988 > 9090: Flags [P.], seq 53:88, ack 1, win 128, length 35
+ 00:00:00.000036 IP 9090 > 42988: Flags [.], ack 88, win 128, length 0
+ 00:00:00.020489 IP 9090 > 42988: Flags [P.], seq 1:165, ack 88, win 128, length 164
+ 00:00:00.000053 IP 9090 > 42988: Flags [F.], seq 165, ack 88, win 128, length 0
+ 00:00:00.300059 IP 42988 > 9090: Flags [.], ack 165, win 128, length 0
+ 00:00:00.000017 IP 42988 > 9090: Flags [F.], seq 88, ack 166, win 128, length 0
+ 00:00:00.000032 IP 9090 > 42988: Flags [.], ack 89, win 128, length 0

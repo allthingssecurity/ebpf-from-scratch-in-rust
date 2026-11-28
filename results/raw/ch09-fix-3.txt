@@ -1,0 +1,6 @@
+== shop-load, 4 customers, 20 s, backup job capped at 10 MB/s on /dev/sda
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           795     39.8     15.34     93.47    113.52      0
+checkout       274     13.7     41.36    137.83    144.94      0
+products       795     39.8     43.25     76.17    132.68      0
+search         795     39.8     19.81     82.92    114.88      0

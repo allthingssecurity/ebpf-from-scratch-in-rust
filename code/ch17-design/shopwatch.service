@@ -1,0 +1,21 @@
+[Unit]
+Description=shopwatch, the shop's eBPF agent
+After=shop-backend.service nginx.service
+
+[Service]
+User=shopwatch
+# bpffs belongs to root; the + runs this one line as root.
+ExecStartPre=+/usr/bin/install -d -o shopwatch -m 700 /sys/fs/bpf/shopwatch
+ExecStart=/usr/local/bin/shopwatch /etc/shopwatch.conf
+# Exactly what the programs need (chapter 2): load and use maps, trace,
+# attach to a cgroup, and read tracefs, which is mode 0700.
+AmbientCapabilities=CAP_BPF CAP_PERFMON CAP_NET_ADMIN CAP_DAC_READ_SEARCH
+CapabilityBoundingSet=CAP_BPF CAP_PERFMON CAP_NET_ADMIN CAP_DAC_READ_SEARCH
+NoNewPrivileges=yes
+ProtectHome=yes
+PrivateTmp=yes
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

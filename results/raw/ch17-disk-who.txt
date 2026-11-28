@@ -1,0 +1,10 @@
+cart           677     37.6     18.64     52.68     58.75      0
+checkout       241     13.4     47.02     80.32     85.34      0
+Attaching 2 probes...
+
+
+@bytes[kworker/u8:1]: 36864
+@bytes[kworker/u8:4]: 7774208
+@bytes[kworker/u8:2]: 18767872
+@bytes[shop-backend]: 28561408
+@bytes[jbd2/sda1-8]: 48836608

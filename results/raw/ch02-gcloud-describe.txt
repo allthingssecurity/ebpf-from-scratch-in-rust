@@ -1,0 +1,16 @@
+$ gcloud compute instances describe ebpf1 --zone=us-central1-a --format="yaml(name,machineType.basename(),status,cpuPlatform,disks[0].diskSizeGb)"
+cpuPlatform: Intel Broadwell
+disks:
+- diskSizeGb: '30'
+machineType: e2-medium
+name: ebpf1
+status: RUNNING
+$ gcloud compute disks describe ebpf1 --zone=us-central1-a --format="yaml(sizeGb,type.basename(),sourceImage.basename())"
+sizeGb: '30'
+sourceImage: ubuntu-2404-noble-amd64-v20261125
+type: pd-standard
+$ gcloud compute machine-types describe e2-micro --zone=us-central1-a --format="value(name,guestCpus,memoryMb,isSharedCpu)"
+e2-micro	2	1024	True
+$ gcloud compute machine-types describe e2-medium --zone=us-central1-a --format="value(name,guestCpus,memoryMb,isSharedCpu)"
+e2-medium	2	4096	True
+(captured 2026-11-27 during the writing phase, VM resized to e2-medium)

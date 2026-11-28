@@ -1,0 +1,142 @@
+# hookcost.sh on ebpf1 (e2-medium, 2 vCPUs), write(2) to /dev/null x 1,000,000, pinned to CPU 0, bpf_stats on
+== none - run 1
+write: 1000000 calls, 946.1 ns/call (sink 0)
+hits: 0 (cpu0 0, cpu1 0)
+== none - run 2
+write: 1000000 calls, 917.4 ns/call (sink 0)
+hits: 0 (cpu0 0, cpu1 0)
+== none - run 3
+write: 1000000 calls, 910.9 ns/call (sink 0)
+hits: 0 (cpu0 0, cpu1 0)
+== kprobe __x64_sys_write run 1
+write: 1000000 calls, 1055.2 ns/call (sink 0)
+hits: 1000008 (cpu0 1000003, cpu1 5)
+bpf_stats: run_cnt 1000009 run_time_ns 42925887 (42.9 ns/run)
+== kprobe __x64_sys_write run 2
+write: 1000000 calls, 1058.4 ns/call (sink 0)
+hits: 1000010 (cpu0 1000004, cpu1 6)
+bpf_stats: run_cnt 1000011 run_time_ns 42398396 (42.4 ns/run)
+== kprobe __x64_sys_write run 3
+write: 1000000 calls, 1051.7 ns/call (sink 0)
+hits: 1000008 (cpu0 1000008, cpu1 0)
+bpf_stats: run_cnt 1000009 run_time_ns 43041088 (43.0 ns/run)
+== kretprobe __x64_sys_write run 1
+write: 1000000 calls, 1214.7 ns/call (sink 0)
+hits: 1000008 (cpu0 1000003, cpu1 5)
+bpf_stats: run_cnt 1000009 run_time_ns 43850857 (43.9 ns/run)
+== kretprobe __x64_sys_write run 2
+write: 1000000 calls, 1208.6 ns/call (sink 0)
+hits: 1000010 (cpu0 1000010, cpu1 0)
+bpf_stats: run_cnt 1000011 run_time_ns 42910155 (42.9 ns/run)
+== kretprobe __x64_sys_write run 3
+write: 1000000 calls, 1211.3 ns/call (sink 0)
+hits: 1000009 (cpu0 1000003, cpu1 6)
+bpf_stats: run_cnt 1000010 run_time_ns 42453782 (42.5 ns/run)
+== fentry __x64_sys_write run 1
+write: 1000000 calls, 988.0 ns/call (sink 0)
+hits: 1000015 (cpu0 1000004, cpu1 11)
+bpf_stats: run_cnt 1000016 run_time_ns 36669083 (36.7 ns/run)
+== fentry __x64_sys_write run 2
+write: 1000000 calls, 1038.8 ns/call (sink 0)
+hits: 1000128 (cpu0 1000005, cpu1 123)
+bpf_stats: run_cnt 1000129 run_time_ns 42286843 (42.3 ns/run)
+== fentry __x64_sys_write run 3
+write: 1000000 calls, 1004.2 ns/call (sink 0)
+hits: 1000060 (cpu0 1000003, cpu1 57)
+bpf_stats: run_cnt 1000061 run_time_ns 41171496 (41.2 ns/run)
+== fexit __x64_sys_write run 1
+write: 1000000 calls, 1020.5 ns/call (sink 0)
+hits: 1000107 (cpu0 1000004, cpu1 103)
+bpf_stats: run_cnt 1000108 run_time_ns 38293328 (38.3 ns/run)
+== fexit __x64_sys_write run 2
+write: 1000000 calls, 1000.0 ns/call (sink 0)
+hits: 1000123 (cpu0 1000003, cpu1 120)
+bpf_stats: run_cnt 1000124 run_time_ns 36646768 (36.6 ns/run)
+== fexit __x64_sys_write run 3
+write: 1000000 calls, 989.7 ns/call (sink 0)
+hits: 1000008 (cpu0 1000003, cpu1 5)
+bpf_stats: run_cnt 1000009 run_time_ns 36869439 (36.9 ns/run)
+== tracepoint syscalls/sys_enter_write run 1
+write: 1000000 calls, 1227.7 ns/call (sink 0)
+hits: 1000006 (cpu0 1000006, cpu1 0)
+bpf_stats: run_cnt 1000006 run_time_ns 43408434 (43.4 ns/run)
+== tracepoint syscalls/sys_enter_write run 2
+write: 1000000 calls, 1227.9 ns/call (sink 0)
+hits: 1000003 (cpu0 1000003, cpu1 0)
+bpf_stats: run_cnt 1000003 run_time_ns 39589538 (39.6 ns/run)
+== tracepoint syscalls/sys_enter_write run 3
+write: 1000000 calls, 1291.6 ns/call (sink 0)
+hits: 1000007 (cpu0 1000007, cpu1 0)
+bpf_stats: run_cnt 1000007 run_time_ns 40654429 (40.7 ns/run)
+== raw_tp sys_enter run 1
+write: 1000000 calls, 1032.9 ns/call (sink 0)
+hits: 1002475 (cpu0 1000185, cpu1 2290)
+bpf_stats: run_cnt 1002476 run_time_ns 38023495 (37.9 ns/run)
+== raw_tp sys_enter run 2
+write: 1000000 calls, 1021.3 ns/call (sink 0)
+hits: 1000245 (cpu0 1000186, cpu1 59)
+bpf_stats: run_cnt 1000246 run_time_ns 41905177 (41.9 ns/run)
+== raw_tp sys_enter run 3
+write: 1000000 calls, 1047.7 ns/call (sink 0)
+hits: 1007108 (cpu0 1000399, cpu1 6709)
+bpf_stats: run_cnt 1007109 run_time_ns 42872513 (42.6 ns/run)
+== tp_btf sys_enter run 1
+write: 1000000 calls, 1037.7 ns/call (sink 0)
+hits: 1003674 (cpu0 1000185, cpu1 3489)
+bpf_stats: run_cnt 1003675 run_time_ns 42335309 (42.2 ns/run)
+== tp_btf sys_enter run 2
+write: 1000000 calls, 1019.2 ns/call (sink 0)
+hits: 1000226 (cpu0 1000080, cpu1 146)
+bpf_stats: run_cnt 1000227 run_time_ns 37118989 (37.1 ns/run)
+== tp_btf sys_enter run 3
+write: 1000000 calls, 1015.5 ns/call (sink 0)
+hits: 1000210 (cpu0 1000185, cpu1 25)
+bpf_stats: run_cnt 1000211 run_time_ns 37677967 (37.7 ns/run)
+== uprobe /home/user/code/ch07-hooks/../target/release/syscall-bench:bench_write run 1
+write: 1000000 calls, 2242.6 ns/call (sink 0)
+hits: 1000000 (cpu0 1000000, cpu1 0)
+bpf_stats: run_cnt 1000000 run_time_ns 44234501 (44.2 ns/run)
+== uprobe /home/user/code/ch07-hooks/../target/release/syscall-bench:bench_write run 2
+write: 1000000 calls, 2233.4 ns/call (sink 0)
+hits: 1000000 (cpu0 1000000, cpu1 0)
+bpf_stats: run_cnt 1000000 run_time_ns 38426531 (38.4 ns/run)
+== uprobe /home/user/code/ch07-hooks/../target/release/syscall-bench:bench_write run 3
+write: 1000000 calls, 2296.5 ns/call (sink 0)
+hits: 1000000 (cpu0 1000000, cpu1 0)
+bpf_stats: run_cnt 1000000 run_time_ns 40892742 (40.9 ns/run)
+== uretprobe /home/user/code/ch07-hooks/../target/release/syscall-bench:bench_write run 1
+write: 1000000 calls, 3396.7 ns/call (sink 0)
+hits: 1000000 (cpu0 1000000, cpu1 0)
+bpf_stats: run_cnt 1000000 run_time_ns 45131354 (45.1 ns/run)
+== uretprobe /home/user/code/ch07-hooks/../target/release/syscall-bench:bench_write run 2
+write: 1000000 calls, 3366.9 ns/call (sink 0)
+hits: 1000000 (cpu0 1000000, cpu1 0)
+bpf_stats: run_cnt 1000000 run_time_ns 44748610 (44.7 ns/run)
+== uretprobe /home/user/code/ch07-hooks/../target/release/syscall-bench:bench_write run 3
+write: 1000000 calls, 3440.9 ns/call (sink 0)
+hits: 1000000 (cpu0 1000000, cpu1 0)
+bpf_stats: run_cnt 1000000 run_time_ns 45890838 (45.9 ns/run)
+== perf_event 1000 run 1
+write: 1000000 calls, 1081.7 ns/call (sink 0)
+hits: 2094 (cpu0 1091, cpu1 1003)
+bpf_stats: run_cnt 2094 run_time_ns 483828 (231.1 ns/run)
+== perf_event 1000 run 2
+write: 1000000 calls, 979.2 ns/call (sink 0)
+hits: 1925 (cpu0 982, cpu1 943)
+bpf_stats: run_cnt 1925 run_time_ns 302926 (157.4 ns/run)
+== perf_event 1000 run 3
+write: 1000000 calls, 932.4 ns/call (sink 0)
+hits: 1649 (cpu0 935, cpu1 714)
+bpf_stats: run_cnt 1649 run_time_ns 195840 (118.8 ns/run)
+
+fentry  988.0 1038.8 1004.2 |  36.7 42.3 41.2
+fexit  1020.5 1000.0 989.7 |  38.3 36.6 36.9
+kprobe  1055.2 1058.4 1051.7 |  42.9 42.4 43.0
+kretprobe  1214.7 1208.6 1211.3 |  43.9 42.9 42.5
+none  946.1 917.4 910.9 |
+perf_event  1081.7 979.2 932.4 |  231.1 157.4 118.8
+raw_tp  1032.9 1021.3 1047.7 |  37.9 41.9 42.6
+tp_btf  1037.7 1019.2 1015.5 |  42.2 37.1 37.7
+tracepoint  1227.7 1227.9 1291.6 |  43.4 39.6 40.7
+uprobe  2242.6 2233.4 2296.5 |  44.2 38.4 40.9
+uretprobe  3396.7 3366.9 3440.9 |  45.1 44.7 45.9

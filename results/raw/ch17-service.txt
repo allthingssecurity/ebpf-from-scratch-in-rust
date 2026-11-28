@@ -1,0 +1,76 @@
+● shopwatch.service - shopwatch, the shop's eBPF agent
+     Loaded: loaded (/etc/systemd/system/shopwatch.service; enabled; preset: enabled)
+     Active: active (running) since Fri 2026-11-27 13:03:07 UTC; 2s ago
+    Process: 45256 ExecStartPre=/usr/bin/install -d -o shopwatch -m 700 /sys/fs/bpf/shopwatch (code=exited, status=0/SUCCESS)
+   Main PID: 45258 (shopwatch)
+      Tasks: 1 (limit: 3915)
+     Memory: 18.2M (peak: 30.5M)
+        CPU: 114ms
+     CGroup: /system.slice/shopwatch.service
+             └─45258 /usr/local/bin/shopwatch /etc/shopwatch.conf
+
+Nov 27 13:03:07 ebpf3.us-central1-a.c.my-project.internal systemd[1]: Starting shopwatch.service - shopwatch, the shop's eBPF agent...
+USER         PID   RSS CMD
+shopwat+   45258 21048 /usr/local/bin/shopwatch /etc/shopwatch.conf
+CapEff:	000000c000001004
+0x000000c000001004=cap_dac_read_search,cap_net_admin,cap_perfmon,cap_bpf
+total 0
+-rw------- 1 shopwatch shopwatch 0 Nov 27 13:03 BLOCKLIST
+-rw------- 1 shopwatch shopwatch 0 Nov 27 13:03 CLIENTS
+-rw------- 1 shopwatch shopwatch 0 Nov 27 13:03 COST
+-rw------- 1 shopwatch shopwatch 0 Nov 27 13:03 EXECS
+-rw------- 1 shopwatch shopwatch 0 Nov 27 13:03 FSYNC_HIST
+-rw------- 1 shopwatch shopwatch 0 Nov 27 13:03 HITS
+-rw------- 1 shopwatch shopwatch 0 Nov 27 13:03 HONEY
+shopwatch_requests_total{endpoint="other"} 0
+shopwatch_requests_total{endpoint="products"} 127
+shopwatch_requests_total{endpoint="search"} 127
+shopwatch_requests_total{endpoint="add_to_cart"} 127
+shopwatch_requests_total{endpoint="checkout"} 55
+shopwatch_requests_total{endpoint="none"} 0
+shopwatch_fsync_us_count{cgroup="shop"} 948
+shopwatch_fsync_us_count{cgroup="other"} 0
+shopwatch_execs_total{comm="cat"} 1
+shopwatch_client_requests_total{addr="127.0.0.1"} 436
+shopwatch_honeytoken_alerts_total 1
+Stopped shopwatch.service - shopwatch, the shop's eBPF agent.
+Starting shopwatch.service - shopwatch, the shop's eBPF agent...
+Started shopwatch.service - shopwatch, the shop's eBPF agent.
+shopwatch: 13 programs attached, metrics on 127.0.0.1:9187
+ALERT honeytoken /srv/shopwatch/.aws/credentials opened by pid 45333 (cat) uid 1001 cgroup 17237
+== programs held by shopwatch (pid 45258)
+1468: tracepoint switch
+1469: tracepoint bio
+1470: kprobe fsync_enter
+1471: kprobe fsync_exit
+1472: kprobe tcp_send
+1473: kprobe tcp_recv
+1474: kprobe handle_enter
+1475: kprobe handle_exit
+1476: kprobe handler_enter
+1477: cgroup_skb skb_in
+1478: cgroup_skb skb_out
+1479: lsm file_open
+== links
+701: uprobe_multi  prog 1474  
+702: uprobe_multi  prog 1475  
+703: uprobe_multi  prog 1476  
+706: tracing  prog 1479  
+perf_event links: 7
+== one program
+1468: tracepoint  name switch  tag 47d5201073ace00e  gpl
+	loaded_at 2026-11-27T13:03:07+0000  uid 997
+	xlated 560B  jited 308B  memlock 4096B  map_ids 697,699
+	btf_id 1055
+	pids shopwatch(45258)
+== the pinned COST table, one row, both CPUs
+key:
+04 00 00 00
+value (CPU 00):
+1f 00 00 00 00 00 00 00  e7 f1 8d 3d 00 00 00 00
+d6 84 12 03 00 00 00 00  00 40 17 00 00 00 00 00
+18 1f 00 00 00 00 00 00  dc 13 00 00 00 00 00 00
+value (CPU 01):
+18 00 00 00 00 00 00 00  cc e6 35 2f 00 00 00 00
+28 15 77 02 00 00 00 00  00 00 12 00 00 00 00 00
+0a 18 00 00 00 00 00 00  60 0f 00 00 00 00 00 00

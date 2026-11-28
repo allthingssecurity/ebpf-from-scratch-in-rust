@@ -1,0 +1,58 @@
+recording; dump when p99 of a second >= 250 ms
+t=  1s  158 requests  p99 in [32, 65) ms
+t=  2s  148 requests  p99 in [32, 65) ms
+t=  3s  141 requests  p99 in [32, 65) ms
+t=  4s  148 requests  p99 in [32, 65) ms
+t=  5s  144 requests  p99 in [32, 65) ms
+t=  6s  145 requests  p99 in [32, 65) ms
+t=  7s  137 requests  p99 in [32, 65) ms
+t=  8s  118 requests  p99 in [65, 131) ms
+t=  9s  140 requests  p99 in [32, 65) ms
+t= 10s  142 requests  p99 in [32, 65) ms
+t= 11s  141 requests  p99 in [32, 65) ms
+t= 12s  145 requests  p99 in [32, 65) ms
+t= 13s  146 requests  p99 in [32, 65) ms
+t= 14s  152 requests  p99 in [32, 65) ms
+t= 15s  145 requests  p99 in [32, 65) ms
+t= 16s   33 requests  p99 in [262, 524) ms
+dumped 1373 events from the last 10 s to /tmp/flightrec-dump.txt
+  seconds  reqs   max ms fsyncs   max ms  execs
+  -10..-9   137     64.5      0      0.0  sh env run-parts 00-header uname uname uname 10-help-text 50-landscape-sy find grep bc cut date landscape-sysin
+   -9..-8   118     77.2      0      0.0  who chmod 50-motd-news cat head tr cut 90-updates-avai cat find grep 91-contract-ua- 91-release-upgr cut id release-upgrade date stat expr cat 92-unattended-u update-motd-una 95-hwe-eol find 97-overlayroot egrep grep sort 98-fsck-at-rebo update-motd-fsc id stat awk date date cat 98-reboot-requi update-motd-reb
+   -8..-7   140     48.4      0      0.0  bash pgrep
+   -7..-6   142     55.6      0      0.0 
+   -6..-5   141     61.3      0      0.0 
+   -5..-4   145     62.0      0      0.0 
+   -4..-3   146     60.8      0      0.0 
+   -3..-2   153     59.1      0      0.0 
+   -2..-1   144     57.9      0      0.0 
+   -1..-0    33    403.8      0      0.0  backup-job.sh date date dd date dd date dd date dd date dd date dd date dd sshd date dd
+t= 17s   28 requests  p99 in [262, 524) ms
+t= 18s   29 requests  p99 in [262, 524) ms
+t= 19s   30 requests  p99 in [262, 524) ms
+t= 20s   30 requests  p99 in [262, 524) ms
+t= 21s   30 requests  p99 in [262, 524) ms
+t= 22s   19 requests  p99 in [262, 524) ms
+t= 23s   32 requests  p99 in [262, 524) ms
+t= 24s   21 requests  p99 in [524, 1048) ms
+t= 25s   21 requests  p99 in [262, 524) ms
+t= 26s   22 requests  p99 in [262, 524) ms
+t= 27s   20 requests  p99 in [262, 524) ms
+t= 28s   24 requests  p99 in [262, 524) ms
+t= 29s   21 requests  p99 in [262, 524) ms
+t= 30s   24 requests  p99 in [262, 524) ms
+t= 31s   26 requests  p99 in [262, 524) ms
+t= 32s   24 requests  p99 in [262, 524) ms
+t= 33s   24 requests  p99 in [262, 524) ms
+t= 34s   22 requests  p99 in [262, 524) ms
+t= 35s   53 requests  p99 in [131, 262) ms
+t= 36s  129 requests  p99 in [32, 65) ms
+t= 37s  150 requests  p99 in [32, 65) ms
+t= 38s  141 requests  p99 in [32, 65) ms
+t= 39s  145 requests  p99 in [32, 65) ms
+t= 40s  139 requests  p99 in [32, 65) ms
+t= 41s  129 requests  p99 in [32, 65) ms
+t= 42s  133 requests  p99 in [32, 65) ms
+t= 43s  147 requests  p99 in [32, 65) ms
+t= 44s  141 requests  p99 in [32, 65) ms
+t= 45s    8 requests  p99 in [32, 65) ms

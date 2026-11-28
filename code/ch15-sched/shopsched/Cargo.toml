@@ -1,0 +1,12 @@
+[package]
+name = "shopsched"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+libbpf-rs = "=0.27.2"
+libc = "=0.2.191"
+anyhow = "1"
+
+[build-dependencies]
+libbpf-cargo = "=0.27.2"

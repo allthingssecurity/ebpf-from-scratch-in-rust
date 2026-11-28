@@ -1,0 +1,8 @@
+# (a) Someone gets code running in the shop's backend.
+scope shop /sys/fs/cgroup/shop.slice block
+deny-exec shop /bin/sh
+deny-exec shop /bin/bash
+deny-exec shop /usr/bin/curl
+deny-exec shop /usr/bin/wget
+deny-open shop /etc/shadow
+deny-open shop /etc/shop/tls/

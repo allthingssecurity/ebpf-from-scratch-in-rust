@@ -1,0 +1,39 @@
+--- before
+state: disabled ops: - enable_seq: 20
+--- loaded
+state: enabled ops: shopsched enable_seq: 21
+policy                                       :                    0
+ext.enabled                                  :                    1
+738: struct_ops  name shop_select_cpu  tag 8f33fd7a18cf2e10  gpl
+	loaded_at 2026-11-27T13:06:57+0000  uid 0
+--
+740: struct_ops  name shop_enqueue  tag c10f06e7a88f6948  gpl
+	loaded_at 2026-11-27T13:06:57+0000  uid 0
+--
+741: struct_ops  name shop_running  tag 8779665691c1289b  gpl
+	loaded_at 2026-11-27T13:06:57+0000  uid 0
+--
+742: struct_ops  name shop_dispatch  tag 71a3c082620b9f47  gpl
+	loaded_at 2026-11-27T13:06:57+0000  uid 0
+--
+743: struct_ops  name shop_init  tag a32c06410a55391b  gpl
+	loaded_at 2026-11-27T13:06:57+0000  uid 0
+--
+744: struct_ops  name shop_exit  tag c73c0ff64846a033  gpl
+	loaded_at 2026-11-27T13:06:57+0000  uid 0
+361: struct_ops  name shop_ops  flags 0x2000
+	key 4B  value 512B  max_entries 1  memlock 6128B
+--- Ctrl-C
+attached: batch cgroup /sys/fs/cgroup/batch.slice (id 7192), stall false
+preempt true, shop slice 20 ms
+state enabled, ops shopsched
+enqueued: shop 509, batch 136; batch rescued 0, preempted 131
+after unload: state disabled
+--- after
+state: disabled ops: - enable_seq: 21
+policy                                       :                    0
+ext.enabled                                  :                    0
+[ 3931.501356] sched_ext: BPF scheduler "shopsched" enabled
+[ 3954.997056] sched_ext: BPF scheduler "shopsched" disabled (unregistered from user space)
+[ 3978.721018] sched_ext: BPF scheduler "shopsched" enabled
+[ 3982.535093] sched_ext: BPF scheduler "shopsched" disabled (unregistered from user space)

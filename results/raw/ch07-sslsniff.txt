@@ -1,0 +1,7 @@
+tracing SSL_read/SSL_write in /lib/x86_64-linux-gnu/libssl.so.3
+curl      24757 SSL_write    80 bytes  GET /products HTTP/1.1\r\nHost: 127.0.0.1\r\nUser-Agent: curl/8.5.0\r\nAccept:
+nginx     10197 SSL_read     80 bytes  GET /products HTTP/1.1\r\nHost: 127.0.0.1\r\nUser-Agent: curl/8.5.0\r\nAccept:
+nginx     10197 SSL_write  1156 bytes  HTTP/1.1 200 OK\r\nServer: nginx/1.24.0 (Ubuntu)\r\nDate: Fri, 27 Nov 2026 1
+curl      24757 SSL_read   1156 bytes  HTTP/1.1 200 OK\r\nServer: nginx/1.24.0 (Ubuntu)\r\nDate: Fri, 27 Nov 2026 1
+--- the same request as tcpdump sees it on port 443
+packets: 17, containing GET: 0

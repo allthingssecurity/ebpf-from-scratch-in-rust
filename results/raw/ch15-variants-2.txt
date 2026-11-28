@@ -1,0 +1,34 @@
+== round t2 mode scx-s3: batch got 2578 cs of CPU in 20 s, steal 1 cs
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           497     24.9     36.41    113.40    141.88      0
+checkout       169      8.4     38.84    121.77    136.83      0
+products       497     24.9     45.07    112.25    168.04      0
+search         497     24.9     53.42    131.29    164.34      0
+attached: batch cgroup /sys/fs/cgroup/batch.slice (id 7192), stall false
+preempt true, shop slice 3 ms
+state enabled, ops shopsched
+enqueued: shop 33299, batch 18784; batch rescued 0, preempted 15163
+after unload: state disabled
+== round t2 mode weight: batch got 2698 cs of CPU in 20 s, steal 0 cs
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           482     24.1     37.91     97.00    111.00      0
+checkout       166      8.3     73.60    147.56    157.97      0
+products       482     24.1     51.99    108.74    133.00      0
+search         482     24.1     44.00    114.10    131.85      0
+== round t2 mode quiet: batch got 0 cs of CPU in 20 s, steal 3 cs
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           781     39.0     18.08     53.32     64.91      0
+checkout       274     13.7     40.53     69.71     85.29      0
+products       781     39.0     44.81     72.92     88.12      0
+search         781     39.0     23.54     58.92     67.11      0
+== round t2 mode scx: batch got 2473 cs of CPU in 20 s, steal 1 cs
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           565     28.2     29.36     91.07    106.98      0
+checkout       200     10.0     43.05    110.52    134.38      0
+products       565     28.2     44.70    100.61    120.68      0
+search         565     28.2     42.51    106.06    120.55      0
+attached: batch cgroup /sys/fs/cgroup/batch.slice (id 7192), stall false
+preempt true, shop slice 20 ms
+state enabled, ops shopsched
+enqueued: shop 34958, batch 20920; batch rescued 0, preempted 17776
+after unload: state disabled

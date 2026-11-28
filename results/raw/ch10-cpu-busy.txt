@@ -1,0 +1,12 @@
+== 4 customers
+shop-backend: 73% of one CPU
+whole machine: 141% of one CPU (2 CPUs)
+stolen by the hypervisor: 0%
+== 8 customers
+shop-backend: 71% of one CPU
+whole machine: 84% of one CPU (2 CPUs)
+stolen by the hypervisor: 0%
+== 16 customers
+shop-backend: 71% of one CPU
+whole machine: 85% of one CPU (2 CPUs)
+stolen by the hypervisor: 0%

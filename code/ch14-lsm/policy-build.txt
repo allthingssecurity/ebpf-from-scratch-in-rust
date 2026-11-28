@@ -1,0 +1,6 @@
+# (b) A build in its own cgroup: no key files, and the network only
+# through a local registry mirror (a stand-in, on 127.0.0.1:3128).
+scope build /sys/fs/cgroup/ch14.slice/ch14-build.slice MODE
+deny-open build /srv/ch14/home/.ssh/
+deny-open build /srv/ch14/home/.aws/
+allow-connect build 127.0.0.1:3128

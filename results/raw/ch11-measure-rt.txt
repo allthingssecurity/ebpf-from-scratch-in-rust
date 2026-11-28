@@ -1,0 +1,12 @@
+none            sent  1981  rx   380  ip   351  dropped   375 kpps  busy cpu0 100% cpu1 100%
+iptables-input  sent  1958  rx   604  ip    21  dropped    73 kpps  busy cpu0   3% cpu1   3%
+iptables-raw    sent  2013  rx  1600  ip  1002  dropped  1054 kpps  busy cpu0  88% cpu1  88%
+xdp-skb         sent  2019  rx   988  ip     0  dropped   934 kpps  busy cpu0 100% cpu1 100%
+none            sent  2020  rx   541  ip   532  dropped   543 kpps  busy cpu0 100% cpu1 100%
+iptables-input  sent  2009  rx   606  ip   239  dropped   290 kpps  busy cpu0  52% cpu1  30%
+iptables-raw    sent  2019  rx   931  ip   836  dropped   881 kpps  busy cpu0 100% cpu1 100%
+xdp-skb         sent  2024  rx   667  ip     0  dropped   619 kpps  busy cpu0 100% cpu1 100%
+none            sent  1751  rx   520  ip   469  dropped   499 kpps  busy cpu0  99% cpu1  99%
+iptables-input  sent  1097  rx   471  ip   646  dropped   628 kpps  busy cpu0  79% cpu1  79%
+iptables-raw    sent  1133  rx   513  ip   509  dropped   513 kpps  busy cpu0  53% cpu1  53%
+xdp-skb         sent  1209  rx   377  ip     0  dropped   386 kpps  busy cpu0  71% cpu1  75%

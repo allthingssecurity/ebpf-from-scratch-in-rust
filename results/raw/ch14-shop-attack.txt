@@ -1,0 +1,54 @@
+$ sudo -u shop python3 /srv/ch14/attacker.py      # no warden, outside shop.slice
+run  /bin/sh: exit 0 shop
+run  /bin/bash: exit 0 shop
+run  /usr/bin/curl: exit 0 <html>
+<head><title>301 Moved 
+read /etc/shadow: Permission denied
+read /etc/shop/tls/shop.key: Permission denied
+$ ./shop-attack.sh                                 # policy-shop.txt
+--- attacker as shop, in shop.slice
+run  /bin/sh: Operation not permitted
+run  /bin/bash: Operation not permitted
+run  /usr/bin/curl: Operation not permitted
+read /etc/shadow: Permission denied
+read /etc/shop/tls/shop.key: Permission denied
+--- attacker as root, in shop.slice
+run  /bin/sh: Operation not permitted
+run  /bin/bash: Operation not permitted
+run  /usr/bin/curl: Operation not permitted
+read /etc/shadow: Operation not permitted
+read /etc/shop/tls/shop.key: Operation not permitted
+--- the shop itself: 200 from /cart
+--- warden's log:
+rule /bin/sh -> /usr/bin/dash
+rule /bin/bash -> /usr/bin/bash
+profile 1 shop: flags 0x1
+warden: watching for 12 s
+DENY exec       /usr/bin/dash
+     by python3(23742) <- python3(23741) <- systemd(1)
+DENY exec       /usr/bin/bash
+     by python3(23743) <- python3(23741) <- systemd(1)
+DENY exec       /usr/bin/curl
+     by python3(23744) <- python3(23741) <- systemd(1)
+DENY exec       /usr/bin/dash
+     by python3(23751) <- python3(23750) <- systemd(1)
+DENY exec       /usr/bin/bash
+     by python3(23752) <- python3(23750) <- systemd(1)
+DENY exec       /usr/bin/curl
+     by python3(23753) <- python3(23750) <- systemd(1)
+DENY open       /etc/shadow
+     by python3(23750) <- systemd(1)
+DENY open       /etc/shop/tls/shop.key
+     by python3(23750) <- systemd(1)
+$ ./shop-attack.sh policy-shop-strict.txt
+--- attacker as shop, in shop.slice
+--- attacker as root, in shop.slice
+--- the shop itself: 200 from /cart
+--- warden's log:
+rule /lib64/ld-linux-x86-64.so.2 -> /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+profile 1 shop: flags 0x11
+warden: watching for 12 s
+DENY exec       /usr/bin/python3.12
+     by (python3)(23773) <- systemd(1)
+DENY exec       /usr/bin/python3.12
+     by (python3)(23779) <- systemd(1)

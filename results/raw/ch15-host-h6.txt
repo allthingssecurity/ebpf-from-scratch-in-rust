@@ -1,0 +1,49 @@
+== round h6 probe: matrixprod 1610.32 int64 2033.23
+== round h6 mode quiet: batch got 0 cs of CPU in 20 s, idle 2217 cs, steal 1 cs
+slices ms before: shop=1794876 payment=14254 system=166260 user=1103156 
+slices ms after:  shop=1806647 payment=14397 system=166912 user=1103710 
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           894     44.7     13.99     43.81     54.01      0
+checkout       314     15.7     39.20     65.23     68.15      0
+products       894     44.7     42.74     73.51     80.15      0
+search         894     44.7     19.11     48.36     53.85      0
+== round h6 mode batch: batch got 3031 cs of CPU in 20 s, idle 1 cs, steal 1 cs
+slices ms before: shop=1806647 payment=14397 system=166925 user=1103786 
+slices ms after:  shop=1815160 payment=14459 system=167286 user=1104893 
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           420     21.0     42.07    119.82    148.01      0
+checkout       140      7.0     78.87    164.73    186.89      0
+products       420     21.0     52.18    129.80    140.04      0
+search         420     21.0     57.06    145.08    162.04      0
+== round h6 mode cgidle: batch got 2730 cs of CPU in 20 s, idle 39 cs, steal 1 cs
+slices ms before: shop=1815160 payment=14459 system=167326 user=1104990 
+slices ms after:  shop=1827280 payment=14516 system=167737 user=1105252 
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           385     19.2     30.11    180.84    215.96      0
+checkout       133      6.7     71.07    236.24    244.02      0
+products       385     19.2     53.98    220.14    245.27      0
+search         385     19.2     38.92    198.34    204.07      0
+== round h6 mode scx: batch got 2609 cs of CPU in 20 s, idle 0 cs, steal 1 cs
+slices ms before: shop=1827280 payment=14516 system=167762 user=1105539 
+slices ms after:  shop=1840471 payment=14579 system=168108 user=1105840 
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           439     21.9     25.36    182.41    197.12      0
+checkout       148      7.4     39.01    193.19    195.65      0
+products       439     21.9     46.85    208.72    225.09      0
+search         439     21.9     35.58    194.15    204.18      0
+attached: batch cgroup /sys/fs/cgroup/batch.slice (id 7192), stall false
+preempt true, shop slice 20 ms
+state enabled, ops shopsched
+enqueued: shop 26457, batch 14697; batch rescued 36, preempted 13154
+DEBUG dispatch shop 26456 batch 14660 none 715; batch other 0 (); batch runs 14743 >3ms 687 max 683241 us; shop >20ms 130 max 7496286621 us
+DEBUG move failed with tasks queued: batch 0 shop 0
+DEBUG at rescue, running: stress-ng-cpu 2
+DEBUG at rescue, running: shop-backend 32
+DEBUG at rescue, running: shop-backend 1
+DEBUG at rescue, running: stress-ng-cpu 31
+DEBUG at rescue, running: sudo 1
+DEBUG at rescue, running: stress-ng-cpu 3
+DEBUG at rescue, running: shop-backend 2
+DEBUG shop wait log2(us) [0, 2649, 5853, 8898, 2300, 2920, 1879, 1130, 243, 128, 290, 86, 21, 42, 10, 0, 5, 2, 0, 0, 0, 0, 0, 0]
+DEBUG batch wait log2(us) [0, 2, 1449, 1324, 2297, 2972, 1218, 480, 987, 833, 853, 2227, 4, 5, 9, 0, 36, 0, 0, 0, 0, 0, 0, 0]
+after unload: state disabled

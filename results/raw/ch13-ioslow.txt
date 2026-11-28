@@ -1,0 +1,22 @@
+$ ./ioslow.sh 20 20        # three runs: backend capped at 20 write IOPS on /dev/sda
+io.max: 8:0 rbps=max wbps=max riops=max wiops=20
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart            62      3.1    361.51    777.38    777.38      0
+checkout        21      1.1    999.95   1599.98   1599.98      0
+products        62      3.1    263.53   1041.02   1041.02      0
+search          62      3.1    349.08    959.72    959.72      0
+io.max after: 
+io.max: 8:0 rbps=max wbps=max riops=max wiops=20
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart            50      2.5    376.31    887.11    887.11      0
+checkout        17      0.8   1304.11   2103.93   2103.93      0
+products        50      2.5    427.40   1200.43   1200.43      0
+search          50      2.5    284.89   1449.09   1449.09      0
+io.max after: 
+io.max: 8:0 rbps=max wbps=max riops=max wiops=20
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart            44      2.2    569.13   1481.98   1481.98      0
+checkout        14      0.7   1504.08   1800.62   1800.62      0
+products        44      2.2    319.05   1249.77   1249.77      0
+search          44      2.2    303.66   1208.67   1208.67      0
+io.max after: 

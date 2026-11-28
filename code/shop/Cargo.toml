@@ -1,0 +1,14 @@
+[package]
+name = "shop"
+version = "0.1.0"
+edition = "2021"
+description = "The small online shop the book's eBPF tools watch, break and protect"
+
+[dependencies]
+tiny_http = "=0.12.0"
+# No "bundled" feature: link the system's libsqlite3.so, so chapter 9 can put
+# uprobes on sqlite3_prepare_v2 and sqlite3_step.
+rusqlite = "=0.41.1"
+
+[profile.release]
+debug = 1          # line tables, so profiles and stack traces have names

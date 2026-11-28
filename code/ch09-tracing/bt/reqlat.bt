@@ -1,0 +1,19 @@
+// Per-endpoint latency of the shop in ms, the bpftrace way.
+// The *s match the crate hash in the mangled names (v0 mangling).
+uprobe:/usr/local/bin/shop-backend:_RNvCs*_12shop_backend6handle
+{ @start[tid] = nsecs; }
+uprobe:/usr/local/bin/shop-backend:_RNvCs*_12shop_backend8products
+{ @ep[tid] = "products"; }
+uprobe:/usr/local/bin/shop-backend:_RNvCs*_12shop_backend6search
+{ @ep[tid] = "search"; }
+uprobe:/usr/local/bin/shop-backend:_RNvCs*_12shop_backend11add_to_cart
+{ @ep[tid] = "cart"; }
+uprobe:/usr/local/bin/shop-backend:_RNvCs*_12shop_backend8checkout
+{ @ep[tid] = "checkout"; }
+uretprobe:/usr/local/bin/shop-backend:_RNvCs*_12shop_backend6handle
+/@start[tid]/
+{
+  @ms[@ep[tid]] = hist((nsecs - @start[tid]) / 1000000);
+  delete(@start[tid]); delete(@ep[tid]);
+}
+END { clear(@start); clear(@ep); }

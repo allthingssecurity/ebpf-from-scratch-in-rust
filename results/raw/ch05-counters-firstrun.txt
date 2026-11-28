@@ -1,0 +1,18 @@
+# first version of ctrbench, one mode at a time, 5000000 calls per CPU, e2-medium (2 vCPUs), 2026-11-27
+2
+model name	: Intel(R) Xeon(R) CPU @ 2.20GHz
+-- run 1
+none    expected         0 counted         0 lost       0 wall   5974 ms   1195 ns/call
+plain   expected  10000000 counted   9842498 lost  157502 wall   6972 ms   1395 ns/call prog  63.2 ns/run
+atomic  expected  10000000 counted  10000000 lost       0 wall   9775 ms   1955 ns/call prog  82.4 ns/run
+percpu  expected  10000000 counted  10000000 lost       0 wall  15450 ms   3090 ns/call prog 121.4 ns/run
+-- run 2
+none    expected         0 counted         0 lost       0 wall  11976 ms   2395 ns/call
+plain   expected  10000000 counted   9832325 lost  167675 wall  14184 ms   2837 ns/call prog 101.1 ns/run
+atomic  expected  10000000 counted  10000000 lost       0 wall  14273 ms   2855 ns/call prog 119.7 ns/run
+percpu  expected  10000000 counted  10000000 lost       0 wall  14477 ms   2896 ns/call prog 101.1 ns/run
+-- run 3
+none    expected         0 counted         0 lost       0 wall  12021 ms   2404 ns/call
+plain   expected  10000000 counted   9840940 lost  159060 wall  14040 ms   2808 ns/call prog 150.7 ns/run
+atomic  expected  10000000 counted  10000000 lost       0 wall  14831 ms   2966 ns/call prog 118.2 ns/run
+percpu  expected  10000000 counted  10000000 lost       0 wall  14135 ms   2827 ns/call prog 178.8 ns/run

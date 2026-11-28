@@ -1,0 +1,41 @@
+--- hello (tracepoint) with: nothing
+Error: map error: failed to create map `EXECS`
+
+Caused by:
+    0: failed to create map `EXECS`
+    1: Operation not permitted (os error 1)
+--- hello (tracepoint) with: ,+bpf
+Error: the BPF_PROG_LOAD syscall returned Operation not permitted (os error 1). Verifier output: 
+
+Caused by:
+    Operation not permitted (os error 1)
+--- hello (tracepoint) with: ,+bpf,+perfmon
+Error: tracefs not found
+--- hello (tracepoint) with: ,+bpf,+perfmon,+dac_read_search
+counting program starts for 1 seconds...
+uname            3
+env              1
+00-header        1
+run-parts        1
+landscape-sysin  1
+sh               1
+grep             1
+cut              1
+date             1
+10-help-text     1
+50-landscape-sy  1
+bc               1
+find             1
+who              1
+--- sockfilter (socket filter) with: ,+net_raw
+error: BPF_PROG_LOAD: Operation not permitted (os error 1)
+
+--- sockfilter (socket filter) with: ,+bpf
+loaded 32 instructions, fd 3; verifier: processed 41 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+error: Operation not permitted (os error 1)
+--- sockfilter (socket filter) with: ,+bpf,+net_raw
+loaded 32 instructions, fd 3; verifier: processed 41 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+counting TCP port 443 on lo for 1 s
+socket             packets  dropped
+with filter              0        0
+without filter           0        0

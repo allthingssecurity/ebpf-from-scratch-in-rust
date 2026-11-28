@@ -1,0 +1,14 @@
+$ ./gap.sh     # quiet shop, median of 21 curl requests each
+http://127.0.0.1:8080/products              0.53 ms
+http://127.0.0.1/products                  41.22 ms
+http://127.0.0.1:8080/search?q=red+mug      8.72 ms
+http://127.0.0.1/search?q=red+mug           8.90 ms
+HTTP/1.1 200 OK
+Server: tiny-http (Rust)
+Date: Fri, 27 Nov 2026 09:55:50 GMT
+Content-Type: application/json
+Content-Length: 992
+
+992
+# /search body: 425 bytes (curl ... | wc -c)
+# tiny_http-0.12.0/src/client.rs:63: BufWriter::with_capacity(1024, write_socket)

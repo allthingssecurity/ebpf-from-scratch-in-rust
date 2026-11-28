@@ -1,0 +1,38 @@
+=== run 2
+failing 20 in 1000 fsync/fdatasync calls with errno 5 in /sys/fs/cgroup/shop.slice (cgroup id 6093) for 22 s
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart         41829   2091.4      0.46      1.34     50.96  41748
+checkout     13979    699.0      0.47      1.40     76.16  13952
+products     41829   2091.4      0.47      1.38     67.46  41741
+search       41829   2091.4      0.47      1.35     66.72  41745
+fsync      calls      0  failed      0
+fdatasync  calls    570  failed     12
+charges approved by the payment API:  32
+order rows written:                   29
+  of them marked paid:                29
+charged, no paid order:               3
+charges approved:              32
+  of them with an order id:    0
+backend restarts: 5, panics logged: 32
+backend: failed, health: none
+=== run 3
+failing 20 in 1000 fsync/fdatasync calls with errno 5 in /sys/fs/cgroup/shop.slice (cgroup id 6093) for 22 s
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart         42891   2144.6      0.48      1.24     52.06  42842
+checkout     14334    716.7      0.48      1.27     59.75  14315
+products     42891   2144.6      0.49      1.23     79.33  42838
+search       42891   2144.6      0.48      1.24     62.45  42836
+fsync      calls      0  failed      0
+fdatasync  calls    360  failed      7
+charges approved by the payment API:  19
+order rows written:                   19
+  of them marked paid:                19
+charged, no paid order:               0
+charges approved:              19
+  of them with an order id:    0
+backend restarts: 5, panics logged: 24
+backend: failed, health: none
+--- journal of the first run, counted:
+      7 shop-backend.service: Failed with result 'exit-code'.
+      6 Started shop-backend.service - Shop backend (the book's running example).
+      5 add to cart: disk I/O error

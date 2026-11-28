@@ -1,0 +1,33 @@
+# ./buildcost.sh on ebpf3 (e2-medium, 2 vCPUs). Cold builds: fresh target dirs / GOCACHE; crates and Go modules already downloaded.
+run 1: c 1.43s, aya kernel 65.27s + loader 92.61s, libbpf-rs 114.00s, go 58.57s
+run 2: c 2.92s, aya kernel 95.79s + loader 93.06s, libbpf-rs 121.31s, go 60.37s
+run 3: c 2.51s, aya kernel 95.42s + loader 95.20s, libbpf-rs 111.83s, go 58.20s
+--- sizes (bytes) and shared libraries
+../target/release/execsnoop 1845520
+    libgcc_s.so.1
+    libc.so.6
+c/execsnoop-c 25136
+    libbpf.so.1
+    libc.so.6
+    libelf.so.1
+    libz.so.1
+    libzstd.so.1
+../target/release/execsnoop-rs 845448
+    libelf.so.1
+    libz.so.1
+    libgcc_s.so.1
+    libc.so.6
+    libzstd.so.1
+go/execsnoop-go 5681698
+    not
+python/execsnoop.py 1152
+    not
+--- BCC: packages and the libraries libbcc pulls in
+libbpfcc 0.29.1+ds-1ubuntu7 2520 KiB
+python3-bpfcc 0.29.1+ds-1ubuntu7 220 KiB
+    /lib/x86_64-linux-gnu/libc.so.6 2129424
+    /lib/x86_64-linux-gnu/libicuuc.so.74 2140336
+    /lib/x86_64-linux-gnu/libstdc++.so.6 2592224
+    /lib/x86_64-linux-gnu/libicudata.so.74 30795392
+    /lib/x86_64-linux-gnu/libclang-cpp.so.18.1 64796088
+    /lib/x86_64-linux-gnu/libLLVM.so.18.1 123215144

@@ -1,0 +1,26 @@
+
+
+@do_fsync: 20
+@ext4_sync_file: 20
+@fwawr: 20
+@kprobe_sys: 20
+@raw_fdatasync: 20
+@vfs_fsync: 0
+@vfs_fsync_range: 0
+^ 20 fdatasync calls on CPU 0
+
+
+@do_fsync: 20
+@ext4_sync_file: 20
+@fwawr: 20
+@kprobe_sys: 20
+@raw_fdatasync: 20
+@vfs_fsync: 0
+@vfs_fsync_range: 0
+^ 20 fdatasync calls on CPU 1
+$ sudo grep -w -E 'do_fsync|vfs_fsync|vfs_fsync_range|ext4_sync_file' /proc/kallsyms
+t ext4_sync_file.cold
+T vfs_fsync_range
+T vfs_fsync
+t do_fsync
+T ext4_sync_file

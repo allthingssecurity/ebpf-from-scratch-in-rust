@@ -1,0 +1,23 @@
+12:47:43.980011 IP 127.0.0.1.49366 > 127.0.0.1.80: Flags [P.], seq 3165683590:3165683593, ack 436067917, win 128, options [nop,nop,TS val 3245912945 ecr 2615827830], length 3: HTTP: GET [|http]
+E..7C.@.@..............P.......M.....+.....
+.x.q..]vGET
+12:47:43.980028 IP 127.0.0.1.49366 > 127.0.0.1.80: Flags [P.], seq 3:4, ack 1, win 128, options [nop,nop,TS val 3245912945 ecr 2615827830], length 1: HTTP
+E..5C.@.@..............P.......M.....).....
+.x.q..]v 
+12:47:43.980039 IP 127.0.0.1.49366 > 127.0.0.1.80: Flags [P.], seq 4:13, ack 1, win 128, options [nop,nop,TS val 3245912945 ecr 2615827830], length 9: HTTP
+E..=C.@.@..............P.......M.....1.....
+.x.q..]v/products
+12:47:43.980060 IP 127.0.0.1.49366 > 127.0.0.1.80: Flags [P.], seq 13:76, ack 1, win 128, options [nop,nop,TS val 3245912945 ecr 2615827830], length 63: HTTP
+E..sC.@.@..............P.......M.....g.....
+.x.q..]v HTTP/1.1
+Host: shop
+Content-Length: 0
+Connection: close
+
+
+12:47:43.980718 IP 127.0.0.1.49376 > 127.0.0.1.80: Flags [P.], seq 1298751167:1298751170, ack 1403072431, win 128, options [nop,nop,TS val 1550572375 ecr 3449796244], length 3: HTTP: GET [|http]
+E..7a.@.@..............PMi^.S./......+.....
+\k.W....GET
+12:47:43.980730 IP 127.0.0.1.49376 > 127.0.0.1.80: Flags [P.], seq 3:4, ack 1, win 128, options [nop,nop,TS val 1550572375 ecr 3449796244], length 1: HTTP
+E..5a.@.@..............PMi^.S./......).....
+\k.W.... 

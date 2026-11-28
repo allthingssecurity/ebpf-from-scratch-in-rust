@@ -1,0 +1,81 @@
+== sysctl
+kernel.unprivileged_bpf_disabled = 2
+kernel.bpf_stats_enabled = 0
+== lockdown
+[none] integrity confidentiality
+== active LSMs
+lockdown,capability,landlock,yama,apparmor,bpf,ima,evm
+== kernel config
+CONFIG_BPF_JIT_ALWAYS_ON=y
+CONFIG_BPF_UNPRIV_DEFAULT_OFF=y
+CONFIG_BPF_LSM=y
+CONFIG_SECURITY_LOCKDOWN_LSM=y
+CONFIG_SECURITY_LOCKDOWN_LSM_EARLY=y
+CONFIG_LOCK_DOWN_IN_SECURE_BOOT=y
+CONFIG_LOCK_DOWN_KERNEL_FORCE_NONE=y
+# CONFIG_LOCK_DOWN_KERNEL_FORCE_INTEGRITY is not set
+# CONFIG_LOCK_DOWN_KERNEL_FORCE_CONFIDENTIALITY is not set
+== secure boot
+SecureBoot disabled
+== a normal user asks for the program list
+Error: can't get next program: Operation not permitted
+== programs (root)
+438: cgroup_device  name sd_devices  tag 9f0126175d483e7a  gpl
+	loaded_at 2026-11-27T12:46:26+0000  uid 0
+	xlated 504B  jited 314B  memlock 4096B
+	pids systemd(1)
+439: cgroup_device  name sd_devices  tag 925aa739a35aee81  gpl
+	loaded_at 2026-11-27T12:46:26+0000  uid 0
+	xlated 560B  jited 356B  memlock 4096B
+	pids systemd(1)
+440: cgroup_device  name sd_devices  tag b04cb30861e0d078  gpl
+	loaded_at 2026-11-27T12:46:26+0000  uid 0
+	xlated 744B  jited 452B  memlock 4096B
+	pids systemd(1)
+441: cgroup_skb  name sd_fw_egress  tag 772db7720b2728e9  gpl
+	loaded_at 2026-11-27T12:46:26+0000  uid 0
+	xlated 64B  jited 59B  memlock 4096B
+	pids systemd(1)
+442: cgroup_skb  name sd_fw_ingress  tag 772db7720b2728e9  gpl
+	loaded_at 2026-11-27T12:46:26+0000  uid 0
+	xlated 64B  jited 59B  memlock 4096B
+	pids systemd(1)
+443: cgroup_device  name sd_devices  tag 470479e7b2a42bb5  gpl
+	loaded_at 2026-11-27T12:46:26+0000  uid 0
+	xlated 184B  jited 106B  memlock 4096B
+	pids systemd(1)
+444: cgroup_device  name sd_devices  tag 9f0126175d483e7a  gpl
+	loaded_at 2026-11-27T12:46:26+0000  uid 0
+	xlated 504B  jited 314B  memlock 4096B
+	pids systemd(1)
+445: cgroup_skb  name sd_fw_egress  tag 772db7720b2728e9  gpl
+	loaded_at 2026-11-27T12:46:26+0000  uid 0
+	xlated 64B  jited 59B  memlock 4096B
+	pids systemd(1)
+446: cgroup_skb  name sd_fw_ingress  tag 772db7720b2728e9  gpl
+	loaded_at 2026-11-27T12:46:26+0000  uid 0
+	xlated 64B  jited 59B  memlock 4096B
+	pids systemd(1)
+447: cgroup_skb  name sd_fw_egress  tag 772db7720b2728e9  gpl
+	loaded_at 2026-11-27T12:46:26+0000  uid 0
+	xlated 64B  jited 59B  memlock 4096B
+	pids systemd(1)
+448: cgroup_skb  name sd_fw_ingress  tag 772db7720b2728e9  gpl
+	loaded_at 2026-11-27T12:46:26+0000  uid 0
+	xlated 64B  jited 59B  memlock 4096B
+	pids systemd(1)
+449: cgroup_device  name sd_devices  tag 99aee04c1c96cc7e  gpl
+	loaded_at 2026-11-27T12:46:26+0000  uid 0
+	xlated 464B  jited 293B  memlock 4096B
+	pids systemd(1)
+== maps (root)
+312: array  name libbpf_global  flags 0x0
+	key 4B  value 32B  max_entries 1  memlock 344B
+313: array  name pid_iter.rodata  flags 0x480
+	key 4B  value 4B  max_entries 1  memlock 8192B
+	btf_id 590  frozen
+	pids bpftool(42767)
+314: array  name libbpf_det_bind  flags 0x0
+	key 4B  value 32B  max_entries 1  memlock 344B
+	btf_id 590
+== links (root)

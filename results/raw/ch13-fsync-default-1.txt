@@ -1,0 +1,17 @@
+$ ./fsync-test.sh 20 20      # 2% of syncs fail, cgroup = shop.slice, default checkout
+failing 20 in 1000 fsync/fdatasync calls with errno 5 in /sys/fs/cgroup/shop.slice (cgroup id 6093) for 22 s
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart         41482   2074.1      0.51      1.22     50.98  41419
+checkout     13862    693.1      0.51      1.22     79.85  13841
+products     41482   2074.1      0.51      1.21     83.92  41414
+search       41482   2074.1      0.50      1.21     68.34  41417
+fsync      calls      0  failed      0
+fdatasync  calls    449  failed     11
+charges approved by the payment API:  26
+order rows written:                   22
+  of them marked paid:                22
+charged, no paid order:               4
+charges approved:              26
+  of them with an order id:    0
+backend restarts: 5, panics logged: 31
+backend: failed, health: none

@@ -1,0 +1,8 @@
+// Which SQLite entry points does the shop call, and how often?
+uprobe:/usr/lib/x86_64-linux-gnu/libsqlite3.so.0:sqlite3_prepare_v2,
+uprobe:/usr/lib/x86_64-linux-gnu/libsqlite3.so.0:sqlite3_prepare_v3,
+uprobe:/usr/lib/x86_64-linux-gnu/libsqlite3.so.0:sqlite3_step,
+uprobe:/usr/lib/x86_64-linux-gnu/libsqlite3.so.0:sqlite3_reset,
+uprobe:/usr/lib/x86_64-linux-gnu/libsqlite3.so.0:sqlite3_finalize
+/comm == "shop-backend"/
+{ @[probe] = count(); }

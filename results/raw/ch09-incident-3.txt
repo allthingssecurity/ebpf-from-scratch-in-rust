@@ -1,0 +1,12 @@
+== shop-load, 4 customers, 20 s, quiet machine
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           843     42.1     14.96     44.91     82.99      0
+checkout       296     14.8     40.85     70.71    109.53      0
+products       843     42.1     44.31     74.16     89.19      0
+search         843     42.1     19.77     51.38     89.04      0
+== shop-load, 4 customers, 20 s, backup job writing 16 MB files
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           171      8.6    131.24    307.21    368.68      0
+checkout        63      3.1    312.85    645.02    645.02      0
+products       171      8.6     69.78    317.87    331.50      0
+search         171      8.6    120.81    333.56    349.10      0

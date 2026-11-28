@@ -1,0 +1,4 @@
+$ ./list-probes.sh    # shop before the change (handlers inlined)
+_RNvCsflFvVT72Y2Q_12shop_backend4main
+_RNvCsflFvVT72Y2Q_12shop_backend5score
+_RNvCsflFvVT72Y2Q_12shop_backend6handle

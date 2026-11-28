@@ -1,0 +1,9 @@
+[package]
+name = "bpfaudit"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+aya = "=0.16.0"
+anyhow = "1"
+bpfaudit-common = { path = "../bpfaudit-common" }

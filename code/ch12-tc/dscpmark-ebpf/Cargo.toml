@@ -1,0 +1,19 @@
+[package]
+name = "dscpmark-ebpf"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+aya-ebpf = "=0.3.0"
+
+
+[[bin]]
+name = "dscpmark"
+path = "src/main.rs"
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
+debug = 2

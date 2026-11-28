@@ -1,0 +1,2 @@
+# (d) A honeytoken: nobody has a reason to open this file.
+honeytoken /srv/ch14/home/.aws/credentials

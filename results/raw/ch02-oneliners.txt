@@ -1,0 +1,76 @@
+$ sudo bpftrace -e 'tracepoint:raw_syscalls:sys_enter { @[comm] = count(); }'
+
+
+@[cron]: 7
+@[gmain]: 8
+@[in:imuxsock]: 14
+@[rs:main Q:Reg]: 15
+@[polkitd]: 30
+@[head]: 36
+@[tr]: 37
+@[gdbus]: 40
+@[expr]: 44
+@[92-unattended-u]: 53
+@[google_osconfig]: 53
+@[98-fsck-at-rebo]: 54
+@[98-reboot-requi]: 54
+@[update-motd-una]: 55
+@[91-contract-ua-]: 55
+@[update-motd-reb]: 55
+@[egrep]: 56
+@[10-help-text]: 57
+@[google_guest_ag]: 61
+@[sh]: 63
+@[multipathd]: 71
+@[95-hwe-eol]: 76
+@[sort]: 80
+@[cut]: 81
+@[50-landscape-sy]: 90
+@[97-overlayroot]: 95
+@[90-updates-avai]: 101
+@[uname]: 110
+@[env]: 112
+@[grep]: 116
+@[00-header]: 119
+@[91-release-upgr]: 120
+@[run-parts]: 124
+@[id]: 128
+@[50-motd-news]: 128
+@[stat]: 128
+@[awk]: 132
+@[dbus-daemon]: 132
+@[date]: 133
+@[release-upgrade]: 134
+@[update-motd-fsc]: 161
+@[systemd-journal]: 172
+@[bpftrace]: 215
+@[cat]: 224
+@[find]: 238
+@[systemd-logind]: 445
+@[systemd]: 633
+@[sshd]: 3770
+@[shop-payment]: 4744
+@[nginx]: 20307
+@[shop-load]: 20458
+@[shop-backend]: 45653
+
+$ sudo bpftrace -e 'kprobe:tcp_connect { @[comm] = count(); }'
+
+
+@[nginx]: 3
+@[shop-backend]: 145
+@[shop-load]: 1418
+
+$ sudo bpftrace -e 'kprobe:vfs_fsync_range { @[comm] = count(); }'
+
+
+
+
+$ sudo bpftrace -e 'kprobe:vfs_fsync_range { @s[tid] = nsecs; }
+     kretprobe:vfs_fsync_range /@s[tid]/ {
+       @us = hist((nsecs - @s[tid]) / 1000); delete(@s[tid]); }'
+
+
+
+
+

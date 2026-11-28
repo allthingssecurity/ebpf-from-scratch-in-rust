@@ -1,0 +1,56 @@
+Error: the BPF_PROG_LOAD syscall returned Argument list too long (os error 7). Verifier output: 0: R1=ctx() R10=fp0
+; btf_arg(self, n) @ lsm.rs:49
+0: (79) r2 = *(u64 *)(r1 +32)         ; R1=ctx() R2=scalar(smin=smin32=-4095,smax=smax32=0)
+1: (7b) *(u64 *)(r10 -112) = r2       ; R2=scalar(id=1,smin=smin32=-4095,smax=smax32=0) R10=fp0 fp-112=scalar(id=1,smin=smin32=-4095,smax=smax32=0)
+2: (79) r9 = *(u64 *)(r1 +8)
+func 'bpf_lsm_bpf_prog_load' arg1 has btf_id 100027 type UNION 'bpf_attr'
+3: R1=ctx() R9=trusted_ptr_bpf_attr()
+; unsafe { intrinsics::offset(self, count) } @ const_ptr.rs:879
+3: (bf) r3 = r9                       ; R3=trusted_ptr_bpf_attr() R9=trusted_ptr_bpf_attr()
+4: (07) r3 += 8                       ; R3=trusted_ptr_bpf_attr(off=8)
+5: (bf) r1 = r10                      ; R1=fp0 R10=fp0
+6: (07) r1 += -88                     ; R1=fp-88
+; fun(dst, size, unsafe_ptr) @ helpers.rs:1178
+7: (b7) r2 = 8                        ; R2=8
+8: (85) call bpf_probe_read_kernel#113        ; R0=scalar() fp-88=mmmmmmmm
+; if ret == 0 { @ helpers.rs:216
+9: (79) r6 = *(u64 *)(r10 -88)        ; R6=scalar() R10=fp0 fp-88=mmmmmmmm
+10: (15) if r0 == 0x0 goto pc+1       ; R0=scalar(umin=1)
+11: (b7) r6 = 0                       ; R6=0
+; unsafe { intrinsics::offset(self, count) } @ const_ptr.rs:879
+12: (bf) r3 = r9                      ; R3=trusted_ptr_bpf_attr() R9=trusted_ptr_bpf_attr()
+13: (07) r3 += 4                      ; R3=trusted_ptr_bpf_attr(off=4)
+14: (bf) r1 = r10                     ; R1=fp0 R10=fp0
+15: (07) r1 += -88                    ; R1=fp-88
+; fun(dst, size, unsafe_ptr) @ helpers.rs:1178
+...
+174: (bf) r1 = r10                    ; R1=fp0 R10=fp0
+175: (07) r1 += -88                   ; R1=fp-88
+; fun(dst, size, unsafe_ptr) @ helpers.rs:1166
+176: (b7) r2 = 8                      ; R2=8
+177: (85) call bpf_probe_read_user#112        ; R0=scalar() fp-88=mmmmmmmm
+; if ret == 0 { @ helpers.rs:155
+178: (55) if r0 != 0x0 goto pc-67     ; R0=0
+; Ok(unsafe { v.assume_init() }) @ helpers.rs:156
+179: (71) r1 = *(u8 *)(r10 -88)       ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R10=fp0 fp-88=mmmmmmmm
+; if b[0] == CALL && b[1] >> 4 == 0 && imm == PROBE_WRITE_USER { @ main.rs:45
+180: (15) if r1 == 0x85 goto pc-86    ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+181: (05) goto pc-73
+; fn lt(&self, other: &Self) -> bool { *self <  *other } @ cmp.rs:2202
+109: (07) r8 += 8                     ; R8=21840
+110: (b7) r7 = 0                      ; R7=0
+; if self.start < self.end { @ range.rs:1100
+111: (55) if r8 != 0x8000 goto pc+58          ; R8=21840
+; } @ result.rs:1592
+170: (b7) r7 = 0                      ; R7=0
+; if i >= cnt { @ main.rs:36
+171: (1d) if r9 == r8 goto pc-60
+The sequence of 8193 jumps is too complex.
+verification time 165997 usec
+stack depth 176+0 max 0
+insns processed 42121
+processed 42121 insns (limit 1000000) max_states_per_insn 4 total_states 837 peak_states 837 mark_read 0
+
+
+Caused by:
+    Argument list too long (os error 7)

@@ -1,0 +1,10 @@
+[package]
+name = "toyverify"
+version = "0.1.0"
+edition = "2021"
+description = "Chapter 4: a toy verifier for chapter 3's machine"
+
+[dependencies]
+libc = "=0.2.191"
+# Chapter 3's crate: the instruction encoding, the filter, bpf(2) by hand.
+sockfilter = { path = "../../ch03-machine/sockfilter" }

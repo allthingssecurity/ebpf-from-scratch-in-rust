@@ -1,0 +1,9 @@
+// Block I/O latency as a histogram, like BCC's biolatency: from the block
+// layer starting an I/O to the I/O completing (kernel 6.5+ tracepoints).
+tracepoint:block:block_io_start { @start[args->dev, args->sector] = nsecs; }
+tracepoint:block:block_io_done /@start[args->dev, args->sector]/
+{
+  @usecs = hist((nsecs - @start[args->dev, args->sector]) / 1000);
+  delete(@start[args->dev, args->sector]);
+}
+END { clear(@start); }

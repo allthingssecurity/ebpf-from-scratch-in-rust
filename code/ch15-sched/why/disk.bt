@@ -1,0 +1,11 @@
+// Block request latency, issue to completion, on every device: how many
+// took more than 32 ms, and the slowest.
+tracepoint:block:block_rq_issue { @rq[args.dev, args.sector] = nsecs; }
+tracepoint:block:block_rq_complete /@rq[args.dev, args.sector]/ {
+  $ms = (nsecs - @rq[args.dev, args.sector]) / 1000000;
+  @n = count();
+  if ($ms > 32) { @over32ms = count(); }
+  @max_ms = max($ms);
+  delete(@rq[args.dev, args.sector]);
+}
+END { clear(@rq); }

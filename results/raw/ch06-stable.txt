@@ -1,0 +1,22 @@
+=== stable
+bpfeb-unknown-none
+bpfel-unknown-none
+error: toolchain 'stable-x86_64-unknown-linux-gnu' has no prebuilt artifacts available for target 'bpfel-unknown-none'
+note: this may happen to a low-tier target as per https://doc.rust-lang.org/nightly/rustc/platform-support.html
+note: you can find instructions on that page to build the target support from source
+error[E0463]: can't find crate for `core`
+  |
+  = note: the `bpfel-unknown-none` target may not be installed
+  = help: consider building the standard library from source with `cargo build -Zbuild-std`
+
+For more information about this error, try `rustc --explain E0463`.
+error: could not compile `aya-ebpf-cty` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+### the link step on nightly
+"bpf-linker"
+"--export-symbols"
+"/home/user/code/ch06-loading/corefield-ebpf/../../target-ebpf/bpfel-unknown-none/release/build/corefield-ebpf/197094fb3ba67725/out/corefield.rustc_link_symbols.rcgu.o"
+"/home/user/code/ch06-loading/corefield-ebpf/../../target-ebpf/bpfel-unknown-none/release/build/corefield-ebpf/197094fb3ba67725/out/corefield.corefield.63585efd3407e8b9-cgu.0.rcgu.o"
+"--cpu"
+"--debug"
+"--btf"

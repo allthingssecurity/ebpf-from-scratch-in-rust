@@ -1,0 +1,52 @@
+== round v1 probe: matrixprod 1608.75 int64 2022.99
+== round v1 mode batch: batch got 2985 cs of CPU in 20 s, idle 0 cs, steal 1 cs, vm pause 125 272  us
+tcp: TcpExtListenDrops=0 TcpExtListenOverflows=0 TcpExtTCPDelivered=16160 TcpExtTCPLossProbes=0 TcpExtTCPSynRetrans=0 TcpExtTCPTimeouts=0 TcpRetransSegs=0 
+slices ms before: shop=2938018 payment=23191 system=222888 user=2661133 
+slices ms after:  shop=2946941 payment=23255 system=223365 user=2662044 
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           435     21.8     40.81    126.33    139.11      0
+checkout       147      7.3     62.73    148.83    177.27      0
+products       435     21.8     50.87    132.16    177.75      0
+search         435     21.8     57.00    140.91    151.87      0
+== round v1 mode scx-v1: batch got 3429 cs of CPU in 20 s, idle 0 cs, steal 1 cs, vm pause 132 4438  us
+tcp: TcpExtListenDrops=0 TcpExtListenOverflows=0 TcpExtTCPDelivered=9486 TcpExtTCPLossProbes=0 TcpExtTCPSynRetrans=0 TcpExtTCPTimeouts=0 TcpRetransSegs=0 
+slices ms before: shop=2946943 payment=23255 system=223458 user=2662326 
+slices ms after:  shop=2952174 payment=23294 system=223714 user=2662929 
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           251     12.6     77.61    185.09    229.71      0
+checkout        94      4.7    137.43    269.00    269.00      0
+products       251     12.6     78.41    219.77    236.20      0
+search         251     12.6     94.50    213.47    272.01      0
+attached: batch cgroup /sys/fs/cgroup/batch.slice (id 7192), stall false
+preempt false, shop slice 0 ms
+state enabled, ops shopsched
+enqueued: shop 28472, batch 11081; batch rescued 0, preempted 0
+after unload: state disabled
+== round v1 mode scx-nopre: batch got 3197 cs of CPU in 20 s, idle 0 cs, steal 2 cs, vm pause 876 1385  us
+tcp: TcpExtListenDrops=0 TcpExtListenOverflows=0 TcpExtTCPDelivered=13521 TcpExtTCPLossProbes=0 TcpExtTCPSynRetrans=0 TcpExtTCPTimeouts=0 TcpRetransSegs=0 
+slices ms before: shop=2952176 payment=23294 system=223780 user=2663185 
+slices ms after:  shop=2959541 payment=23349 system=224068 user=2663826 
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           361     18.1     50.96    123.43    140.38      0
+checkout       129      6.5    122.83    230.52    232.24      0
+products       361     18.1     69.60    135.49    224.27      0
+search         361     18.1     48.85    123.01    140.98      0
+attached: batch cgroup /sys/fs/cgroup/batch.slice (id 7192), stall false
+preempt false, shop slice 20 ms
+state enabled, ops shopsched
+enqueued: shop 24236, batch 8367; batch rescued 1, preempted 0
+after unload: state disabled
+== round v1 mode scx: batch got 2496 cs of CPU in 20 s, idle 0 cs, steal 1 cs, vm pause 155 3921  us
+tcp: TcpExtListenDrops=0 TcpExtListenOverflows=0 TcpExtTCPDelivered=24795 TcpExtTCPLossProbes=0 TcpExtTCPSynRetrans=0 TcpExtTCPTimeouts=0 TcpRetransSegs=0 
+slices ms before: shop=2959543 payment=23349 system=224162 user=2664077 
+slices ms after:  shop=2973173 payment=23446 system=224649 user=2664938 
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           664     33.2     23.14     81.61     96.32      0
+checkout       234     11.7     41.85     85.80     92.39      0
+products       664     33.2     44.07     89.97    104.13      0
+search         664     33.2     32.56     83.12    108.83      0
+attached: batch cgroup /sys/fs/cgroup/batch.slice (id 7192), stall false
+preempt true, shop slice 20 ms
+state enabled, ops shopsched
+enqueued: shop 42230, batch 24817; batch rescued 0, preempted 21580
+after unload: state disabled

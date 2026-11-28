@@ -1,0 +1,47 @@
+$ sudo ./parsers check
+arraynull   accepted: 11 insns verified, 160 B xlated
+check       accepted: 26 insns verified, 248 B xlated
+endcheck    accepted: 74 insns verified, 592 B xlated
+hdrparse    accepted: 4827 insns verified, 1944 B xlated
+lencheck    rejected: Permission denied (os error 13)
+    | verification time 50 usec
+    | stack depth 0 max 0
+    | insns processed 6
+    | processed 6 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+lenfield    rejected: Permission denied (os error 13)
+    | verification time 246 usec
+    | stack depth 0 max 0
+    | insns processed 45
+    | processed 45 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+nocheck     rejected: Permission denied (os error 13)
+    | verification time 22 usec
+    | stack depth 0 max 0
+    | insns processed 2
+    | processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+nullcheck   accepted: 55 insns verified, 416 B xlated
+nullmap     rejected: Permission denied (os error 13)
+    | verification time 207 usec
+    | stack depth 8 max 0
+    | insns processed 35
+    | processed 35 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+nullunwrap  rejected: Invalid argument (os error 22)
+    | verification time 7 usec
+    | stack depth 0+0+0+0 max 0
+    | insns processed 0
+    | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+optbounded  accepted: 5167 insns verified, 720 B xlated
+optint      rejected: Permission denied (os error 13)
+    | verification time 263 usec
+    | stack depth 0 max 0
+    | insns processed 38
+    | processed 38 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+optloop     rejected: Argument list too long (os error 7)
+    | verification time 264945 usec
+    | stack depth 8 max 0
+    | insns processed 34447
+    | processed 34447 insns (limit 1000000) max_states_per_insn 4 total_states 586 peak_states 586 mark_read 0
+slice       rejected: Permission denied (os error 13)
+    | verification time 49 usec
+    | stack depth 0 max 0
+    | insns processed 6
+    | processed 6 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0

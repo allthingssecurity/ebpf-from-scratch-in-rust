@@ -1,0 +1,28 @@
+== round t mode scx: batch got 2477 cs of CPU in 20 s, steal 1 cs
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           568     28.4     31.88     96.59    109.35      0
+checkout       198      9.9     37.57    115.72    119.41      0
+products       568     28.4     43.98    102.32    109.71      0
+search         568     28.4     43.58    106.41    118.77      0
+attached: batch cgroup /sys/fs/cgroup/batch.slice (id 7192), stall false
+preempt true, shop slice 20 ms
+state enabled, ops shopsched
+enqueued: shop 35033, batch 20730; batch rescued 0, preempted 17491
+after unload: state disabled
+== round t mode scx-nopre: batch got 3148 cs of CPU in 20 s, steal 1 cs
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           324     16.2     61.57    126.47    135.79      0
+checkout       116      5.8    130.13    213.46    229.37      0
+products       324     16.2     75.01    152.77    159.93      0
+search         324     16.2     60.08    127.18    154.22      0
+attached: batch cgroup /sys/fs/cgroup/batch.slice (id 7192), stall false
+preempt false, shop slice 20 ms
+state enabled, ops shopsched
+enqueued: shop 20288, batch 7683; batch rescued 1, preempted 0
+after unload: state disabled
+== round t mode batch: batch got 3060 cs of CPU in 20 s, steal 0 cs
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           359     17.9     49.99    150.02    178.59      0
+checkout       127      6.3     81.00    166.00    193.18      0
+products       359     17.9     57.07    160.97    199.02      0
+search         359     17.9     71.94    172.99    196.06      0

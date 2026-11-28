@@ -1,0 +1,331 @@
+-rwxrwxr-x 2 user user 1896752 Nov 27 13:00 ../target/release/dscpmark
+-rwxrwxr-x 2 user user 1933744 Nov 27 13:00 ../target/release/egressguard
+-rwxrwxr-x 2 user user 1929328 Nov 27 13:00 ../target/release/tclb
+== without egressguard
+$ curl -d amount=1 http://127.0.0.1:9090/pay
+200
+(exit 0)
+$ curl http://1.1.1.1/
+301
+(exit 0)
+$ curl http://example.com/
+200
+(exit 0)
+$ ping -c 1 -W 2 1.1.1.1
+PING 1.1.1.1 (1.1.1.1) 56(84) bytes of data.
+64 bytes from 1.1.1.1: icmp_seq=1 ttl=61 time=10.8 ms
+
+--- 1.1.1.1 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 10.833/10.833/10.833/0.000 ms
+(exit 0)
+$ python3: sendto(b'hello', ('1.1.1.1', 53))
+5 bytes sent
+(exit 0)
+== with egressguard, CPU 0
+$ curl -d amount=1 http://127.0.0.1:9090/pay
+200
+(exit 0)
+$ curl http://1.1.1.1/
+curl: (7) Failed to connect to 1.1.1.1 port 80 after 0 ms: Couldn't connect to server
+000
+(exit 7)
+$ curl http://example.com/
+curl: (6) Could not resolve host: example.com
+000
+(exit 6)
+$ ping -c 1 -W 2 1.1.1.1
+ping: connect: Operation not permitted
+(exit 2)
+$ python3: sendto(b'hello', ('1.1.1.1', 53))
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+PermissionError: [Errno 1] Operation not permitted
+(exit 1)
+== with egressguard, CPU 1
+$ curl -d amount=1 http://127.0.0.1:9090/pay
+200
+(exit 0)
+$ curl http://1.1.1.1/
+curl: (7) Failed to connect to 1.1.1.1 port 80 after 0 ms: Couldn't connect to server
+000
+(exit 7)
+$ curl http://example.com/
+curl: (6) Could not resolve host: example.com
+000
+(exit 6)
+$ ping -c 1 -W 2 1.1.1.1
+ping: connect: Operation not permitted
+(exit 2)
+$ python3: sendto(b'hello', ('1.1.1.1', 53))
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+PermissionError: [Errno 1] Operation not permitted
+(exit 1)
+== the shop, with egressguard
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           391     39.1     17.47     54.89     61.59      0
+checkout       133     13.3     44.52     82.30     86.61      0
+products       391     39.1     44.97     76.15     77.68      0
+search         391     39.1     23.48     59.75     69.40      0
+== egressguard's log
+attached to /sys/fs/cgroup/shop.slice (connect4, egress)
+allow 127.0.0.1:9090
+allow replies from port 8080
+DENY connect pid 203245 curl -> 1.1.1.1:80 tcp
+DENY connect pid 203251 curl -> 127.0.0.53:53 udp
+DENY connect pid 203251 curl -> 127.0.0.53:53 udp
+DENY connect pid 203251 curl -> 127.0.0.53:53 udp
+DENY connect pid 203251 curl -> 127.0.0.53:53 udp
+DENY connect pid 203258 ping -> 1.1.1.1:1025 udp
+DENY packet -> 1.1.1.1:53 udp
+DENY connect pid 203277 curl -> 1.1.1.1:80 tcp
+DENY connect pid 203283 curl -> 127.0.0.53:53 udp
+DENY connect pid 203283 curl -> 127.0.0.53:53 udp
+DENY connect pid 203283 curl -> 127.0.0.53:53 udp
+DENY connect pid 203283 curl -> 127.0.0.53:53 udp
+DENY connect pid 203290 ping -> 1.1.1.1:1025 udp
+DENY packet -> 1.1.1.1:53 udp
+denied 12 connects, 2 packets
+== without dscpmark
+      3 tos 0x0
+== with dscpmark
+      3 tos 0xb8
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           396     39.6     17.00     53.06     61.50      0
+checkout       135     13.5     41.88     83.61    100.82      0
+products       396     39.6     44.76     76.94     85.24      0
+search         396     39.6     22.97     57.88     64.52      0
+attached to lo egress
+port 9090: DSCP 46
+dst port    packets
+      80      10580
+    8080       2581
+    9090       1069
+   56932        266
+   56956        259
+   56972        254
+   56980        251
+   56978        250
+stopping backend 8082 at second 10 of the load
+service 10.128.0.10:8000 -> backends [8081, 8082], health checks on
+ sec conn 8081 conn 8082  live
+   1        0        0  [8081, 8082]
+   2        0        0  [8081, 8082]
+   3       71       74  [8081, 8082]
+   4       94       92  [8081, 8082]
+   5       94       77  [8081, 8082]
+   6       81       75  [8081, 8082]
+   7       94       83  [8081, 8082]
+   8       94       86  [8081, 8082]
+   9       96       84  [8081, 8082]
+  10       94       81  [8081, 8082]
+  11       85       95  [8081, 8082]
+  12      106       83  [8081, 8082]
+  13      157        0  [8081]
+  14      156        0  [8081]
+  15      153        0  [8081]
+  16      153        0  [8081]
+  17      149        0  [8081]
+  18      150        0  [8081]
+  19      151        0  [8081]
+  20      156        0  [8081]
+  21      164        0  [8081]
+  22      156        0  [8081]
+  23      151        0  [8081]
+  24      150        0  [8081]
+  25      151        0  [8081]
+  26      157        0  [8081]
+  27      146        0  [8081]
+  28       41        0  [8081]
+  29        0        0  [8081]
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart          1219     48.8     20.29     58.87    144.77      4
+checkout       421     16.8     54.00    103.04    167.48      2
+products      1219     48.8      8.30     45.71     60.92      2
+search        1219     48.8     27.74     67.97     78.42      3
+stopping backend 8082 at second 10 of the load
+service 10.128.0.10:8000 -> backends [8081, 8082], health checks off
+ sec conn 8081 conn 8082  live
+   1        0        0  [8081, 8082]
+   2        0        0  [8081, 8082]
+   3       62       69  [8081, 8082]
+   4      106       87  [8081, 8082]
+   5       83      105  [8081, 8082]
+   6      111       76  [8081, 8082]
+   7       94       86  [8081, 8082]
+   8       93      103  [8081, 8082]
+   9       91       90  [8081, 8082]
+  10       91       94  [8081, 8082]
+  11       93       87  [8081, 8082]
+  12       92       72  [8081, 8082]
+  13      158      199  [8081, 8082]
+  14      147      176  [8081, 8082]
+  15      164      158  [8081, 8082]
+  16      154      152  [8081, 8082]
+  17      154      152  [8081, 8082]
+  18      166      194  [8081, 8082]
+  19      137      137  [8081, 8082]
+  20      144      161  [8081, 8082]
+  21      147      161  [8081, 8082]
+  22      151      160  [8081, 8082]
+  23      151      134  [8081, 8082]
+  24      149      145  [8081, 8082]
+  25      154      172  [8081, 8082]
+  26      151      207  [8081, 8082]
+  27      156      210  [8081, 8082]
+  28       51       73  [8081, 8082]
+  29        0        0  [8081, 8082]
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart          1924     77.0      7.97     49.65    119.72    701
+checkout       666     26.6     40.37     97.52    172.19    246
+products      1924     77.0      3.34     40.98     58.17    687
+search        1924     77.0     18.96     58.60     71.49    686
+stopping backend 8082 at second 10 of the load
+service 10.128.0.10:8000 -> backends [8081, 8082], health checks on
+ sec conn 8081 conn 8082  live
+   1        0        0  [8081, 8082]
+   2        0        0  [8081, 8082]
+   3       64       68  [8081, 8082]
+   4       98       97  [8081, 8082]
+   5       89       93  [8081, 8082]
+   6       87       98  [8081, 8082]
+   7       87       94  [8081, 8082]
+   8       92       99  [8081, 8082]
+   9       97       86  [8081, 8082]
+  10       94       96  [8081, 8082]
+  11       87       91  [8081, 8082]
+  12      103       71  [8081, 8082]
+  13      161      163  [8081, 8082]
+  14      159        0  [8081]
+  15      143        0  [8081]
+  16      153        0  [8081]
+  17      150        0  [8081]
+  18      153        0  [8081]
+  19      160        0  [8081]
+  20      160        0  [8081]
+  21      155        0  [8081]
+  22      147        0  [8081]
+  23      153        0  [8081]
+  24      166        0  [8081]
+  25      147        0  [8081]
+  26      147        0  [8081]
+  27      154        0  [8081]
+  28       50        0  [8081]
+  29        0        0  [8081]
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart          1288     51.5     19.53     57.42    132.26     48
+checkout       448     17.9     51.30    105.23    165.12     11
+products      1288     51.5      7.22     40.05     62.98     48
+search        1288     51.5     27.33     69.02     83.13     57
+stopping backend 8082 at second 10 of the load
+service 10.128.0.10:8000 -> backends [8081, 8082], health checks off
+ sec conn 8081 conn 8082  live
+   1        0        0  [8081, 8082]
+   2        0        0  [8081, 8082]
+   3       76       54  [8081, 8082]
+   4       88      104  [8081, 8082]
+   5       90       90  [8081, 8082]
+   6       89      103  [8081, 8082]
+   7      100       85  [8081, 8082]
+   8      104       93  [8081, 8082]
+   9       89       89  [8081, 8082]
+  10      103       87  [8081, 8082]
+  11       99       88  [8081, 8082]
+  12       87       79  [8081, 8082]
+  13      166      179  [8081, 8082]
+  14      159      164  [8081, 8082]
+  15      152      158  [8081, 8082]
+  16      152      139  [8081, 8082]
+  17      167      189  [8081, 8082]
+  18      153      307  [8081, 8082]
+  19      164      237  [8081, 8082]
+  20      156      222  [8081, 8082]
+  21      145      197  [8081, 8082]
+  22      142      222  [8081, 8082]
+  23      146      167  [8081, 8082]
+  24      142      190  [8081, 8082]
+  25      153      143  [8081, 8082]
+  26      157      160  [8081, 8082]
+  27      160      148  [8081, 8082]
+  28       52       77  [8081, 8082]
+  29        0        0  [8081, 8082]
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart          1983     79.3      7.29     49.84    118.88    737
+checkout       680     27.2     41.57     96.62    121.19    259
+products      1983     79.3      3.18     42.12     64.33    739
+search        1983     79.3     18.40     60.62     89.21    733
+stopping backend 8082 at second 10 of the load
+service 10.128.0.10:8000 -> backends [8081, 8082], health checks on
+ sec conn 8081 conn 8082  live
+   1        0        0  [8081, 8082]
+   2        0        0  [8081, 8082]
+   3       82       57  [8081, 8082]
+   4      106       91  [8081, 8082]
+   5       93       86  [8081, 8082]
+   6       84      102  [8081, 8082]
+   7       99       88  [8081, 8082]
+   8       86      102  [8081, 8082]
+   9       94       84  [8081, 8082]
+  10       91       93  [8081, 8082]
+  11       80       78  [8081, 8082]
+  12       82       96  [8081, 8082]
+  13      157        1  [8081]
+  14      152        0  [8081]
+  15      153        0  [8081]
+  16      168        0  [8081]
+  17      151        0  [8081]
+  18      140        0  [8081]
+  19      160        0  [8081]
+  20      163        0  [8081]
+  21      156        0  [8081]
+  22      153        0  [8081]
+  23      153        0  [8081]
+  24      149        0  [8081]
+  25      157        0  [8081]
+  26      152        0  [8081]
+  27      154        0  [8081]
+  28       47        0  [8081]
+  29        0        0  [8081]
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart          1236     49.4     19.99     53.70    142.04      2
+checkout       432     17.3     53.24    101.73    152.04      1
+products      1236     49.4      8.02     41.33     49.24      0
+search        1236     49.4     27.64     68.75    151.12      2
+stopping backend 8082 at second 10 of the load
+service 10.128.0.10:8000 -> backends [8081, 8082], health checks off
+ sec conn 8081 conn 8082  live
+   1        0        0  [8081, 8082]
+   2        0        0  [8081, 8082]
+   3       63       68  [8081, 8082]
+   4       97       94  [8081, 8082]
+   5       77      107  [8081, 8082]
+   6       97      100  [8081, 8082]
+   7       77       99  [8081, 8082]
+   8       84      112  [8081, 8082]
+   9       98       89  [8081, 8082]
+  10       88       99  [8081, 8082]
+  11       88       99  [8081, 8082]
+  12       80       88  [8081, 8082]
+  13      158      157  [8081, 8082]
+  14      152      211  [8081, 8082]
+  15      133      196  [8081, 8082]
+  16      140      160  [8081, 8082]
+  17      167      229  [8081, 8082]
+  18      148      206  [8081, 8082]
+  19      148      180  [8081, 8082]
+  20      139      166  [8081, 8082]
+  21      160      200  [8081, 8082]
+  22      122      137  [8081, 8082]
+  23      158      209  [8081, 8082]
+  24      145      197  [8081, 8082]
+  25      163      183  [8081, 8082]
+  26      154      143  [8081, 8082]
+  27      178      226  [8081, 8082]
+  28       46       58  [8081, 8082]
+  29        0        0  [8081, 8082]
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart          1923     76.9      7.68     46.92    127.03    692
+checkout       665     26.6     42.58     93.74    109.12    233
+products      1923     76.9      3.37     44.27     67.14    713
+search        1923     76.9     18.67     61.08     86.04    681

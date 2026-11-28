@@ -1,0 +1,12 @@
+none            sent  1961  rx   733  ip   500  dropped   607 kpps  busy cpu0  54% cpu1  49%
+iptables-input  sent  1993  rx  1226  ip   623  dropped   739 kpps  busy cpu0  54% cpu1  50%
+iptables-raw    sent  1995  rx  1263  ip     0  dropped    99 kpps  busy cpu0   1% cpu1   1%
+xdp-skb         sent  2009  rx  1448  ip     0  dropped  1097 kpps  busy cpu0 100% cpu1 100%
+none            sent  1974  rx   715  ip   572  dropped   645 kpps  busy cpu0  65% cpu1  57%
+iptables-input  sent  2035  rx   927  ip   355  dropped   498 kpps  busy cpu0  35% cpu1  29%
+iptables-raw    sent  1994  rx  1356  ip   788  dropped   943 kpps  busy cpu0  65% cpu1  61%
+xdp-skb         sent  1996  rx  1117  ip     0  dropped   977 kpps  busy cpu0 100% cpu1 100%
+none            sent  2007  rx   564  ip   427  dropped   495 kpps  busy cpu0  59% cpu1  46%
+iptables-input  sent  2035  rx   900  ip     0  dropped     0 kpps  busy cpu0   1% cpu1   1%
+iptables-raw    sent  1981  rx  1617  ip     0  dropped   113 kpps  busy cpu0  17% cpu1   5%
+xdp-skb         sent  2012  rx  1492  ip     0  dropped  1091 kpps  busy cpu0 100% cpu1 100%

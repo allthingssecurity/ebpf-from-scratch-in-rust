@@ -1,0 +1,35 @@
+# e2-micro (ebpf1, 2 vCPU, 1 GB): lab/verify-run.sh ch01 ch01-cpu ch02 ch03 ch04 ch05-counters ch07-nd ch14 ch16
+ch01 exit=0 12s
+ch01-cpu exit=0 13s
+ch02 exit=0 188s
+ch03 exit=0 41s
+ch05-counters exit=0 665s
+ch07-nd exit=0 2s
+ch04 exit=0 40s
+ch14 exit=0 257s
+ch16 exit=0 24s
+
+## ch02 shop-load on e2-micro
+$ shop-load 127.0.0.1:80 30 4    # run 1
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           708     23.6     16.07    267.11    509.86      0
+checkout       251      8.4     42.13    507.58    738.17      0
+products       708     23.6     44.98    473.14    491.25      0
+search         708     23.6     19.54    418.90    514.31      0
+$ shop-load 127.0.0.1:80 30 4    # run 2
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           221      7.4    210.22    502.39    745.55      0
+checkout        81      2.7    239.33    732.57    732.57      0
+products       221      7.4    209.47    493.62    499.16      0
+search         221      7.4    200.08    509.65    515.78      0
+$ shop-load 127.0.0.1:80 30 4    # run 3
+endpoint     count    req/s    p50 ms    p99 ms    max ms errors
+cart           254      8.5     30.42    266.03    431.18      0
+checkout        94      3.1    223.80    486.67    486.67      0
+products       254      8.5    210.08    470.45    473.30      0
+search         254      8.5    179.24    435.03    441.99      0
+## ch16 audit
+Error: failed link detach: Operation not supported
+--- root kills the loader
+## ch04
+processed 22 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0

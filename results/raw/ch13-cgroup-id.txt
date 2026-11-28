@@ -1,0 +1,7 @@
+$ S=/sys/fs/cgroup/shop.slice/shop-backend.service
+$ stat -c %i $S                       # cgroup id before restart
+10066
+$ sudo systemctl kill -s SEGV shop-backend; sleep 2; stat -c %i $S
+10066
+$ sudo systemctl restart shop-backend; sleep 1; stat -c %i $S
+11190

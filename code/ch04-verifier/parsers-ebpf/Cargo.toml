@@ -1,0 +1,24 @@
+[package]
+name = "parsers-ebpf"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+aya-ebpf = "=0.3.0"
+
+# Without "unwrap", the object leaves out nullunwrap, whose panic path
+# libbpf (and so veristat) refuses to open (veristat.sh).
+[features]
+default = ["unwrap"]
+unwrap = []
+
+[[bin]]
+name = "parsers"
+path = "src/main.rs"
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
+debug = 2

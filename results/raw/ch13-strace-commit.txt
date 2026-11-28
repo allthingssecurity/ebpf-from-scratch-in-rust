@@ -1,0 +1,8 @@
+$ ./strace-commit.sh       # one POST /cart, one SQLite commit
+openat(AT_FDCWD, "/var/lib/shop/shop.db-journal", O_RDWR|O_CREAT|O_NOFOLLOW|O_CLOEXEC, 0644) = 24
+fdatasync(24)                     = 0
+openat(AT_FDCWD, "/var/lib/shop", O_RDONLY|O_CLOEXEC) = 25
+fdatasync(25)                     = 0
+fdatasync(24)                     = 0
+fdatasync(3)                      = 0
+unlink("/var/lib/shop/shop.db-journal") = 0
