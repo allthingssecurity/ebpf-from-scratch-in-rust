@@ -32,6 +32,18 @@ Every program here ran on real Google Cloud VMs, and `results/raw/` holds the ou
 | `code/ch17-design/` | 17 | the design of a complete eBPF agent |
 | `results/raw/` | all | the real outputs quoted in the book |
 
+## Before you start
+
+- **Your laptop (macOS or Linux):** a terminal, git, and Google's `gcloud` CLI (`brew install --cask gcloud-cli` on
+  macOS, Google's apt repository on Ubuntu/Debian, or Cloud Shell, which has both). No Rust and no compiler: nothing
+  is built on the laptop.
+- **Google Cloud:** an account with billing, a project, and the Compute Engine API switched on
+  (`gcloud services enable compute.googleapis.com`). Set a budget alert while you're in the billing pages.
+- **The lab VM:** Rust (stable and a pinned nightly), clang, bpftool, bpftrace and bpf-linker, all installed on the VM
+  by `code/lab/setup-vm.sh`.
+
+The book's "Before you start" section covers each step, and chapter 2 builds the lab.
+
 ## Running the lab
 
 You need a Google Cloud account and `gcloud` (Cloud Shell works). Put your project ID in `code/lab/env.sh`, or set
